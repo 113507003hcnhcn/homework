@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業3｜色彩搭配與字體探索</title><meta name="data-notion-page-icon" content="🎨"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e7eef48-3a60-80e5-bb40-eca096f61f5e" class="page serif" data-notion-page-icon="🎨"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎨"></span></div><h1 class="page-title" dir="auto"><strong>作業3｜色彩搭配與字體探索</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3e7eef48-3a60-80d3-a3b7-e93d3e9e9e37" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">📍與AI討論字體與配色對話整理</h1><h2 id="3e7eef48-3a60-80ab-a109-e9071ee12e21" class="block-color-default_background" data-notion-highlight="default_background" dir="auto">Part 1｜黑體字體研究</h2><h2 id="3e7eef48-3a60-80d6-981b-c5e8b7e62718" class="" dir="auto">一、為什麼開始注意黑體？</h2><p id="3e7eef48-3a60-800a-a414-dcc8fd7e9fa1" class="" dir="auto">黑體是生活中非常常見的字體。</p><p id="3e7eef48-3a60-805f-8a7c-fa9afe8cc817" class="" dir="auto">手機、電腦、網站、社群媒體、廣告、招牌、簡報等地方都能看到黑體。也因為它太常出現在生活中，過去反而很容易對它習以為常。</p><p id="3e7eef48-3a60-80e2-a973-c56bb1c82aab" class="" dir="auto">一開始，我對黑體的印象比較像：</p><blockquote id="3e7eef48-3a60-809a-b753-d49fc86f1918" class="" dir="auto">「黑體不就是正正的、直直的、黑黑粗粗的基本字嗎？」</blockquote><p id="3e7eef48-3a60-806a-9d7f-c45db403eee1" class="" dir="auto">但實際觀察之後才發現，黑體看似簡單，背後其實有許多細緻的字體設計。</p><p id="3e7eef48-3a60-8066-afb1-e430ac8f86a9" class="" dir="auto">而且黑體不只能傳達資訊，也能透過字重、比例、字距、排版甚至字形改造，形成完全不同的視覺個性。</p><hr id="3e7eef48-3a60-8074-8d33-e9192efa8859" dir="auto"/><h2 id="3e7eef48-3a60-80d7-9dda-dc58d2a97112" class="" dir="auto">二、什麼是「黑體」？</h2><p id="3e7eef48-3a60-8083-b132-eebcfb4154ff" class="" dir="auto">黑體並不是某一套特定字體，而是一個「中文字體的風格分類」。</p><p id="3e7eef48-3a60-8013-bda2-c0df74c3ca38" class="" dir="auto">例如：</p><p id="3e7eef48-3a60-8003-88c9-c362d1b45f57" class="" dir="auto">中文字體<br/>├── 明體／宋體<br/>├── 楷體<br/>├── 圓體<br/>├── 黑體<br/>│   ├── 思源黑體<br/>│   ├── Noto Sans TC<br/>│   ├── 微軟正黑體<br/>│   ├── 蘋方－繁<br/>│   └── 其他黑體家族<br/>└── 其他字體</p><p id="3e7eef48-3a60-8015-ba4d-d426def2f9d1" class="" dir="auto">因此：</p><ul id="3e7eef48-3a60-8073-9f53-d9b7da2478e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑體＝字體類型／風格分類</li></ul><ul id="3e7eef48-3a60-8078-8b60-f330ec6c38e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">思源黑體、微軟正黑體、蘋方＝不同黑體字體家族</li></ul><ul id="3e7eef48-3a60-80e7-8a1c-de65336ed882" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Light、Regular、Medium、Bold、Heavy＝不同字重</li></ul><p id="3e7eef48-3a60-8079-9705-ea7aa4cf655b" class="" dir="auto">所以「黑體」並不是一種固定長相，而是一個很大的字體類型。</p><hr id="3e7eef48-3a60-806b-b2cb-e533871e40f0" dir="auto"/><h2 id="3e7eef48-3a60-80df-9f8f-f6a102b43b1e" class="" dir="auto">三、黑體的字形特色</h2><h3 id="3e7eef48-3a60-805b-a71e-db54b2ee10d2" class="" dir="auto">1. 筆畫粗細相對均一</h3><p id="3e7eef48-3a60-803b-8c44-fc7c2d16e204" class="" dir="auto">明體通常具有較明顯的：</p><blockquote id="3e7eef48-3a60-80ee-97a1-e4f58a77411a" class="" dir="auto">橫細、豎粗</blockquote><p id="3e7eef48-3a60-8076-b573-f1fa09dc057b" class="" dir="auto">黑體則讓橫畫、豎畫等筆畫的視覺重量比較接近，因此看起來更加：</p><blockquote id="3e7eef48-3a60-80d1-9c3d-ef5f039a9ad8" class="" dir="auto">簡潔、穩定、俐落。</blockquote><p id="3e7eef48-3a60-8096-9dbf-c123fecae681" class="" dir="auto">不過「相對均一」不代表每一筆真的完全一樣粗。</p><p id="3e7eef48-3a60-802f-95dc-cc84129c094a" class="" dir="auto">專業字體設計仍會進行視覺修正，讓人的眼睛看起來更加平衡。</p><h3 id="3e7eef48-3a60-805c-8356-cc0c52b7c4fb" class="" dir="auto">2. 裝飾較少</h3><p id="3e7eef48-3a60-80bc-ad62-f32e6aea759b" class="" dir="auto">與明體、楷體相比，基本黑體通常減少：</p><ul id="3e7eef48-3a60-807d-aa54-c7a9e0bc2f90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書法式收筆</li></ul><ul id="3e7eef48-3a60-801d-85be-ff9d70f9997f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明顯的筆畫粗細變化</li></ul><ul id="3e7eef48-3a60-80d0-9ba1-da310c7375aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鱗片等裝飾</li></ul><ul id="3e7eef48-3a60-804f-9a74-c6d553089d3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過度複雜的筆畫特徵</li></ul><p id="3e7eef48-3a60-8032-a352-d9f5b10bd538" class="" dir="auto">因此容易形成：</p><blockquote id="3e7eef48-3a60-8038-b47b-e9700623eb5b" class="" dir="auto">現代、直接、簡潔的視覺印象。</blockquote><h3 id="3e7eef48-3a60-806e-a1e9-d01558199f13" class="" dir="auto">3. 橫直結構清楚</h3><p id="3e7eef48-3a60-80cb-b985-d90561ffcefe" class="" dir="auto">黑體的幾何結構通常相當清楚，因此具有良好的：</p><blockquote id="3e7eef48-3a60-80f6-8bed-fa2de0503f71" class="" dir="auto">辨識性＋資訊傳達效率</blockquote><p id="3e7eef48-3a60-8080-9427-ce6060bdd85f" class="" dir="auto">這也是黑體非常適合現代視覺傳達的原因之一。</p><hr id="3e7eef48-3a60-801d-9acd-dadd12463b48" dir="auto"/><h2 id="3e7eef48-3a60-80f1-9451-eea404c91844" class="" dir="auto">四、為什麼叫做「黑體」？</h2><p id="3e7eef48-3a60-805d-84e0-df754a6bf9dc" class="" dir="auto">黑體的「黑」並不是指：</p><blockquote id="3e7eef48-3a60-8039-b4ec-dc7b87173ee3" class="" dir="auto">黑體只能使用黑色。</blockquote><p id="3e7eef48-3a60-8051-9761-fc75f89ed774" class="" dir="auto">真正的概念比較接近「視覺上的黑度與重量」。</p><p id="3e7eef48-3a60-80d2-9cf6-dadd15009b87" class="" dir="auto">傳統明體具有較細的橫畫與明顯的粗細變化，因此紙面上的視覺重量比較輕。</p><p id="3e7eef48-3a60-80a8-830b-e9fd9c893a7c" class="" dir="auto">黑體則因為筆畫較厚，而且粗細相對均一，使文字占據比較大的墨色面積。</p><p id="3e7eef48-3a60-8083-b513-d7d06b6b688a" class="" dir="auto">因此看起來：</p><blockquote id="3e7eef48-3a60-8009-b6c5-c247fd6d4af3" class="" dir="auto">更黑、更重、更醒目。</blockquote><p id="3e7eef48-3a60-800d-99c4-d4d2f45e8b81" class="" dir="auto">可以簡單整理成：</p><blockquote id="3e7eef48-3a60-809f-a317-d9289b18c620" class="" dir="auto"><strong>「黑體之『黑』，來自筆畫形成的視覺重量，而不是字體的顏色。」</strong></blockquote><p id="3e7eef48-3a60-80d4-9c43-d9f971b0f0d4" class="" dir="auto">所以黑體當然也可以使用白色、紅色、藍色、粉紅色、綠色等其他顏色。</p><p id="3e7eef48-3a60-8026-9b7d-e3b12a07f43f" class="" dir="auto">「顏色」與「是不是黑體」是兩件不同的事情。</p><hr id="3e7eef48-3a60-8088-bf0d-dd0700655d87" dir="auto"/><h2 id="3e7eef48-3a60-8029-85ca-f5e8cac16d4a" class="" dir="auto">五、生活中哪裡可以看到黑體？</h2><p id="3e7eef48-3a60-8065-8baa-c17f0bae98b6" class="" dir="auto">開始注意之後會發現，黑體幾乎無所不在。</p><p id="3e7eef48-3a60-8004-8b5d-cdbbe3d8a79a" class="" dir="auto">常見於：</p><ul id="3e7eef48-3a60-80a9-9629-e254b41444fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機系統</li></ul><ul id="3e7eef48-3a60-808e-8f40-ddebbefd25d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App</li></ul><ul id="3e7eef48-3a60-80de-8116-e3980ddd876d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站</li></ul><ul id="3e7eef48-3a60-807a-a0c6-c6bf9e69ff7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Instagram</li></ul><ul id="3e7eef48-3a60-80c8-900a-f5d798d273ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Threads</li></ul><ul id="3e7eef48-3a60-8094-8d0c-fc458c73797f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LINE</li></ul><ul id="3e7eef48-3a60-8032-82b9-e74075f14429" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YouTube</li></ul><ul id="3e7eef48-3a60-8043-a4d1-f48882954814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位廣告</li></ul><ul id="3e7eef48-3a60-808c-bab5-fdb8860bda8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報</li></ul><ul id="3e7eef48-3a60-8018-a7da-fd5854313953" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品包裝</li></ul><ul id="3e7eef48-3a60-8003-8933-d37273871db4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌</li></ul><ul id="3e7eef48-3a60-8008-809e-f1fe2df2a9c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公共指標</li></ul><ul id="3e7eef48-3a60-809c-bec1-ea904777a63d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">交通資訊</li></ul><ul id="3e7eef48-3a60-80b9-84e7-cdfb321337f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡報</li></ul><ul id="3e7eef48-3a60-80ef-99bc-d9a3365b7aab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌視覺</li></ul><p id="3e7eef48-3a60-8021-bde4-c7b46834d2fa" class="" dir="auto">黑體很重要的一項能力就是：</p><blockquote id="3e7eef48-3a60-8081-8542-fe4d2322d29f" class="" dir="auto"><strong>快速辨識資訊。</strong></blockquote><p id="3e7eef48-3a60-8035-92cf-d6d38ff7ae61" class="" dir="auto">例如：</p><blockquote id="3e7eef48-3a60-804b-9a7e-cc8a1e2934d7" class="" dir="auto">SALE<p id="3e7eef48-3a60-800a-978a-fa9e91a54d42" class="" dir="auto">限時優惠</p><p id="3e7eef48-3a60-8037-a44c-fc24439c5550" class="" dir="auto">出口 EXIT</p><p id="3e7eef48-3a60-8062-8a68-edec9e01f4d3" class="" dir="auto">下一站</p><p id="3e7eef48-3a60-803b-bace-ea107faf16b3" class="" dir="auto">立即購買</p></blockquote><p id="3e7eef48-3a60-8056-ac74-e690871ea49d" class="" dir="auto">這些資訊通常不是要讓人坐下來慢慢閱讀，而是希望使用者：</p><blockquote id="3e7eef48-3a60-8029-af2f-f33507064ecb" class="" dir="auto">看到 → 辨識 → 理解</blockquote><p id="3e7eef48-3a60-80e3-ab2a-dfba892eb348" class="" dir="auto">因此黑體非常適合需要快速傳達資訊的場合。</p><hr id="3e7eef48-3a60-8023-9af7-d969313108f8" dir="auto"/><h2 id="3e7eef48-3a60-807e-b26f-dc477a1cf10f" class="" dir="auto">六、同樣是黑體，為什麼品牌個性差很多？</h2><h3 id="3e7eef48-3a60-80e2-8a12-f31454c972bd" class="" dir="auto">UNIQLO</h3><p id="3e7eef48-3a60-8051-8ab8-ee143fba114c" class="" dir="auto">粗、大、緊密、高對比。</p><p id="3e7eef48-3a60-8037-b71f-d688fe67578c" class="" dir="auto">給人的感覺：</p><blockquote id="3e7eef48-3a60-8047-9498-f184bfb31f46" class="" dir="auto">強烈、直接、醒目。</blockquote><h3 id="3e7eef48-3a60-8058-9c2f-fc3e023e1505" class="" dir="auto">MUJI 無印良品</h3><p id="3e7eef48-3a60-80be-ac87-cc50d541530e" class="" dir="auto">較克制的字重、大量留白、簡潔排版。</p><p id="3e7eef48-3a60-8098-ac01-d26f0db5310c" class="" dir="auto">給人的感覺：</p><blockquote id="3e7eef48-3a60-80e9-ab61-ea256a8776ab" class="" dir="auto">安靜、簡約、自然、有質感。</blockquote><h3 id="3e7eef48-3a60-80d3-afe3-d193f961b087" class="" dir="auto">Apple</h3><p id="3e7eef48-3a60-8077-a901-daf3e5635aa1" class="" dir="auto">簡潔的 Sans Serif 搭配大量留白與產品攝影。</p><p id="3e7eef48-3a60-80e1-a770-ebbcb57ed902" class="" dir="auto">給人的感覺：</p><blockquote id="3e7eef48-3a60-80c3-a9e1-f1e3a1125a95" class="" dir="auto">現代、精準、科技。</blockquote><h3 id="3e7eef48-3a60-8085-8bd9-e40e9ea19c58" class="" dir="auto">IKEA</h3><p id="3e7eef48-3a60-8010-b5a0-da24c74da366" class="" dir="auto">粗字、鮮明色彩、明顯資訊階層與生活圖片。</p><p id="3e7eef48-3a60-8062-98de-cd447f978a11" class="" dir="auto">給人的感覺：</p><blockquote id="3e7eef48-3a60-80e9-9b5e-ffc93d5c3bf5" class="" dir="auto">活潑、親切、生活化。</blockquote><p id="3e7eef48-3a60-80d6-8b96-c12afad6ca3a" class="" dir="auto">因此，同樣都是黑體，仍然可以產生完全不同的品牌個性。</p><hr id="3e7eef48-3a60-80a3-9798-d4b7f4f4fed1" dir="auto"/><h2 id="3e7eef48-3a60-8032-a16c-f09680f344e1" class="" dir="auto">七、黑體真正厲害的地方：可塑性</h2><p id="3e7eef48-3a60-803c-a2e1-e48e26a88c70" class="" dir="auto">一開始很容易認為：</p><blockquote id="3e7eef48-3a60-80c4-a4f9-ef350fb8277a" class="" dir="auto">黑體＝粗＝醒目</blockquote><p id="3e7eef48-3a60-80d2-886c-cd8615ee4368" class="" dir="auto">但研究之後會發現，這只說對了一部分。</p><p id="3e7eef48-3a60-80ce-b9bc-e8aa5355af61" class="" dir="auto">黑體可以透過：</p><ul id="3e7eef48-3a60-8037-9535-c64e961dab51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字重</li></ul><ul id="3e7eef48-3a60-8002-ab54-edb77192cb2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字級</li></ul><ul id="3e7eef48-3a60-80ff-99d9-e1e6f6114450" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字距</li></ul><ul id="3e7eef48-3a60-8061-a8f5-f53953edaa84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">行距</li></ul><ul id="3e7eef48-3a60-8008-b29a-e047a830b0df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字形比例</li></ul><ul id="3e7eef48-3a60-8009-9742-e79b44d7bc5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩</li></ul><ul id="3e7eef48-3a60-806b-b98a-ca582117310f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白</li></ul><ul id="3e7eef48-3a60-806b-9e37-cf3ae849303f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排版</li></ul><ul id="3e7eef48-3a60-8016-933b-c6f2eecc71f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像</li></ul><p id="3e7eef48-3a60-80da-85cb-c1e17ee4e924" class="" dir="auto">改變自己的個性。</p><p id="3e7eef48-3a60-80af-b5da-d3102d48d5a6" class="" dir="auto">例如：</p><h3 id="3e7eef48-3a60-804b-8abb-d7353d628df8" class="" dir="auto">Heavy／Bold 黑體</h3><blockquote id="3e7eef48-3a60-80bf-9011-f574ec81346e" class="" dir="auto">強烈、有力量、醒目</blockquote><h3 id="3e7eef48-3a60-8003-9a5f-d55cff642112" class="" dir="auto">Regular 黑體</h3><blockquote id="3e7eef48-3a60-80ef-8f3c-e94647df9a97" class="" dir="auto">中性、穩定、清楚</blockquote><h3 id="3e7eef48-3a60-8006-bcba-ffb9e672c83d" class="" dir="auto">Light 黑體＋大量留白</h3><blockquote id="3e7eef48-3a60-80d1-84e9-f13e3bcee736" class="" dir="auto">安靜、精緻、時尚、有質感</blockquote><p id="3e7eef48-3a60-80bb-a029-fd99181f09c1" class="" dir="auto">因此，MUJI 讓我注意到一件很有趣的事情：</p><blockquote id="3e7eef48-3a60-804f-9655-ff1c140af668" class="" dir="auto"><strong>黑體不一定要「大聲」，它也可以非常安靜。</strong></blockquote><hr id="3e7eef48-3a60-8062-bca9-d87b0adf6957" dir="auto"/><h2 id="3e7eef48-3a60-800a-ac0d-d1f1613516aa" class="" dir="auto">八、字體就像「說話的聲音」</h2><p id="3e7eef48-3a60-8083-aec9-f2788fd340ac" class="" dir="auto">Typography 可以用說話來理解：</p><table id="3e7eef48-3a60-80aa-b5a8-db8e5b2c6c3c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e7eef48-3a60-80fc-8f72-f212e44c090c" dir="ltr"><th id="n[ws" class="simple-table-header-color simple-table-header">字體設計元素</th><th id="vg&lt;{" class="simple-table-header-color simple-table-header">像說話時的</th></tr></thead><tbody><tr id="3e7eef48-3a60-80f6-9759-e2f9b27c82b1" dir="ltr"><td id="n[ws" class="">字體種類</td><td id="vg&lt;{" class="">音色</td></tr><tr id="3e7eef48-3a60-809c-bc63-d01c48ed080f" dir="ltr"><td id="n[ws" class="">字重</td><td id="vg&lt;{" class="">力道</td></tr><tr id="3e7eef48-3a60-8046-8e66-fff99d197f0e" dir="ltr"><td id="n[ws" class="">字級</td><td id="vg&lt;{" class="">音量</td></tr><tr id="3e7eef48-3a60-80a3-9746-d6447f981c3f" dir="ltr"><td id="n[ws" class="">字距</td><td id="vg&lt;{" class="">說話節奏</td></tr><tr id="3e7eef48-3a60-8050-a656-df72c6fd86a2" dir="ltr"><td id="n[ws" class="">排版</td><td id="vg&lt;{" class="">語句結構</td></tr><tr id="3e7eef48-3a60-80dc-a701-e406895290a2" dir="ltr"><td id="n[ws" class="">色彩</td><td id="vg&lt;{" class="">情緒</td></tr><tr id="3e7eef48-3a60-80db-babc-d7cfca0a42ef" dir="ltr"><td id="n[ws" class="">留白</td><td id="vg&lt;{" class="">停頓</td></tr></tbody></table><p id="3e7eef48-3a60-8033-a0f9-d71816679026" class="" dir="auto">因此：</p><blockquote id="3e7eef48-3a60-8032-83b5-c9f610251ec1" class="" dir="auto"><strong>字體本身就在傳達情緒。</strong></blockquote><p id="3e7eef48-3a60-80ab-83a6-d65b9ffb7f02" class="" dir="auto">同樣一句話，只要改變字體、粗細、大小與排版，就可能讓讀者感受到完全不同的語氣。</p><hr id="3e7eef48-3a60-808e-881c-f75b06b6d8ac" dir="auto"/><h2 id="3e7eef48-3a60-8050-be73-ec1f1ee0a10e" class="" dir="auto">九、以前的教科書 vs 現在的社群媒體</h2><h3 id="3e7eef48-3a60-809e-b5bd-e394405e77e1" class="" dir="auto">過去：教科書閱讀</h3><p id="3e7eef48-3a60-8094-b765-ff9fc4befdd4" class="" dir="auto">回想小學、國中、高中的教科書，自己的閱讀經驗是：</p><h4 id="3e7eef48-3a60-80a7-8b1b-d30dbcceba77" class="" dir="auto">國文課文</h4><p id="3e7eef48-3a60-8063-95ad-e4203f49392a" class="" dir="auto">常見：</p><blockquote id="3e7eef48-3a60-805a-855c-cf695814ebad" class="" dir="auto">楷體／標楷體類</blockquote><p id="3e7eef48-3a60-807e-bee7-fd3c0b452b2e" class="" dir="auto">楷體具有比較明顯的起筆、收筆、撇捺與書寫感，容易讓人聯想到：</p><blockquote id="3e7eef48-3a60-804c-be74-d457070ff6cd" class="" dir="auto">書寫、文章、人文、傳統。</blockquote><h4 id="3e7eef48-3a60-80fd-a37f-f00ae3a7630b" class="" dir="auto">其他學科</h4><p id="3e7eef48-3a60-80b5-a9b7-fa380570d15d" class="" dir="auto">則對：</p><blockquote id="3e7eef48-3a60-8060-b36c-ee440b54074b" class="" dir="auto">明體／新細明體類</blockquote><p id="3e7eef48-3a60-8071-a68b-d47f5079b8f5" class="" dir="auto">有比較強烈的印象。</p><p id="3e7eef48-3a60-801a-b820-fdde19fe8960" class="" dir="auto">以前主要的閱讀媒介是：</p><blockquote id="3e7eef48-3a60-80a2-bd9f-e5cc5b4f9b1c" class="" dir="auto">紙張</blockquote><p id="3e7eef48-3a60-8094-895d-e6c5a415a54d" class="" dir="auto">閱讀方式比較像：</p><blockquote id="3e7eef48-3a60-8046-a491-e9790bf858b0" class="" dir="auto">坐下來 → 閱讀整頁 → 長時間閱讀</blockquote><p id="3e7eef48-3a60-80cc-bddc-c7a8b8612661" class="" dir="auto">因此以前對「閱讀」的印象，很容易與：</p><blockquote id="3e7eef48-3a60-8004-878f-fbd90b148558" class="" dir="auto"><strong>楷體＋明體</strong></blockquote><p id="3e7eef48-3a60-80cd-8d83-f164293c1479" class="" dir="auto">連結在一起。</p><hr id="3e7eef48-3a60-8033-a64a-de9dbd551904" dir="auto"/><h2 id="3e7eef48-3a60-808a-b539-d4923349d35a" class="" dir="auto">十、現在：手機與社群媒體閱讀</h2><p id="3e7eef48-3a60-801e-803d-f628ef9854ae" class="" dir="auto">現在每天閱讀的內容逐漸變成：</p><ul id="3e7eef48-3a60-80aa-8b20-d930a09258b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Instagram</li></ul><ul id="3e7eef48-3a60-803e-bba7-f029769bec02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Threads</li></ul><ul id="3e7eef48-3a60-80ae-9516-c5342d126f5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LINE</li></ul><ul id="3e7eef48-3a60-80b6-8b84-d03b3a8e953b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YouTube</li></ul><ul id="3e7eef48-3a60-80be-a73a-c7e709741871" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reels</li></ul><ul id="3e7eef48-3a60-80fe-9b9e-c22e5c90ba4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App</li></ul><ul id="3e7eef48-3a60-803e-b9b1-c9b396cd6e45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站</li></ul><ul id="3e7eef48-3a60-80bd-b6f1-db2dc3ecd571" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機通知</li></ul><ul id="3e7eef48-3a60-801e-8395-fe35f5ae7848" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位廣告</li></ul><p id="3e7eef48-3a60-8034-af3f-e23ce175ed73" class="" dir="auto">閱讀行為也跟以前不同。</p><p id="3e7eef48-3a60-802c-8df3-d2b2eedd3cb8" class="" dir="auto">以前比較像：</p><blockquote id="3e7eef48-3a60-8057-b135-cc98cfe6e911" class="" dir="auto"><strong>閱讀（Reading）</strong></blockquote><p id="3e7eef48-3a60-8046-ae51-c2b30b4c0504" class="" dir="auto">現在很多時候則更接近：</p><blockquote id="3e7eef48-3a60-8032-822e-cc4d05c57fc6" class="" dir="auto"><strong>掃描資訊（Scanning）</strong></blockquote><p id="3e7eef48-3a60-8090-8668-f35feb243e67" class="" dir="auto">使用者會：</p><blockquote id="3e7eef48-3a60-80a8-96d0-c316d289fb2d" class="" dir="auto">滑 → 看 → 理解 → 再滑</blockquote><p id="3e7eef48-3a60-8035-9dac-ef0b384498e3" class="" dir="auto">因此螢幕上的文字需要在很短的時間內被辨識。</p><p id="3e7eef48-3a60-8069-ab80-c750633e3455" class="" dir="auto">黑體／Sans Serif 簡潔、清楚的特質，也非常適合這類數位閱讀環境。</p><hr id="3e7eef48-3a60-8042-9283-c707260bb5c4" dir="auto"/><h2 id="3e7eef48-3a60-80a3-8e93-d50219c719d4" class="" dir="auto">十一、Instagram 限動也是「字體實驗室」</h2><p id="3e7eef48-3a60-807c-9e37-d7de65724b7f" class="" dir="auto">一般人即使沒有學過 Typography，每天其實也都在進行字體設計。</p><p id="3e7eef48-3a60-80ad-9c7e-fc2a24b9316b" class="" dir="auto">例如發 Instagram 限動時，可能會想：</p><blockquote id="3e7eef48-3a60-8033-9f21-c78cccebe1ae" class="" dir="auto">這句要不要粗一點？</blockquote><blockquote id="3e7eef48-3a60-8010-b38f-c41dca80f51b" class="" dir="auto">字是不是要放大？</blockquote><blockquote id="3e7eef48-3a60-803b-98a6-cbc36e2631da" class="" dir="auto">用細字是不是比較有質感？</blockquote><blockquote id="3e7eef48-3a60-805b-9768-d64ebac3abf8" class="" dir="auto">白色文字是不是比較好看？</blockquote><blockquote id="3e7eef48-3a60-805a-bb86-e73b3fdd85ef" class="" dir="auto">字放在中間還是旁邊？</blockquote><p id="3e7eef48-3a60-8005-89c7-ca22cba6d5ca" class="" dir="auto">這些選擇其實全部都屬於：</p><blockquote id="3e7eef48-3a60-8089-b460-f67123da5c07" class="" dir="auto"><strong>Typography 的選擇。</strong></blockquote><p id="3e7eef48-3a60-808a-96fb-ce79804245c3" class="" dir="auto">所以字體設計早就不只是專業設計師才會接觸的事情。</p><p id="3e7eef48-3a60-8006-8831-e75db88e4e93" class="" dir="auto">在社群媒體時代，每個人其實都在進行某種程度的視覺溝通與排版設計。</p><hr id="3e7eef48-3a60-8003-b143-ffdc423cfeba" dir="auto"/><h2 id="3e7eef48-3a60-80ee-b872-d19b07db7ce2" class="" dir="auto">十二、從字體網站發現「黑體的火花」</h2><p id="3e7eef48-3a60-80fe-8920-da0fb8c426bf" class="" dir="auto">進一步觀察字體網站之後，我發現黑體不只是可以「被使用」，還可以成為新的字體創作基礎。</p><p id="3e7eef48-3a60-8035-872a-f33899f9401a" class="" dir="auto">其中 justfont 的字體設計案例，讓我看到：</p><blockquote id="3e7eef48-3a60-805e-9190-cc0d4f94e91f" class="" dir="auto">字體不是單純的工具，也可以是設計與文化的一部分。</blockquote><hr id="3e7eef48-3a60-8003-ab97-e8f68197f04a" dir="auto"/><h2 id="3e7eef48-3a60-806e-8ee1-f4a9f575d5e4" class="" dir="auto">十三、金萱：黑體與明體之間的新可能</h2><p id="3e7eef48-3a60-8005-9227-ecc84174cbaf" class="" dir="auto">金萱讓我看到：</p><blockquote id="3e7eef48-3a60-8081-8faf-d4384557f777" class="" dir="auto"><strong>明體的情感 × 黑體的簡潔</strong></blockquote><p id="3e7eef48-3a60-80d6-b106-c55392b31504" class="" dir="auto">字體分類並不是完全不能跨越的界線。</p><p id="3e7eef48-3a60-80a5-bcf3-ca7a7e65d159" class="" dir="auto">設計師可以取不同字體類型的特色，再重新組合成新的視覺語言。</p><p id="3e7eef48-3a60-8016-83f9-d7cf8c92cc8a" class="" dir="auto">因此黑體並不一定只能維持傳統「方正、理性」的模樣。</p><hr id="3e7eef48-3a60-8000-8912-fa981e623b05" dir="auto"/><h2 id="3e7eef48-3a60-80e9-8c01-e64576927f2e" class="" dir="auto">十四、蘭陽黑體：黑體也可以有人文感</h2><p id="3e7eef48-3a60-8031-99f2-e108ed6e7488" class="" dir="auto">一般黑體常讓人聯想到：</p><blockquote id="3e7eef48-3a60-80c7-8c38-c106e2e8e243" class="" dir="auto">中性、理性、規律。</blockquote><p id="3e7eef48-3a60-8070-82dd-dcf29042ecd7" class="" dir="auto">但當設計師加入較自然的曲線、書寫感與人文特徵之後，黑體也能產生不同的情緒。</p><p id="3e7eef48-3a60-800a-8f1b-e16c8cc08aba" class="" dir="auto">可以理解成：</p><blockquote id="3e7eef48-3a60-8039-9a2d-d2465c30a95f" class="" dir="auto"><strong>黑體＋人文／書寫感</strong></blockquote><p id="3e7eef48-3a60-80de-a4d7-c28810ac8f2b" class="" dir="auto">這也證明：</p><blockquote id="3e7eef48-3a60-8022-9ede-d9f40b6c3e66" class="" dir="auto"><strong>黑體不一定是冰冷的。</strong></blockquote><hr id="3e7eef48-3a60-801d-8147-e7029e59f169" dir="auto"/><h2 id="3e7eef48-3a60-80e1-944f-ea5d7a4a89a0" class="" dir="auto">十五、玉川設計所與「貓體」</h2><p id="3e7eef48-3a60-807c-9316-f5819a78603a" class="" dir="auto">「貓體」讓我進一步發現：</p><p id="3e7eef48-3a60-8053-88a6-ebe0862d41ce" class="" dir="auto">創意字體並不是單純：</p><blockquote id="3e7eef48-3a60-8078-aa66-ecb574412fbc" class="" dir="auto">「把一隻貓畫進中文字裡。」</blockquote><p id="3e7eef48-3a60-8027-8cc6-e8926c9987fa" class="" dir="auto">真正的設計過程可以理解為：</p><h3 id="3e7eef48-3a60-80bf-9e6b-db450860025c" class="" dir="auto">1. 觀察</h3><p id="3e7eef48-3a60-80f3-933b-fc679e5a1d5f" class="" dir="auto">觀察貓的：</p><ul id="3e7eef48-3a60-8085-9f26-e114e1f53221" class="bulleted-list" dir="auto"><li style="list-style-type:disc">伸展</li></ul><ul id="3e7eef48-3a60-804d-9afb-f105b5cc25e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蜷曲</li></ul><ul id="3e7eef48-3a60-8045-894d-e9b5b13fca69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">尾巴</li></ul><ul id="3e7eef48-3a60-80f5-9763-f059bbf11e1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔軟</li></ul><ul id="3e7eef48-3a60-8042-9303-c3b2de05adc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態</li></ul><p id="3e7eef48-3a60-802b-ab1f-f735e306b70f" class="" dir="auto">↓</p><h3 id="3e7eef48-3a60-8074-ad31-e61cff8265b1" class="" dir="auto">2. 抽象</h3><p id="3e7eef48-3a60-808a-b511-fe91a250396b" class="" dir="auto">找出這些特徵共同形成的視覺感受。</p><p id="3e7eef48-3a60-80ad-af67-da54aad5a983" class="" dir="auto">↓</p><h3 id="3e7eef48-3a60-80e4-a204-cfe95c9d766f" class="" dir="auto">3. 轉譯</h3><p id="3e7eef48-3a60-80dd-85fa-e241753fc556" class="" dir="auto">將這些感覺轉換成：</p><ul id="3e7eef48-3a60-8053-815d-f30eab455107" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫</li></ul><ul id="3e7eef48-3a60-8041-acdd-c41a1c4d1ccc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">曲線</li></ul><ul id="3e7eef48-3a60-802c-8a16-d6902a981fe7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉折</li></ul><ul id="3e7eef48-3a60-803b-908e-e2c6a347b238" class="bulleted-list" dir="auto"><li style="list-style-type:disc">收筆</li></ul><ul id="3e7eef48-3a60-80d4-b847-ccc88d545eb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比例</li></ul><p id="3e7eef48-3a60-8095-8d51-f40833f6b5dd" class="" dir="auto">↓</p><h3 id="3e7eef48-3a60-80eb-bc02-dc21a72d740a" class="" dir="auto">4. 統一</h3><p id="3e7eef48-3a60-8054-a81a-f62262a55840" class="" dir="auto">讓整套中文字都維持一致的設計語言。</p><p id="3e7eef48-3a60-8080-9adb-dc6ffe794815" class="" dir="auto">因此可以整理成：</p><blockquote id="3e7eef48-3a60-80e1-aee2-d7d96ad14134" class="" dir="auto"><strong>觀察 → 抽象 → 轉譯 → 統一</strong></blockquote><p id="3e7eef48-3a60-804e-b209-eaf690305100" class="" dir="auto">這也是字體設計非常重要的思考方式。</p><hr id="3e7eef48-3a60-8014-a09f-d63929cb9973" dir="auto"/><h2 id="3e7eef48-3a60-8091-81d7-e444005d1700" class="" dir="auto">十六、黑體可以成為創意的起點</h2><p id="3e7eef48-3a60-804b-bb6b-eef7c625dc7b" class="" dir="auto">一路研究下來，可以把黑體的創意延伸理解成：</p><p id="3e7eef48-3a60-80d1-b834-f8864cb7218b" class="" dir="auto">基本黑體</p><p id="3e7eef48-3a60-80df-9761-dd5b23382363" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8038-bd45-f3b6630efd26" class="" dir="auto">保留清楚、簡潔、容易辨識的骨架</p><p id="3e7eef48-3a60-80e5-ac84-c62701773daa" class="" dir="auto">↓</p><p id="3e7eef48-3a60-80f9-b644-d32fae107d09" class="" dir="auto">加入新的設計概念</p><p id="3e7eef48-3a60-808d-8f60-ee22428573dc" class="" dir="auto">↓</p><p id="3e7eef48-3a60-802f-8360-c133b0d0758a" class="" dir="auto">產生新的視覺性格</p><p id="3e7eef48-3a60-806f-9b52-ffaa28c94dd9" class="" dir="auto">例如：</p><blockquote id="3e7eef48-3a60-8094-90cd-c662693bf844" class="" dir="auto">黑體＋不同字重<p id="3e7eef48-3a60-80c7-aa26-f85163a657c5" class="" dir="auto">→ 強烈／安靜</p></blockquote><blockquote id="3e7eef48-3a60-80c0-942c-c005c705aac1" class="" dir="auto">黑體＋大量留白<p id="3e7eef48-3a60-802e-9e2b-e6c3c43a80e5" class="" dir="auto">→ 極簡質感</p></blockquote><blockquote id="3e7eef48-3a60-803d-9ff3-de6cbe9ab795" class="" dir="auto">黑體＋人文書寫<p id="3e7eef48-3a60-8028-800e-dd344ba60621" class="" dir="auto">→ 更具人文感的黑體</p></blockquote><blockquote id="3e7eef48-3a60-80a4-81fc-f7c5d302ae9f" class="" dir="auto">黑體＋明體<p id="3e7eef48-3a60-8057-a229-f55503c444d4" class="" dir="auto">→ 混合型視覺語言</p></blockquote><blockquote id="3e7eef48-3a60-80f2-a779-c82b1e019128" class="" dir="auto">黑體＋自然意象<p id="3e7eef48-3a60-8076-8bf2-c6667e8bb966" class="" dir="auto">→ 新的筆畫與造型</p></blockquote><blockquote id="3e7eef48-3a60-80ea-b5c0-deb6a8b0f4a8" class="" dir="auto">基本字形＋動物姿態<p id="3e7eef48-3a60-8066-9d12-faba6f2e17d4" class="" dir="auto">→ 新的創意字體語言</p></blockquote><p id="3e7eef48-3a60-8010-ab30-dcb96cc1cf6f" class="" dir="auto">因此：</p><blockquote id="3e7eef48-3a60-8000-8bf5-dc70a8d5fcb8" class="" dir="auto"><strong>黑體不是只有一種長相。</strong></blockquote><p id="3e7eef48-3a60-806f-ada0-feab87044b32" class="" dir="auto">它本身就具有非常大的設計延伸空間。</p><hr id="3e7eef48-3a60-80cc-b88c-e316020396b8" dir="auto"/><h2 id="3e7eef48-3a60-80a9-befd-c572f15cbcce" class="" dir="auto">十七、研究後，我對黑體的看法</h2><p id="3e7eef48-3a60-808b-abf8-f65f7be72cd3" class="" dir="auto">最開始：</p><blockquote id="3e7eef48-3a60-80fa-90b7-c04c292b6ba2" class="" dir="auto">「黑體就是正正、直直、黑黑粗粗的基本字。」</blockquote><p id="3e7eef48-3a60-80f1-aaa8-e58dba92c085" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8035-83c1-fa3e4a9ff510" class="" dir="auto">開始研究：</p><blockquote id="3e7eef48-3a60-80ea-aa28-ccae02ecb56b" class="" dir="auto">「原來黑體的筆畫、比例與視覺重量都是設計過的。」</blockquote><p id="3e7eef48-3a60-8029-9219-c0790ec0ad75" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8088-859b-d61c93a30491" class="" dir="auto">觀察品牌：</p><blockquote id="3e7eef48-3a60-802e-bb05-ed4f5bda5896" class="" dir="auto">「原來同樣是黑體，可以很強烈，也可以很安靜、有質感。」</blockquote><p id="3e7eef48-3a60-8074-943f-f72dd2fe5914" class="" dir="auto">↓</p><p id="3e7eef48-3a60-802c-8e73-f55f222c2846" class="" dir="auto">觀察教科書與社群媒體：</p><blockquote id="3e7eef48-3a60-80b6-9f10-fdd626d779b3" class="" dir="auto">「原來閱讀媒介的改變，也讓我們接觸字體的方式產生變化。」</blockquote><p id="3e7eef48-3a60-80e5-bf21-e77eea871ab0" class="" dir="auto">↓</p><p id="3e7eef48-3a60-80d6-b6ff-e66d11c6ffdd" class="" dir="auto">觀察字體網站與創意字體：</p><blockquote id="3e7eef48-3a60-80d5-aeab-faf134f8e311" class="" dir="auto">「原來黑體不只是完成的字體，也可以成為設計師創作新字體的基礎。」</blockquote><hr id="3e7eef48-3a60-809d-977f-c1a864b82fd9" dir="auto"/><h2 id="3e7eef48-3a60-80e4-8463-e2fc7023db65" class="" dir="auto">十八、黑體研究總結</h2><blockquote id="3e7eef48-3a60-80c0-bdc9-ff3ee7e674ec" class="" dir="auto"><strong>「黑體的特別，或許就在於它看起來並不特別。」</strong></blockquote><p id="3e7eef48-3a60-8080-99be-f7e4ce818e7c" class="" dir="auto">黑體太常出現在生活中，因此我們很容易忽略它。</p><p id="3e7eef48-3a60-806d-a415-d318cd46e258" class="" dir="auto">但當真正開始觀察之後，就會發現黑體看似簡單的橫、直與幾何結構之中，其實存在非常多細節。</p><p id="3e7eef48-3a60-80ab-a93b-e6d921bffa8f" class="" dir="auto">它既可以：</p><ul id="3e7eef48-3a60-808b-a0f8-ebb2bcd0abee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">快速傳達資訊</li></ul><ul id="3e7eef48-3a60-8026-94b8-f8009d14bf1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提高文字辨識度</li></ul><ul id="3e7eef48-3a60-8010-b98c-c99de822d4fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立資訊層級</li></ul><ul id="3e7eef48-3a60-8052-82ad-c4aa586ea095" class="bulleted-list" dir="auto"><li style="list-style-type:disc">塑造品牌個性</li></ul><ul id="3e7eef48-3a60-8001-99b9-e78025ed670e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適應手機與社群閱讀</li></ul><ul id="3e7eef48-3a60-800a-899b-fa96fdf0ecba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現簡約與質感</li></ul><p id="3e7eef48-3a60-80e6-a98b-dca28aed3310" class="" dir="auto">甚至還可以成為設計師創造新字體的基礎。</p><p id="3e7eef48-3a60-80fc-a103-cda21e218ecf" class="" dir="auto">因此，我原本認為黑體只是最普通、最基本的字體；研究之後反而發現：</p><blockquote id="3e7eef48-3a60-805f-9723-ea3fac3bafb6" class="" dir="auto"><strong>黑體不是創作的終點，它也可以是創作的起點。</strong></blockquote><hr id="3e7eef48-3a60-804e-b26c-eeec8eb10a27" dir="auto"/><h2 id="3e7eef48-3a60-8094-9c6b-e9bedfec159d" class="block-color-default_background" data-notion-highlight="default_background" dir="auto">Part 2｜互補色與高對比配色研究</h2><h2 id="3e7eef48-3a60-80a5-9fc5-fb2aeb04eb11" class="" dir="auto">一、為什麼開始注意互補色？</h2><p id="3e7eef48-3a60-804f-bf13-d2f9e26782f8" class="" dir="auto">一開始想到生活中的高對比品牌時，我很快想到：</p><ul id="3e7eef48-3a60-80ef-9d1a-df1ea47f5738" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IKEA</li></ul><ul id="3e7eef48-3a60-8009-b2fd-f55800e0bf1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">韓國 CU</li></ul><ul id="3e7eef48-3a60-803b-85f4-e4baade2dcdc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">7-ELEVEN</li></ul><ul id="3e7eef48-3a60-80f6-b7a4-f88ed6a9a4b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Visa</li></ul><ul id="3e7eef48-3a60-8006-b0cd-f9637517fdb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">家樂福</li></ul><ul id="3e7eef48-3a60-8003-8aa4-dbbec2f580ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">全聯</li></ul><p id="3e7eef48-3a60-80a7-8806-ee2a35377ec0" class="" dir="auto">這些品牌都有一個共同特色：</p><blockquote id="3e7eef48-3a60-804c-beff-f6316bb51cdf" class="" dir="auto"><strong>使用差異相當明顯的顏色建立品牌識別。</strong></blockquote><p id="3e7eef48-3a60-80f5-a348-f2d27f0cb666" class="" dir="auto">最開始很容易把這些配色全部理解成：</p><blockquote id="3e7eef48-3a60-80d3-84ac-eea54f7bc8c3" class="" dir="auto">「兩個差很多的顏色＝互補色。」</blockquote><p id="3e7eef48-3a60-8025-8186-c90b3df09cc1" class="" dir="auto">但進一步研究之後才發現：</p><blockquote id="3e7eef48-3a60-8059-9daa-fd0c9439bf68" class="" dir="auto"><strong>高對比配色 ≠ 互補色。</strong></blockquote><p id="3e7eef48-3a60-8030-ba7d-ce3d01914a48" class="" dir="auto">互補色只是形成高色彩對比的其中一種方法。</p><hr id="3e7eef48-3a60-80db-b0ae-f727e8016f42" dir="auto"/><h2 id="3e7eef48-3a60-8014-8a84-d70bce42cb36" class="" dir="auto">二、什麼是互補色？</h2><p id="3e7eef48-3a60-803a-a86b-d51291f4fa35" class="" dir="auto">互補色（Complementary Colors）最基本的概念是：</p><blockquote id="3e7eef48-3a60-8038-b007-c8f35c007203" class="" dir="auto"><strong>在色相環中位於彼此相對位置的兩個色相。</strong></blockquote><p id="3e7eef48-3a60-80c9-9422-e76af8fc06be" class="" dir="auto">以傳統美術常見的 RYB 色相環來說，最典型的三組為：</p><table id="3e7eef48-3a60-80c6-9801-cfc1ff9bb182" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e7eef48-3a60-8073-b5bf-d969ae8395f7" dir="ltr"><th id="\mwo" class="simple-table-header-color simple-table-header">顏色</th><th id="\NIr" class="simple-table-header-color simple-table-header">互補色</th></tr></thead><tbody><tr id="3e7eef48-3a60-8025-88f1-ea15f3d93e56" dir="ltr"><td id="\mwo" class="">紅</td><td id="\NIr" class="">綠</td></tr><tr id="3e7eef48-3a60-80ae-b321-f09bd4ffe7ed" dir="ltr"><td id="\mwo" class="">藍</td><td id="\NIr" class="">橙</td></tr><tr id="3e7eef48-3a60-8047-8f84-ee4967f3d6c3" dir="ltr"><td id="\mwo" class="">黃</td><td id="\NIr" class="">紫</td></tr></tbody></table><p id="3e7eef48-3a60-803f-9826-fed8fa31cfd6" class="" dir="auto">可以把色相環想像成一個圓形房間。</p><p id="3e7eef48-3a60-80f3-8b36-cc36e7d63482" class="" dir="auto">如果藍色站在這一邊，正對面的橙色就是它的互補色。</p><hr id="3e7eef48-3a60-8005-b494-ffde802e2927" dir="auto"/><h2 id="3e7eef48-3a60-808d-b654-c9fdc7079c26" class="" dir="auto">三、為什麼叫做「互補色」？</h2><p id="3e7eef48-3a60-8069-8d0c-d62e80f7d3d6" class="" dir="auto">「互補」並不是因為兩個顏色很相似。</p><p id="3e7eef48-3a60-8091-a4f0-ea0583c0c3ae" class="" dir="auto">恰恰相反：</p><blockquote id="3e7eef48-3a60-80b4-8398-c482176b6e0a" class="" dir="auto"><strong>它們的色相差異非常大。</strong></blockquote><p id="3e7eef48-3a60-8093-844f-dcab4cdbfa8f" class="" dir="auto">以傳統 RYB 色彩概念來理解：</p><p id="3e7eef48-3a60-803c-b166-f8b51f5b2daa" class="" dir="auto">綠＝黃＋藍</p><p id="3e7eef48-3a60-80f3-8f71-ee2ee295836a" class="" dir="auto">因此：</p><p id="3e7eef48-3a60-80fd-8e38-c36d8282071b" class="" dir="auto">紅＋綠</p><p id="3e7eef48-3a60-80ce-a9c5-d2a95a74fc0b" class="" dir="auto">＝紅＋黃＋藍</p><p id="3e7eef48-3a60-8030-a7cd-e290887f7e72" class="" dir="auto">也就是三個傳統基本色的成分被補足。</p><p id="3e7eef48-3a60-80f3-9447-d989bcc48e31" class="" dir="auto">同樣：</p><p id="3e7eef48-3a60-802d-b180-f752d0403868" class="" dir="auto">藍 ↔ 橙（紅＋黃）</p><p id="3e7eef48-3a60-8027-a732-e5802d5a284b" class="" dir="auto">黃 ↔ 紫（紅＋藍）</p><p id="3e7eef48-3a60-802b-992b-ed883d8563da" class="" dir="auto">因此可以用一句比較直覺的方式理解：</p><blockquote id="3e7eef48-3a60-8028-9b28-eed0b3f5543b" class="" dir="auto"><strong>「你缺少的色彩成分，剛好由另一個顏色補給你。」</strong></blockquote><hr id="3e7eef48-3a60-80f8-96b9-d94cebfdabe2" dir="auto"/><h2 id="3e7eef48-3a60-80af-b848-e755693e04cf" class="" dir="auto">四、互補色不只有一套答案</h2><p id="3e7eef48-3a60-80d8-b981-e49e14e42f5a" class="" dir="auto">「哪兩個顏色互補」其實和使用的色彩系統有關。</p><h3 id="3e7eef48-3a60-802e-b323-cfe480e096f6" class="" dir="auto">傳統 RYB 色相環</h3><ul id="3e7eef48-3a60-802f-ad68-fdfcc5bdf8af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅 ↔ 綠</li></ul><ul id="3e7eef48-3a60-806f-8946-f09e49b9b903" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍 ↔ 橙</li></ul><ul id="3e7eef48-3a60-80cf-b49d-f0614878a113" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃 ↔ 紫</li></ul><h3 id="3e7eef48-3a60-8068-8630-c8653bc32fdc" class="" dir="auto">RGB 光色系統</h3><ul id="3e7eef48-3a60-8080-b8d4-d89634a6b51a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Red ↔ Cyan</li></ul><ul id="3e7eef48-3a60-8065-b95b-eec765c427a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Green ↔ Magenta</li></ul><ul id="3e7eef48-3a60-808a-a590-e1187606ad6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Blue ↔ Yellow</li></ul><p id="3e7eef48-3a60-80eb-9105-ee4b31d15711" class="" dir="auto">因此，「互補色」不能完全脫離色彩模型討論。</p><p id="3e7eef48-3a60-8051-a519-dfd45cdd8ba6" class="" dir="auto">這也讓 IKEA 成為一個很有趣的案例。</p><hr id="3e7eef48-3a60-80b0-950a-db098401d69e" dir="auto"/><h2 id="3e7eef48-3a60-805f-a599-fcbfe129caee" class="" dir="auto">五、IKEA：原本以為是互補色</h2><p id="3e7eef48-3a60-80c9-b41a-db0887701ff7" class="" dir="auto">IKEA 最具代表性的品牌配色是：</p><blockquote id="3e7eef48-3a60-806d-91a3-e0bfe54ae809" class="" dir="auto">藍＋黃</blockquote><p id="3e7eef48-3a60-80f1-9623-c81169da901c" class="" dir="auto">一開始看到兩個顏色具有非常強烈的對比，很容易直覺認為：</p><blockquote id="3e7eef48-3a60-806e-9c96-d72d9a235239" class="" dir="auto">「這應該就是互補色吧？」</blockquote><p id="3e7eef48-3a60-80ba-8da4-f256f5a41eab" class="" dir="auto">但進一步研究後發現：</p><blockquote id="3e7eef48-3a60-8024-8cee-c73920f7981f" class="" dir="auto"><strong>在傳統 RYB 色相環中，藍＋黃並不是典型互補色。</strong></blockquote><p id="3e7eef48-3a60-80eb-80ff-cec581e91865" class="" dir="auto">然而在 RGB 光色概念中，Blue 與 Yellow 可以形成互補關係。</p><p id="3e7eef48-3a60-80dc-a7c0-f3684ac51b96" class="" dir="auto">因此 IKEA 也讓我發現：</p><blockquote id="3e7eef48-3a60-8010-83b3-c21356d9fa5d" class="" dir="auto"><strong>「看起來非常對比」和「是不是傳統互補色」是兩個不同的問題。</strong></blockquote><hr id="3e7eef48-3a60-80b0-9be8-ca8f11a36385" dir="auto"/><h2 id="3e7eef48-3a60-80b1-aac4-c90e3da3635c" class="" dir="auto">六、為什麼 IKEA 藍＋黃還是非常醒目？</h2><p id="3e7eef48-3a60-80e4-98dd-f84e41beffc6" class="" dir="auto">即使不按照傳統 RYB 互補色來看，藍黃仍然可以形成非常強烈的視覺辨識度。</p><p id="3e7eef48-3a60-80e9-998d-d379dff1c31d" class="" dir="auto">原因包括：</p><h3 id="3e7eef48-3a60-805a-a245-de868269678c" class="" dir="auto">1. 色相差異</h3><p id="3e7eef48-3a60-8035-9ea7-e501bb7b9935" class="" dir="auto">藍與黃本身具有很大的色相差異。</p><h3 id="3e7eef48-3a60-80af-a454-fb68a9a5f240" class="" dir="auto">2. 明度差異</h3><p id="3e7eef48-3a60-8070-97b2-f3b4c19b0190" class="" dir="auto">典型 IKEA 配色中：</p><blockquote id="3e7eef48-3a60-80bc-9e6b-f83be9bbdccb" class="" dir="auto">深藍＋亮黃</blockquote><p id="3e7eef48-3a60-80fc-9412-d691df498e0f" class="" dir="auto">具有非常明顯的明暗差。</p><h3 id="3e7eef48-3a60-8041-a225-fed9a31d1817" class="" dir="auto">3. 冷暖對比</h3><blockquote id="3e7eef48-3a60-802d-8e7f-f6fc10bb68da" class="" dir="auto">藍＝偏冷<p id="3e7eef48-3a60-80e4-ba6d-f818e52499eb" class="" dir="auto">黃＝偏暖</p></blockquote><p id="3e7eef48-3a60-8081-a4e7-dd8bbb65843f" class="" dir="auto">因此形成明顯的冷暖差異。</p><h3 id="3e7eef48-3a60-80f8-82c8-df91d55948cc" class="" dir="auto">4. 高彩度</h3><p id="3e7eef48-3a60-8087-acdc-e3980b5af470" class="" dir="auto">IKEA 並不是使用：</p><blockquote id="3e7eef48-3a60-8087-ba5b-eeb461dbe022" class="" dir="auto">灰藍＋米黃</blockquote><p id="3e7eef48-3a60-80ce-a016-fcb3e7039cc2" class="" dir="auto">而是相當鮮明的：</p><blockquote id="3e7eef48-3a60-804a-b897-dca87252a911" class="" dir="auto">藍＋黃</blockquote><p id="3e7eef48-3a60-80b2-9983-fe8a19567fea" class="" dir="auto">因此色彩存在感更強。</p><h3 id="3e7eef48-3a60-8031-bd59-d53d20358ea0" class="" dir="auto">5. 大面積、簡單圖形</h3><p id="3e7eef48-3a60-8034-a292-c0498de7afbf" class="" dir="auto">簡單的大色塊讓顏色本身更容易被辨認。</p><h3 id="3e7eef48-3a60-8060-bbb0-f9cef6f5b85a" class="" dir="auto">6. 長期品牌使用</h3><p id="3e7eef48-3a60-809e-9410-d92fe1090a6e" class="" dir="auto">長期一致使用之後：</p><blockquote id="3e7eef48-3a60-8073-957b-c8c3df1e3dcc" class="" dir="auto">藍＋黃 → IKEA</blockquote><p id="3e7eef48-3a60-80d0-9841-f58aaa87ff06" class="" dir="auto">逐漸成為消費者的品牌記憶。</p><h3 id="3e7eef48-3a60-806e-8ea1-d2dd528c2d7c" class="" dir="auto">7. 瑞典文化連結</h3><p id="3e7eef48-3a60-80e5-a101-dc3ad1e6a11e" class="" dir="auto">藍＋黃也是瑞典國旗的重要配色。</p><p id="3e7eef48-3a60-801c-8b2f-da8f9cae8225" class="" dir="auto">因此這套顏色除了具有視覺效果，也能與 IKEA 的瑞典品牌來源產生連結。</p><hr id="3e7eef48-3a60-8082-afc2-fa5c3e755d44" dir="auto"/><h2 id="3e7eef48-3a60-8020-9c63-c3272b1d2969" class="" dir="auto">七、互補色配色的組成</h2><p id="3e7eef48-3a60-807b-a391-c419fba59e01" class="" dir="auto">互補色配色最基本的結構是：</p><blockquote id="3e7eef48-3a60-8011-8957-f4d1f43d3fff" class="" dir="auto"><strong>主色＋色相環另一端的互補色</strong></blockquote><p id="3e7eef48-3a60-80fa-9438-e1d9ceaa0cbe" class="" dir="auto">例如：</p><ul id="3e7eef48-3a60-80e3-b053-f9ae098c69c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅＋綠</li></ul><ul id="3e7eef48-3a60-8083-a01a-ff650818cb01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍＋橙</li></ul><ul id="3e7eef48-3a60-805f-87b4-c7261689c562" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃＋紫</li></ul><p id="3e7eef48-3a60-8073-a0af-e8d5cf4ba888" class="" dir="auto">但真正的設計並不代表：</p><blockquote id="3e7eef48-3a60-80e3-8aeb-c547c3deced7" class="" dir="auto">50% 主色＋50% 互補色</blockquote><p id="3e7eef48-3a60-80dd-9271-c8421620fcc6" class="" dir="auto">因為兩個高彩度互補色平均使用時，很容易互相搶奪視覺焦點。</p><hr id="3e7eef48-3a60-8056-be99-d8634a8dc4b3" dir="auto"/><h2 id="3e7eef48-3a60-806d-836a-e7da1f2f990b" class="" dir="auto">八、實際設計中的互補色</h2><p id="3e7eef48-3a60-8039-b97d-f348a420d248" class="" dir="auto">比較常見的方式是：</p><blockquote id="3e7eef48-3a60-80b1-91cf-eacb526dc136" class="" dir="auto"><strong>主色＋互補強調色＋中性色</strong></blockquote><p id="3e7eef48-3a60-80bc-9888-e2101998f241" class="" dir="auto">例如：</p><ul id="3e7eef48-3a60-803f-84db-c3d051c16747" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍 70%</li></ul><ul id="3e7eef48-3a60-803a-8ba0-f46e7461bac8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白／灰 20%</li></ul><ul id="3e7eef48-3a60-8085-8ba3-f5e556177d49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橙 10%</li></ul><p id="3e7eef48-3a60-8085-959c-e09b1049ee9a" class="" dir="auto">藍色負責建立整體畫面；</p><p id="3e7eef48-3a60-80bc-b4f5-e0db95367583" class="" dir="auto">白色與灰色提供喘息空間；</p><p id="3e7eef48-3a60-809a-9b51-e8077de3b991" class="" dir="auto">橙色則負責吸引目光。</p><p id="3e7eef48-3a60-806e-94df-e4e55ca1dffa" class="" dir="auto">因此：</p><blockquote id="3e7eef48-3a60-8073-aba2-cbc116ce4f45" class="" dir="auto"><strong>互補色不是兩個顏色各占一半，而是一種「對比關係」。</strong></blockquote><hr id="3e7eef48-3a60-80b3-8811-ddf19c0df8c7" dir="auto"/><h2 id="3e7eef48-3a60-80ee-85d1-e67b90907b5c" class="" dir="auto">九、互補色不一定要非常鮮豔</h2><p id="3e7eef48-3a60-8080-ab94-dddc824810c7" class="" dir="auto">很多人看到互補色會想到：</p><blockquote id="3e7eef48-3a60-8086-ac56-f3d0e54acfa8" class="" dir="auto">鮮紅＋鮮綠<p id="3e7eef48-3a60-8095-9dce-f6bd2b1d6a08" class="" dir="auto">鮮藍＋鮮橙</p><p id="3e7eef48-3a60-80bc-b2c6-e26b26442683" class="" dir="auto">鮮黃＋鮮紫</p></blockquote><p id="3e7eef48-3a60-807c-8ddb-f0a424f377cc" class="" dir="auto">因此容易認為：</p><blockquote id="3e7eef48-3a60-8025-87f9-f5725dab4672" class="" dir="auto">「互補色就是很吵、很鮮豔。」</blockquote><p id="3e7eef48-3a60-803a-b966-e5671bd4777e" class="" dir="auto">但其實可以調整：</p><ul id="3e7eef48-3a60-8013-b519-e68461dbbae7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">彩度</li></ul><ul id="3e7eef48-3a60-8086-84cf-f200667c18dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明度</li></ul><ul id="3e7eef48-3a60-80e8-a5fb-e5e1e612ef89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">面積比例</li></ul><p id="3e7eef48-3a60-803a-92c9-ef15020e2d79" class="" dir="auto">例如：</p><blockquote id="3e7eef48-3a60-806a-9bda-cdba71151ada" class="" dir="auto">鮮紅＋鮮綠<p id="3e7eef48-3a60-8075-8897-e4879a77210e" class="" dir="auto">↓</p><p id="3e7eef48-3a60-801c-bda4-cfcdcde1a1fb" class="" dir="auto">酒紅＋墨綠</p></blockquote><p id="3e7eef48-3a60-80d0-b5b7-d0283c33039d" class="" dir="auto">或：</p><blockquote id="3e7eef48-3a60-8027-869d-d0197befc395" class="" dir="auto">鮮藍＋鮮橙<p id="3e7eef48-3a60-8022-b045-f697f3bc513d" class="" dir="auto">↓</p><p id="3e7eef48-3a60-80a3-8559-f473f522f1c7" class="" dir="auto">灰藍＋土橙</p></blockquote><p id="3e7eef48-3a60-804c-9c26-d146cd616e77" class="" dir="auto">仍然可以保有色彩對比，但整體感覺會變得更加：</p><blockquote id="3e7eef48-3a60-80cd-ab79-f92886552603" class="" dir="auto">沉穩、成熟、細緻。</blockquote><p id="3e7eef48-3a60-806f-b905-db8686d20d01" class="" dir="auto">因此：</p><blockquote id="3e7eef48-3a60-80c6-92c1-eba23788ac0d" class="" dir="auto"><strong>互補色 ≠ 鮮豔。</strong></blockquote><p id="3e7eef48-3a60-805f-9494-fc911b9bb0b7" class="" dir="auto">這就像：</p><blockquote id="3e7eef48-3a60-8048-9563-fcf597f00915" class="" dir="auto"><strong>黑體 ≠ 粗體。</strong></blockquote><hr id="3e7eef48-3a60-8041-9168-d28e5a76fa0d" dir="auto"/><h2 id="3e7eef48-3a60-8002-8817-ea8d4e2488e9" class="" dir="auto">十、生活中的互補色／高對比案例</h2><h2 id="3e7eef48-3a60-80eb-85ad-e1189addc20f" class="" dir="auto">1. IKEA</h2><p id="3e7eef48-3a60-8067-820e-f582970cfc2c" class="" dir="auto">藍＋黃。</p><p id="3e7eef48-3a60-805b-bbe9-c6bf0be80e3f" class="" dir="auto">不是傳統 RYB 最典型的互補色，但具有：</p><ul id="3e7eef48-3a60-803d-a53d-d2112029ae80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色相差</li></ul><ul id="3e7eef48-3a60-80c9-b736-fcddcf9df9a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明度差</li></ul><ul id="3e7eef48-3a60-8011-b3ec-c7200f452284" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冷暖差</li></ul><ul id="3e7eef48-3a60-8071-8173-dae81d10da9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度</li></ul><p id="3e7eef48-3a60-8038-b3f1-d86d283e4ffb" class="" dir="auto">因此具有非常強的品牌辨識度。</p><hr id="3e7eef48-3a60-80dc-b414-f01ede37f79f" dir="auto"/><h2 id="3e7eef48-3a60-80ae-913a-cda4d4154cb9" class="" dir="auto">2. 7-ELEVEN</h2><p id="3e7eef48-3a60-8038-ad4e-e8d4c66cdb77" class="" dir="auto">紅／橙＋綠。</p><p id="3e7eef48-3a60-80fe-9035-d627f0ff8803" class="" dir="auto">其中包含非常明顯的紅綠方向色彩對比。</p><p id="3e7eef48-3a60-8004-bb3d-e8d96d16f321" class="" dir="auto">便利商店招牌需要在複雜街景、夜晚及遠距離下快速被辨認，因此鮮明色彩具有實際功能。</p><hr id="3e7eef48-3a60-80ed-b62f-fa045a6daf95" dir="auto"/><h2 id="3e7eef48-3a60-8083-8b7e-c5c8901877ad" class="" dir="auto">3. 韓國 CU</h2><p id="3e7eef48-3a60-8006-8d54-c4e558c0dce3" class="" dir="auto">紫＋綠。</p><p id="3e7eef48-3a60-8062-ae8e-dda91b5006f6" class="" dir="auto">雖然不是傳統 RYB 最標準的互補組合，但具有非常強烈的色相差異。</p><p id="3e7eef48-3a60-8055-a746-cd5c4e80f947" class="" dir="auto">在便利商店競爭環境中形成獨特識別。</p><hr id="3e7eef48-3a60-80a5-83dd-e93baf423481" dir="auto"/><h2 id="3e7eef48-3a60-80a8-b762-e7bef0ffadc1" class="" dir="auto">4. Visa</h2><p id="3e7eef48-3a60-80a3-8594-e70e0000d64c" class="" dir="auto">經典識別曾大量使用：</p><blockquote id="3e7eef48-3a60-800f-9bfa-f5bcc18a505d" class="" dir="auto">藍＋黃／金</blockquote><p id="3e7eef48-3a60-80b9-abb8-f2a0d654e38e" class="" dir="auto">形成非常清楚的色彩區隔與品牌記憶。</p><hr id="3e7eef48-3a60-804b-9f41-f391ec5d5455" dir="auto"/><h2 id="3e7eef48-3a60-8014-87c1-e4ce999b164e" class="" dir="auto">5. 家樂福</h2><p id="3e7eef48-3a60-809d-95e2-d976030e73a2" class="" dir="auto">紅＋藍。</p><p id="3e7eef48-3a60-80f3-8144-c99fed3e3724" class="" dir="auto">並不是傳統 RYB 標準互補色，而是非常典型的高對比品牌配色。</p><hr id="3e7eef48-3a60-808b-93d6-cd434e2bfb04" dir="auto"/><h2 id="3e7eef48-3a60-8009-973a-cf6553fd0a56" class="" dir="auto">6. 全聯</h2><p id="3e7eef48-3a60-80e2-9b34-df65d44cc269" class="" dir="auto">紅＋藍。</p><p id="3e7eef48-3a60-8085-88d2-fb4c08592c2c" class="" dir="auto">同樣屬於高色彩對比，而非標準 RYB 互補色。</p><hr id="3e7eef48-3a60-80e4-907c-cde3c8877606" dir="auto"/><h2 id="3e7eef48-3a60-8005-8500-f23f4e6d8b7b" class="" dir="auto">7. Los Angeles Lakers</h2><p id="3e7eef48-3a60-806f-a1a0-f56dd50d0eba" class="" dir="auto">紫＋金黃。</p><p id="3e7eef48-3a60-80f5-8a13-f1517cba1c49" class="" dir="auto">接近傳統：</p><blockquote id="3e7eef48-3a60-80dc-a5a2-de4d418af38b" class="" dir="auto">紫 ↔ 黃</blockquote><p id="3e7eef48-3a60-8033-b6cd-f932bdc57ae7" class="" dir="auto">的互補關係。</p><p id="3e7eef48-3a60-807b-855a-d3bc9dec169f" class="" dir="auto">球衣、球場、轉播與周邊商品大量重複使用，形成非常強烈的球隊識別。</p><hr id="3e7eef48-3a60-80dd-96ec-d4988e328786" dir="auto"/><h2 id="3e7eef48-3a60-8027-aad1-e329784196a0" class="" dir="auto">8. Fanta</h2><p id="3e7eef48-3a60-80d6-90f6-fe647117e57f" class="" dir="auto">橙＋藍。</p><p id="3e7eef48-3a60-80be-ade1-f9e8f1af302c" class="" dir="auto">接近非常典型的：</p><blockquote id="3e7eef48-3a60-80bc-835f-eba0400b5395" class="" dir="auto">藍 ↔ 橙</blockquote><p id="3e7eef48-3a60-80a0-8996-c7dcac397a92" class="" dir="auto">互補方向。</p><p id="3e7eef48-3a60-809d-bf05-d88766972371" class="" dir="auto">在便利商店飲料櫃中，鮮明色彩也有助於商品從大量競爭包裝中被注意。</p><hr id="3e7eef48-3a60-80ee-9466-eaa91d5ca1ec" dir="auto"/><h2 id="3e7eef48-3a60-802e-93ce-dfe1977e15ab" class="" dir="auto">9. FedEx</h2><p id="3e7eef48-3a60-804c-85b6-ea32cd41e592" class="" dir="auto">紫＋橙。</p><p id="3e7eef48-3a60-8075-9f86-ccb4f603ad71" class="" dir="auto">不是傳統 RYB 標準互補組合，但色相差異非常明顯。</p><p id="3e7eef48-3a60-80ab-a759-f642eedc7f95" class="" dir="auto">Logo 大量出現在：</p><ul id="3e7eef48-3a60-80c0-89f4-e427faea4a88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貨車</li></ul><ul id="3e7eef48-3a60-806d-8559-eb514f4c4096" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飛機</li></ul><ul id="3e7eef48-3a60-80db-95ba-ee13e10a9e51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙箱</li></ul><ul id="3e7eef48-3a60-80e4-98c8-c1da26261253" class="bulleted-list" dir="auto"><li style="list-style-type:disc">制服</li></ul><ul id="3e7eef48-3a60-8033-804a-f01b13204657" class="bulleted-list" dir="auto"><li style="list-style-type:disc">物流中心</li></ul><p id="3e7eef48-3a60-80c4-86fd-f4c50075cdd8" class="" dir="auto">因此遠距離辨識非常重要。</p><hr id="3e7eef48-3a60-80a2-8064-cfd4bae2c73c" dir="auto"/><h2 id="3e7eef48-3a60-80b4-a398-c17bd1a8b50b" class="" dir="auto">10. Firefox</h2><p id="3e7eef48-3a60-80f3-8ca5-ff5c1dc27578" class="" dir="auto">橙＋藍／紫藍。</p><p id="3e7eef48-3a60-8048-b5e4-d26b808a9d46" class="" dir="auto">暖色與冷色形成明顯的視覺分離。</p><p id="3e7eef48-3a60-8076-ad27-cecc0ef63b2d" class="" dir="auto">也能延伸到：</p><blockquote id="3e7eef48-3a60-8053-a21f-c7d0d2f33c74" class="" dir="auto">App Icon 為什麼需要高辨識配色？</blockquote><p id="3e7eef48-3a60-80e9-9eab-e1a85891aa0f" class="" dir="auto">因為手機上的圖示尺寸很小，使用者需要快速找到目標。</p><hr id="3e7eef48-3a60-806b-b393-cc6585c76422" dir="auto"/><h2 id="3e7eef48-3a60-8080-b6d1-daa9a41f49d8" class="" dir="auto">十一、不只是品牌：生活中的互補色</h2><h2 id="3e7eef48-3a60-80c3-a38b-e1564f165bf4" class="" dir="auto">1. 紅綠燈</h2><blockquote id="3e7eef48-3a60-8045-a0c5-de177635795c" class="" dir="auto">紅＝停止<p id="3e7eef48-3a60-800e-933a-e05584a5202c" class="" dir="auto">綠＝通行</p></blockquote><p id="3e7eef48-3a60-800a-8858-ddb5c4f78df5" class="" dir="auto">紅綠本身具有明顯色彩差異，同時又被賦予相反的行為意義。</p><p id="3e7eef48-3a60-8043-97c6-e367d80ae0d9" class="" dir="auto">因此形成：</p><blockquote id="3e7eef48-3a60-8066-93c2-fa0f6e822259" class="" dir="auto"><strong>色彩對立＋語意對立</strong></blockquote><p id="3e7eef48-3a60-8007-8d93-eb5abd0612c2" class="" dir="auto">不過交通號誌顏色的形成也涉及歷史、標準化與實際辨識需求，不能單純理解成「因為紅綠是互補色」。</p><hr id="3e7eef48-3a60-80a8-88a3-dbe306abe5e9" dir="auto"/><h2 id="3e7eef48-3a60-8034-b30a-dd7007c5d6cf" class="" dir="auto">2. 聖誕節</h2><p id="3e7eef48-3a60-80d6-b80e-ca1213179850" class="" dir="auto">紅＋綠已經形成非常強烈的文化聯想。</p><p id="3e7eef48-3a60-80f3-bb1a-c956d2c2f411" class="" dir="auto">甚至不需要寫：</p><blockquote id="3e7eef48-3a60-8008-afad-e2da5acb7cca" class="" dir="auto">Christmas</blockquote><p id="3e7eef48-3a60-80ad-8f15-da88c1475efc" class="" dir="auto">只要看到：</p><blockquote id="3e7eef48-3a60-80fa-9fd4-fbe29323dd39" class="" dir="auto">紅＋綠＋白</blockquote><p id="3e7eef48-3a60-80e1-bf7d-c65d7aa34d77" class="" dir="auto">很多人就可能聯想到聖誕節。</p><p id="3e7eef48-3a60-8023-a30e-e9855746dfc9" class="" dir="auto">因此可以發現：</p><blockquote id="3e7eef48-3a60-8043-8750-c23419aa431c" class="" dir="auto"><strong>配色不只有視覺意義，也會累積文化意義。</strong></blockquote><hr id="3e7eef48-3a60-8085-acf9-d2a9e0dd6ede" dir="auto"/><h2 id="3e7eef48-3a60-801b-b68c-de27bcc60f16" class="" dir="auto">3. 電影 Teal &amp; Orange</h2><p id="3e7eef48-3a60-801c-9d6b-e412149c87fd" class="" dir="auto">許多電影與影像作品會使用：</p><blockquote id="3e7eef48-3a60-8025-b53b-f8bb7eaafe8c" class="" dir="auto">青藍背景＋偏橙人物／膚色</blockquote><p id="3e7eef48-3a60-8060-8c18-f570522a0908" class="" dir="auto">形成所謂的：</p><blockquote id="3e7eef48-3a60-80d1-8c43-e1a7dfb2e36f" class="" dir="auto"><strong>Teal &amp; Orange</strong></blockquote><p id="3e7eef48-3a60-8054-a9e1-c78b743cdc29" class="" dir="auto">利用冷暖與近互補方向的色彩差異，讓人物從背景中更加突出。</p><p id="3e7eef48-3a60-8012-85df-dcccb9215d25" class="" dir="auto">因此互補／高對比配色還可以用來：</p><blockquote id="3e7eef48-3a60-80ed-bc64-fc0e7430ccc3" class="" dir="auto"><strong>控制觀眾的視線。</strong></blockquote><hr id="3e7eef48-3a60-80b4-92be-f3bede578b3b" dir="auto"/><h2 id="3e7eef48-3a60-807d-92bd-fd1f3d43c6ef" class="" dir="auto">4. 超市商品與促銷標籤</h2><p id="3e7eef48-3a60-8040-ad38-f2571458efbd" class="" dir="auto">在全聯、家樂福等超市裡，貨架本身就是一個資訊非常複雜的環境：</p><blockquote id="3e7eef48-3a60-8051-9309-ec0289a31308" class="" dir="auto">商品＋Logo＋價格＋文字＋圖片＋促銷</blockquote><p id="3e7eef48-3a60-80ae-8798-ea3264b254b2" class="" dir="auto">因此商品包裝與促銷標籤常利用：</p><ul id="3e7eef48-3a60-80b3-9f17-ec654c0c7913" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度</li></ul><ul id="3e7eef48-3a60-8017-8d77-d87879270b01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明度差</li></ul><ul id="3e7eef48-3a60-80b3-ba42-fd6af8d9b8b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大字</li></ul><ul id="3e7eef48-3a60-809d-9cd9-f29a503067c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高色彩對比</li></ul><p id="3e7eef48-3a60-80d2-9de7-fa8379ee21d8" class="" dir="auto">讓：</p><blockquote id="3e7eef48-3a60-80f3-a6f2-f619f017eaac" class="" dir="auto">SALE<p id="3e7eef48-3a60-8036-b127-f61fe7b618a9" class="" dir="auto">NEW</p><p id="3e7eef48-3a60-8051-be02-e30cf0153e44" class="" dir="auto">買一送一</p><p id="3e7eef48-3a60-80e1-904d-f00e35d95ecc" class="" dir="auto">特價</p></blockquote><p id="3e7eef48-3a60-802e-91a7-f228d57c63aa" class="" dir="auto">快速被消費者看到。</p><hr id="3e7eef48-3a60-808b-9292-f2873f4ed61f" dir="auto"/><h2 id="3e7eef48-3a60-8042-8931-edd2b3422f47" class="" dir="auto">5. 紫色花朵＋黃色花蕊</h2><p id="3e7eef48-3a60-8070-8eb1-f1093167a456" class="" dir="auto">自然界也能看到類似的互補關係。</p><p id="3e7eef48-3a60-8020-8d37-df70b91754d3" class="" dir="auto">例如：</p><blockquote id="3e7eef48-3a60-80a6-9a1b-e7c6953343c5" class="" dir="auto">紫色花瓣＋黃色花蕊</blockquote><p id="3e7eef48-3a60-80a4-bfb2-d97a1e7d6fc0" class="" dir="auto">形成紫黃方向的明顯色彩對比。</p><hr id="3e7eef48-3a60-80df-b05b-d2397c2816f9" dir="auto"/><h2 id="3e7eef48-3a60-80b4-b69f-c65d41977975" class="" dir="auto">6. 藍天／海洋＋橙色夕陽</h2><p id="3e7eef48-3a60-80c7-adba-f62b30d89710" class="" dir="auto">自然界中非常典型的高色彩對比：</p><blockquote id="3e7eef48-3a60-8030-8e39-f6aa0afc17cb" class="" dir="auto">藍色天空／海洋＋橙色夕陽</blockquote><p id="3e7eef48-3a60-8067-8c64-c6b652f2b4d9" class="" dir="auto">這也能幫助理解為什麼攝影、電影與廣告如此喜歡使用藍橙方向的配色。</p><hr id="3e7eef48-3a60-803e-a2fb-ee31cea995e8" dir="auto"/><h2 id="3e7eef48-3a60-808b-b239-e9ef56085967" class="" dir="auto">十二、品牌為什麼喜歡互補色或高對比配色？</h2><h2 id="3e7eef48-3a60-80d2-8724-c83b20fc0a9f" class="" dir="auto">1. 更容易吸引視線</h2><p id="3e7eef48-3a60-80ca-af4c-f77e3bd9a121" class="" dir="auto">色相、明度、彩度或冷暖差異較大的配色，可以提高視覺顯著性。</p><p id="3e7eef48-3a60-80d4-ba21-e73351d04b5c" class="" dir="auto">因此品牌在複雜環境中比較容易「跳出來」。</p><hr id="3e7eef48-3a60-80bf-829c-c185fae705f3" dir="auto"/><h2 id="3e7eef48-3a60-8016-ac5a-f55cce449d61" class="" dir="auto">2. 提高遠距離辨識</h2><p id="3e7eef48-3a60-8024-8c49-fb647a327426" class="" dir="auto">Logo 不一定是在桌上慢慢閱讀。</p><p id="3e7eef48-3a60-8012-8777-ff0d5330d9ad" class="" dir="auto">便利商店、量販店、交通相關品牌可能需要：</p><blockquote id="3e7eef48-3a60-8013-abf8-c6d5ef7a79fd" class="" dir="auto">騎車經過 → 看到招牌 → 幾秒內辨識品牌</blockquote><p id="3e7eef48-3a60-80f7-b1e5-febb39b3cbb6" class="" dir="auto">高對比的大色塊可以幫助：</p><blockquote id="3e7eef48-3a60-8045-b097-d591e11bc1cd" class="" dir="auto">Logo、文字與背景快速分離。</blockquote><hr id="3e7eef48-3a60-80e4-8cb1-ed68c4d7e735" dir="auto"/><h2 id="3e7eef48-3a60-8076-a613-eb688944e0c9" class="" dir="auto">3. 建立清楚的「圖與底」</h2><p id="3e7eef48-3a60-8084-90e8-ea4793829828" class="" dir="auto">高對比可以讓觀眾快速辨認：</p><blockquote id="3e7eef48-3a60-80d3-a590-cab61c3844ee" class="" dir="auto">哪個是主體？<p id="3e7eef48-3a60-80b7-b9c9-e6a6defebe1e" class="" dir="auto">哪個是背景？</p></blockquote><p id="3e7eef48-3a60-80c8-8387-c8b610b61717" class="" dir="auto">也就是建立清楚的：</p><blockquote id="3e7eef48-3a60-801c-a8f1-da9fc3d2872a" class="" dir="auto">Figure / Ground（圖與底）</blockquote><hr id="3e7eef48-3a60-80db-8cc4-dcee77556aff" dir="auto"/><h2 id="3e7eef48-3a60-8031-afa8-fbaa185112e8" class="" dir="auto">4. 建立視覺焦點</h2><p id="3e7eef48-3a60-8037-8599-d6d2f0000350" class="" dir="auto">互補色不一定需要平均使用。</p><p id="3e7eef48-3a60-8019-b5bf-e1e8af302d4c" class="" dir="auto">例如：</p><blockquote id="3e7eef48-3a60-80cf-a525-c48887ce2aa3" class="" dir="auto">藍 90%＋橙 10%</blockquote><p id="3e7eef48-3a60-8090-b9a2-ffb57a2276e7" class="" dir="auto">少量的橙反而可能成為畫面中最醒目的地方。</p><p id="3e7eef48-3a60-80fe-b6af-d306b3d2c6a3" class="" dir="auto">因此可以利用互補色：</p><blockquote id="3e7eef48-3a60-80c7-9241-ffd06b508deb" class="" dir="auto"><strong>引導觀眾先看哪裡。</strong></blockquote><hr id="3e7eef48-3a60-80cd-974c-c12a5f867df7" dir="auto"/><h2 id="3e7eef48-3a60-8005-922a-c0960b9fe877" class="" dir="auto">5. 強化品牌記憶</h2><p id="3e7eef48-3a60-80a7-8623-eccbd5948e4d" class="" dir="auto">可以把視覺過程拆成：</p><blockquote id="3e7eef48-3a60-8076-b0b1-df70610c9691" class="" dir="auto">Attention（注意）<br/>↓<br/>Recognition（辨識）<br/>↓<br/>Memory（記憶）</blockquote><p id="3e7eef48-3a60-8081-8b44-e2e3fe7622f8" class="" dir="auto">高對比可以先幫助品牌被看到。</p><p id="3e7eef48-3a60-801d-8291-eb11ac405beb" class="" dir="auto">如果品牌再長期一致使用特定配色：</p><blockquote id="3e7eef48-3a60-8090-8a9e-c1ae55f6f127" class="" dir="auto">藍＋黃 → IKEA<p id="3e7eef48-3a60-8029-99f5-deb57f4ed5c6" class="" dir="auto">紅橙＋綠 → 7-ELEVEN</p><p id="3e7eef48-3a60-8061-9a24-fc18320e1d51" class="" dir="auto">紫＋黃 → Lakers</p></blockquote><p id="3e7eef48-3a60-8093-a3f6-dc6b8e03a575" class="" dir="auto">顏色就可能逐漸成為品牌記憶線索。</p><hr id="3e7eef48-3a60-80fb-aad6-e7405111ecff" dir="auto"/><h2 id="3e7eef48-3a60-80a6-bf8f-fbf24d0a7b3a" class="" dir="auto">6. 小尺寸仍容易辨認</h2><p id="3e7eef48-3a60-809f-a40c-d11e0bad0577" class="" dir="auto">現代 Logo 還需要出現在：</p><ul id="3e7eef48-3a60-8048-8944-fab908b9d4ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App Icon</li></ul><ul id="3e7eef48-3a60-8025-8dcc-da73c2b5e01e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群頭像</li></ul><ul id="3e7eef48-3a60-80cc-9a9a-e5c9ce4db3f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站 favicon</li></ul><ul id="3e7eef48-3a60-80cb-9d5c-dc38559c1736" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機通知</li></ul><ul id="3e7eef48-3a60-8024-ba4e-e4dcde4b7807" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位廣告</li></ul><p id="3e7eef48-3a60-8087-ba90-e20116e8f2f1" class="" dir="auto">因此：</p><blockquote id="3e7eef48-3a60-8093-a226-f7f000e3211b" class="" dir="auto">簡單圖形＋明確色彩差異</blockquote><p id="3e7eef48-3a60-80d1-ba03-d3bf8576c0d9" class="" dir="auto">可以幫助 Logo 在小尺寸環境中仍然保有辨識度。</p><hr id="3e7eef48-3a60-806b-988e-dde3032a5e6e" dir="auto"/><h2 id="3e7eef48-3a60-80f5-b09d-db3a1d596b4e" class="" dir="auto">7. 可以建立活潑、強烈的品牌個性</h2><p id="3e7eef48-3a60-8024-b4a8-c6087e0eff23" class="" dir="auto">高彩度、高對比配色通常比較容易形成：</p><blockquote id="3e7eef48-3a60-803f-80d9-cc01b909b655" class="" dir="auto">活潑、年輕、強烈、動態</blockquote><p id="3e7eef48-3a60-80d4-bb48-cb56d2cbc508" class="" dir="auto">的視覺感受。</p><p id="3e7eef48-3a60-80f6-a75a-d01324dc6840" class="" dir="auto">因此常見於：</p><ul id="3e7eef48-3a60-80ea-b5bd-c94a735bd521" class="bulleted-list" dir="auto"><li style="list-style-type:disc">便利商店</li></ul><ul id="3e7eef48-3a60-80d3-8ccc-ef25e68899cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料</li></ul><ul id="3e7eef48-3a60-80b3-b7f3-d8bf3c28e233" class="bulleted-list" dir="auto"><li style="list-style-type:disc">娛樂</li></ul><ul id="3e7eef48-3a60-805f-96ae-f14493e005fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運動</li></ul><ul id="3e7eef48-3a60-80dd-bdc7-dafbfe9b28ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">零售</li></ul><hr id="3e7eef48-3a60-80e0-affa-c6358aa14ee3" dir="auto"/><h2 id="3e7eef48-3a60-804e-9751-ed164ab69725" class="" dir="auto">十三、高對比 ≠ Logo 一定比較好</h2><p id="3e7eef48-3a60-80a2-aafd-d44c7f7d9758" class="" dir="auto">如果：</p><blockquote id="3e7eef48-3a60-80c8-9228-fd2b4959f9b6" class="" dir="auto">「越醒目＝越好」</blockquote><p id="3e7eef48-3a60-8071-a686-e7507ee1b083" class="" dir="auto">那所有 Logo 理論上都應該使用：</p><blockquote id="3e7eef48-3a60-807e-b194-dbf69cff0087" class="" dir="auto">紅＋黃＋藍＋綠＋紫＋橙</blockquote><p id="3e7eef48-3a60-80a0-b3ba-fb4dcd0e661d" class="" dir="auto">而且全部使用最高彩度。</p><p id="3e7eef48-3a60-8097-bb59-c39468cc2326" class="" dir="auto">但實際上並不是如此。</p><p id="3e7eef48-3a60-80dd-a79a-e924b8b3f3da" class="" dir="auto">對比太多、彩度太高或比例控制不當，也可能造成：</p><blockquote id="3e7eef48-3a60-8063-861e-dcc476945b31" class="" dir="auto">視覺疲勞、資訊混亂、彼此搶焦點。</blockquote><p id="3e7eef48-3a60-8061-87c1-fa52f1751b42" class="" dir="auto">有些品牌反而使用：</p><ul id="3e7eef48-3a60-80d6-be34-dac094720fd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑白</li></ul><ul id="3e7eef48-3a60-8002-9863-eb893265a3b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單色</li></ul><ul id="3e7eef48-3a60-805c-b1c2-cd81f4c8d864" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度</li></ul><ul id="3e7eef48-3a60-8093-9227-e24a10fb7972" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量留白</li></ul><p id="3e7eef48-3a60-8096-8b28-e2955b12df76" class="" dir="auto">建立安靜、精緻、成熟的品牌形象。</p><p id="3e7eef48-3a60-80db-a920-ee0578fc2864" class="" dir="auto">所以真正的設計問題不是：</p><blockquote id="3e7eef48-3a60-8065-9e73-efbf21358ca2" class="" dir="auto"><strong>「怎麼讓 Logo 最醒目？」</strong></blockquote><p id="3e7eef48-3a60-80a8-b057-de99a60ffc6b" class="" dir="auto">而是：</p><blockquote id="3e7eef48-3a60-80fd-aa95-d5ece6b27537" class="" dir="auto"><strong>「我要讓 Logo 多醒目，而且這種醒目符不符合品牌個性？」</strong></blockquote><hr id="3e7eef48-3a60-8047-ac30-e0bf96fd71fc" dir="auto"/><h2 id="3e7eef48-3a60-801f-bc48-f35e93851393" class="" dir="auto">十四、研究後，我對互補色的看法</h2><p id="3e7eef48-3a60-80d8-86d0-d557ce3c734e" class="" dir="auto">最開始：</p><blockquote id="3e7eef48-3a60-800a-bea8-eab1c403eb77" class="" dir="auto">「兩個差很多的顏色應該就是互補色。」</blockquote><p id="3e7eef48-3a60-80f1-ad01-c6f9ae43f770" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8004-922f-ede518b5cb68" class="" dir="auto">看到 IKEA：</p><blockquote id="3e7eef48-3a60-80f5-99d8-c54186ea5599" class="" dir="auto">「藍＋黃這麼強烈，應該就是互補色吧？」</blockquote><p id="3e7eef48-3a60-8001-86f9-e458b811fd45" class="" dir="auto">↓</p><p id="3e7eef48-3a60-80be-9a23-eda4f8afae97" class="" dir="auto">研究色相環：</p><blockquote id="3e7eef48-3a60-80c1-906c-f695a5e056a9" class="" dir="auto">「原來在傳統 RYB 色相環裡，藍黃並不是標準互補色。」</blockquote><p id="3e7eef48-3a60-80a0-b98b-dd5585773efd" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8055-a725-e6660a94058b" class="" dir="auto">開始理解：</p><blockquote id="3e7eef48-3a60-80c7-8c42-e10f24e24506" class="" dir="auto">「原來互補色只是高對比配色的一種。」</blockquote><p id="3e7eef48-3a60-80ec-a30f-ede653bd4178" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8055-897c-c0a49557e7ca" class="" dir="auto">觀察品牌：</p><blockquote id="3e7eef48-3a60-8087-b2dc-f8ba95450058" class="" dir="auto">「原來品牌不是單純挑兩個很鮮豔的顏色，而是在控制色相、明度、彩度、冷暖與面積比例。」</blockquote><p id="3e7eef48-3a60-805c-8cbf-e8e335b61656" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8016-8b67-e69a499d1c2c" class="" dir="auto">觀察生活：</p><blockquote id="3e7eef48-3a60-804c-b0ac-e14e5dfca97d" class="" dir="auto">「原來互補色與高對比不只存在 Logo，交通、節慶、電影、商品包裝甚至自然界都有。」</blockquote><p id="3e7eef48-3a60-80ce-bd0e-e67b363527fc" class="" dir="auto">↓</p><p id="3e7eef48-3a60-8027-b09d-f84e32472549" class="" dir="auto">最後：</p><blockquote id="3e7eef48-3a60-80d3-9c97-e68027e547da" class="" dir="auto"><strong>「配色真正重要的不是把對比開到最大，而是如何控制對比。」</strong></blockquote><h1 id="3e7eef48-3a60-80ec-8c20-d9b928fa33ef" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">📍嘗試用AI設計作品</h1><div id="3e9eef48-3a60-803f-83bd-dce35df602a8" class="column-list" data-notion-column-list="" dir="auto"><div id="3e9eef48-3a60-8063-a8bb-cfddefdd900c" style="width:49.99999999999999%" class="column" data-notion-column-ratio="0.49999999999999994" dir="auto"><figure id="3e9eef48-3a60-8085-bbc4-c136e76695ee" class="image" data-notion-image="1000209523.png" dir="ltr"><a href="1000209523.png"><img style="width:288px" src="1000209523.png"/></a></figure></div><div id="3e9eef48-3a60-801c-a742-ee3c2316cb72" style="width:49.99999999999999%" class="column" data-notion-column-ratio="0.49999999999999994" dir="auto"><figure id="3e9eef48-3a60-805a-ad76-f712d5b88b05" class="image" data-notion-image="1000209522.png" dir="ltr"><a href="1000209522.png"><img style="width:336px" src="1000209522.png"/></a></figure></div></div><div id="3e9eef48-3a60-8088-ae72-c168436a0cc0" class="column-list" data-notion-column-list="" dir="auto"><div id="3e9eef48-3a60-80a4-a9e0-d17a635ed85b" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><figure id="3e9eef48-3a60-808a-9011-ec8bb698da7e" class="image" data-notion-image="1000209521.png" dir="ltr"><a href="1000209521.png"><img style="width:480px" src="1000209521.png"/></a></figure></div><div id="3e9eef48-3a60-80b0-8d56-d75019e1431f" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><figure id="3e9eef48-3a60-803a-a2ee-e4c1c0e28859" class="image" data-notion-image="1000209529.png" dir="ltr"><a href="1000209529.png"><img style="width:300px" src="1000209529.png"/></a></figure></div></div><h3 id="3e9eef48-3a60-809b-9b08-d0725d4317d1" class="" dir="auto">不同字體/LOGO</h3><div id="3e7eef48-3a60-8047-b6b3-e79f5bc4918e" class="column-list" data-notion-column-list="" dir="auto"><div id="3e7eef48-3a60-800b-8243-ebe21e780b6d" style="width:25%" class="column" data-notion-column-ratio="0.25" dir="auto"><figure id="3e7eef48-3a60-8049-bc9b-f7534c1eef30" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_41_24.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_41_24.png"><img style="width:192px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_41_24.png"/></a></figure></div><div id="3e7eef48-3a60-805c-b931-c6a936d0d8f3" style="width:25%" class="column" data-notion-column-ratio="0.25" dir="auto"><figure id="3e7eef48-3a60-80c1-b8fb-cf12587b86e7" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_58_42.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_58_42.png"><img style="width:192px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_58_42.png"/></a></figure></div><div id="3e7eef48-3a60-80b7-b119-d40802cd37ac" style="width:50.000000000000014%" class="column" data-notion-column-ratio="0.5000000000000001" dir="auto"><figure id="3e7eef48-3a60-80f9-a603-d1c2c3d23e0f" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_46_25.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_46_25.png"><img style="width:336px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8804_46_25.png"/></a></figure></div></div><h3 id="3e7eef48-3a60-8090-830e-d0253dd6c143" class="" dir="auto">如果都變成高對比的藍黃配色?</h3><div id="3e7eef48-3a60-80a0-ae0d-dce2672fa66d" class="column-list" data-notion-column-list="" dir="auto"><div id="3e7eef48-3a60-8076-aa8d-d727da3d7407" style="width:45.83333333333333%" class="column" data-notion-column-ratio="0.4583333333333333" dir="auto"><figure id="3e7eef48-3a60-8015-b342-ef2dffcd7cfb" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_50.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_50.png"><img style="width:336px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_50.png"/></a></figure></div><div id="3e7eef48-3a60-80e0-8d28-fb793b125398" style="width:25%" class="column" data-notion-column-ratio="0.25" dir="auto"><figure id="3e7eef48-3a60-804d-8f09-e0e83e261374" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_20.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_20.png"><img style="width:144px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_20.png"/></a></figure></div><div id="3e7eef48-3a60-80ae-8226-d47dd471842e" style="width:29.16666666666668%" class="column" data-notion-column-ratio="0.2916666666666668" dir="auto"><figure id="3e7eef48-3a60-8023-a581-f236a4609481" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_55.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_55.png"><img style="width:240px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_20_55.png"/></a></figure></div></div><h1 id="3e7eef48-3a60-80de-9448-d0d808e032d3" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">📍AI討論連結</h1><p id="3e7eef48-3a60-8032-9c70-cd87431d5c8e" class="" dir="auto"><a href="https://chatgpt.com/share/6ab7b432-a02c-83e8-ba1c-1e4cb2d1a2d2">https://chatgpt.com/share/6ab7b432-a02c-83e8-ba1c-1e4cb2d1a2d2</a></p><h1 id="3e7eef48-3a60-80c5-b3e9-d2b6adaea77f" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">📍生成圖卡</h1><figure id="3e7eef48-3a60-80b4-a312-e17e7f1946f3" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8807_53_57.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8807_53_57.png"><img style="width:704.0150756835938px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8807_53_57.png"/></a></figure><figure id="3e7eef48-3a60-800a-ae6a-f862db4cdfaf" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_00_03.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_00_03.png"><img style="width:704.0150756835938px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8808_00_03.png"/></a></figure><h1 id="3e7eef48-3a60-8036-a592-d9e1d7872467" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">📍心得分享(討論內容及AI使用的心得)</h1><p id="3e9eef48-3a60-80a7-8ddc-fc2f7cee814a" class="" dir="auto">這次的字體與配色的討論主題我選擇的分別是「黑體」與「互補色」。</p><p id="3e9eef48-3a60-80ac-ad6a-ee8fd22c07e9" class="" dir="auto">        我本來以為黑體就是正正的、黑黑的、直直的基本字體而已，生活中太常看見與使用黑體，像是路標、常見的廣告看板，反而變得有點習以為常、感官疲乏，不覺得黑體有哪裡很特別。但是經過跟AI討論，我才發現其實黑體可以利用的字重、字級、字的間距去強化文字的力量！在不同資訊不同等級的重要程度上可以做出變化，是一個很有彈性的字體。我也發現許多品牌LOGO是利用黑體來設計的，例如：無印良品、UNIQLO等。黑體雖然不像明體給人輕盈、氣質的印象，但是黑體也可以透過字的排版與顏色挑選而成為有質感的設計。在瀏覽字體網站的同時，我察覺到原來黑體也可以延伸出那麼多創意的字體！像是字戀justfont的「金萱體」就是混合黑體與明體的字體特色所製作出來的，原來，黑體就像是字體的骨架一樣。</p><p id="3e9eef48-3a60-801a-aaf4-dbc5575a3821" class="" dir="auto">        因為我對互補色配色感到好奇，我很想知道LOGO是怎麼將互補色使用的惟妙惟肖、讓兩個明明很不合的顏色放在一起變得很搭。於是我就和AI討論了互補色的定義。我原本以為只要是對比程度高的配色都可以算是互補色，但是事實上對互補色的定義要再更嚴謹一點，一定是要在色相環對面的顏色才可以成為對方的互補色，互補色真是一個困難的配色。不過我也發現生活中除了互補色的使用，利用高對比配色來設計LOGO的比例更不佔少數。在顏色挑選之外，AI特別提醒了我，這些顏色的比例安排其實更爲重要，如果沒有適當安排顏色的比例，無法凸顯LOGO的重點反而只會讓互補色失去吸引力。</p><p id="3e9eef48-3a60-8081-8d85-f4e3e0cce74c" class="" dir="auto">        總而言之，經過這次針對「黑體」與「互補色」的討論，還是不得不佩服AI生成圖片的功能，我有利用AI生成相同文字，但是模仿不同LOGO字體，例如把無印良品改成政治大學、可口可樂的設計變成政治大學。以及相同顏色不同LOGO的設計，我讓AI把星巴克、711、無印良品的LOGO都變成藍色加黃色的設計。雖然AI生圖尚未到非常完美、厲害的程度，但是我發現重要指令明確、生成的東西不要太複雜（尤其是不要人臉），AI生成的設計我都還算滿意。另一方面我也發現星巴克、711、無印良品的LOGO都變成藍色加黃色之後好像就失去了原本的LOGO設計的魅力了，配色對於一個品牌來說不僅是一個標誌，更是一個大家對這個品牌的識別印象。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
