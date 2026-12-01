@@ -1,0 +1,818 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業2｜與AI共學：台灣手搖飲料店視覺風格的設計思考 麻古茶坊MACU</title><meta name="data-notion-page-icon" content="🧋"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A7%8B%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3dfeef48-3a60-8071-aa0c-efca5254d3bd" class="page serif" data-notion-page-icon="🧋"><header><img class="page-cover-image" src="fb-share.jpg" style="object-position:center 97.87%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="🧋"></span></div><h1 class="page-title" dir="auto"><strong>作業2｜與AI共學：台灣手搖飲料店視覺風格的設計思考 麻古茶坊MACU</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3dfeef48-3a60-8059-8e36-f2c9de9b8ead" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">案例介紹</h2><div id="3e1eef48-3a60-80d3-9520-de4aa9e06499" class="column-list" data-notion-column-list="" dir="auto"><div id="3e1eef48-3a60-8032-925f-f71a3a288b14" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><h2 id="3dfeef48-3a60-80d9-8bc8-c811223cc6dd" class="" dir="auto"><strong>麻古茶坊MACU </strong></h2><p id="3dfeef48-3a60-80fe-856e-e01674b1f173" class="block-color-red" data-notion-highlight="red" dir="auto"><strong>#是M也是山 #芝芝果粒茶 #鮮明果香</strong></p><blockquote id="3dfeef48-3a60-8040-9c8f-f4ddeafed9b0" class="" dir="auto">品牌起源與發展</blockquote><ul id="3dfeef48-3a60-80cf-a8d9-ed2b47badcca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2008 年創立、源自高雄</li></ul><ul id="3dfeef48-3a60-8088-aaec-c1650f333121" class="bulleted-list" dir="auto"><li style="list-style-type:disc">從高雄起家 → 南臺灣發展 → 加盟 → 北上 → 全臺展店</li></ul><blockquote id="3dfeef48-3a60-800f-a71c-eefc4403766b" class="" dir="auto">品牌／產品定位</blockquote><ul id="3dfeef48-3a60-800b-9fad-da2e235da235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以茶為基礎，發展鮮果、果粒、芝芝系列</li></ul><ul id="3dfeef48-3a60-8007-99b6-c1d810597647" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柳橙果粒茶、芝芝葡萄果粒、楊枝甘露 2.0</li></ul><p id="3e1eef48-3a60-80de-b440-dfb485c9de0a" class="" dir="auto">
+</p></div><div id="3e1eef48-3a60-8009-807e-c75131e7c966" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><figure id="3e1eef48-3a60-8025-a511-e58f7db04d9f" class="image" data-notion-image="1000208598.jpg" dir="ltr"><a href="1000208598.jpg"><img style="width:192px" src="1000208598.jpg"/></a></figure></div></div><blockquote id="3dfeef48-3a60-803a-a430-c8cc39c0dc0b" class="" dir="auto">LOGO第一代到第三代：麻古品牌識別的簡化與成熟</blockquote><div id="3dfeef48-3a60-80a2-ad5e-e26c8d587ee3" class="column-list" data-notion-column-list="" dir="auto"><div id="3dfeef48-3a60-80fd-8c37-fc64342e31ef" style="width:41.666666666666664%" class="column" data-notion-column-ratio="0.41666666666666663" dir="auto"><figure id="3dfeef48-3a60-80bf-9788-e9576d0bb805" class="image" data-notion-image="getPhoto.jpg" dir="ltr"><a href="getPhoto.jpg"><img style="width:320.9848327636719px" src="getPhoto.jpg"/></a></figure><p id="3dfeef48-3a60-8023-8355-c4f5d1abc3d2" class="" dir="auto">
+</p></div><div id="3dfeef48-3a60-805c-a40e-ddbd157fe6b8" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3dfeef48-3a60-808b-9836-fd5703f9998a" class="image" data-notion-image="1227da2b-5311-489f-b0ef-ba5aaec33a42.png" dir="ltr"><a href="1227da2b-5311-489f-b0ef-ba5aaec33a42.png"><img style="width:240px" src="1227da2b-5311-489f-b0ef-ba5aaec33a42.png"/></a></figure><p id="3dfeef48-3a60-80d9-90f4-df310a72ccae" class="" dir="auto">
+</p></div><div id="3dfeef48-3a60-806e-af78-e59f62af7e30" style="width:25.00000000000002%" class="column" data-notion-column-ratio="0.2500000000000002" dir="auto"><figure id="3dfeef48-3a60-809d-bb31-c3870834ad74" class="image" data-notion-image="a5ea19f9-3c0e-47f0-a4a0-74c4950962a8.png" dir="ltr"><a href="a5ea19f9-3c0e-47f0-a4a0-74c4950962a8.png"><img style="width:349.21815199562604px" src="a5ea19f9-3c0e-47f0-a4a0-74c4950962a8.png"/></a></figure></div></div><h2 id="3dfeef48-3a60-80f9-9c47-eab1f3dacbd2" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">最具特色及推薦的前3名飲咖</h2><figure id="3dfeef48-3a60-80d9-b5e9-ce973a71174c" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_52_04.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_52_04.png"><img style="width:704.005615234375px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_52_04.png"/></a></figure><h2 id="3dfeef48-3a60-8081-8c29-cb348aacf9fa" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI對話重點節錄</h2><table id="3dfeef48-3a60-804a-9510-c4ff3f8678c5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3dfeef48-3a60-804b-a816-d5818c3d88ef" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px">討論主題</th><th id="xbbf" class="simple-table-header-color simple-table-header">我的提問／觀察</th><th id="bJOH" class="simple-table-header-color simple-table-header">AI的回答</th><th id="lU;L" class="simple-table-header-color simple-table-header">討論後的重點</th></tr></thead><tbody><tr id="3dfeef48-3a60-80c3-8d0c-c7d99273bd30" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>品牌起源</strong></th><td id="xbbf" class="">麻古似乎是從南部發展起來，北部相對較晚？</td><td id="bJOH" class="">整理品牌發展歷程，麻古 2008 年由高雄起家，之後逐步往其他縣市拓展。</td><td id="lU;L" class="">麻古可視為**「從南臺灣出發，再逐步走向全臺的鮮果茶品牌」**。</td></tr><tr id="3dfeef48-3a60-8008-a58d-e8bfc8dfc0b7" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>LOGO 核心概念</strong></th><td id="xbbf" class="">現在麻古的 M LOGO 到底代表什麼？</td><td id="bJOH" class="">第三代識別以 <strong>MACU 的 M</strong> 為核心，反轉又具有「山」的意象；幾何切角則與適合茶葉生長的溫度概念產生連結。</td><td id="lU;L" class=""><strong>M＝MACU；M／山＝茶山；切角＝茶葉生長條件。</strong></td></tr><tr id="3dfeef48-3a60-8075-96f2-f6a105780408" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>紅白配色</strong></th><td id="xbbf" class="">麻古大量使用紅、白，是否也能表現清爽感？</td><td id="bJOH" class="">官方強調赤紅 LOGO 與大量留白；「清爽味覺」則可作為進一步的視覺設計解讀。</td><td id="lU;L" class=""><strong>紅色負責醒目與辨識，白色／留白帶來乾淨、清爽的視覺感受。</strong></td></tr><tr id="3dfeef48-3a60-80e1-ab62-d33f2244a57d" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>為什麼不用典型茶綠？</strong></th><td id="xbbf" class="">一般想到茶可能會想到綠色，麻古卻使用鮮明紅色。</td><td id="bJOH" class="">紅色在手搖茶品牌中能形成較強烈的視覺焦點，也與白色空間形成高對比。</td><td id="lU;L" class="">赤紅不只代表活力，也有助於麻古在眾多茶飲品牌中建立<strong>差異化辨識</strong>。</td></tr><tr id="3dfeef48-3a60-80cd-a2dc-f1d56ce859fd" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>品牌核心色票</strong></th><td id="xbbf" class="">如果要整理麻古 3～5 個代表色？</td><td id="bJOH" class="">依現行視覺整理出赤紅、純白、暖米白、灰與墨黑等分析用近似色。</td><td id="lU;L" class="">最核心可濃縮成 <strong>赤紅 × 純白 × 墨黑</strong>；其他中性色負責輔助。</td></tr><tr id="3dfeef48-3a60-80fa-97bb-fb5f35d73b46" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>Visual DNA</strong></th><td id="xbbf" class="">除了 LOGO，門市、包裝、杯身是否也有共同視覺？</td><td id="bJOH" class="">比較店裝、杯身、菜單、包裝與 Campaign，發現紅色、留白、幾何 M、簡潔排版反覆出現。</td><td id="lU;L" class=""><strong>Visual DNA＝赤紅 × 留白 × 幾何 M × 簡約構圖 × 鮮果色彩。</strong></td></tr><tr id="3dfeef48-3a60-80eb-babb-f7b92f1bbca4" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>季節色彩</strong></th><td id="xbbf" class="">為什麼芒果季、草莓季等廣告又不一定是紅白？</td><td id="bJOH" class="">品牌核心識別保持穩定，但 Campaign 可以依水果使用黃、粉、紫、綠等色彩。</td><td id="lU;L" class="">「固定的 M，流動的顏色。」品牌一致不代表所有設計都必須長一樣。</td></tr><tr id="3dfeef48-3a60-80f2-98ce-fd246653dc7d" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>產品特色</strong></th><td id="xbbf" class="">水果茶品牌很多，麻古到底特別在哪？</td><td id="bJOH" class="">單純「鮮果」不足以形成差異，進一步比較麻古的果粒、芝芝、冰沙、茶凍與甘露系列。</td><td id="lU;L" class="">麻古的產品特色更適合整理成 <strong>「鮮果 × 果粒 × 芝芝 × 飲中甜品」</strong>。</td></tr><tr id="3dfeef48-3a60-8038-bf7d-ddc2919059a3" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>芝芝果粒</strong></th><td id="xbbf" class="">「芝芝果粒」有什麼值得特別強調？</td><td id="bJOH" class="">芝芝結合鮮果、真實果粒與奶蓋，使飲料同時產生果香、奶香、鹹甜與咀嚼感。</td><td id="lU;L" class="">麻古不只是喝茶或果汁，而是增加<strong>口感與甜品層次</strong>。</td></tr><tr id="3dfeef48-3a60-80a2-9796-d115634bffc9" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>代表商品</strong></th><td id="xbbf" class="">哪三杯最能理解麻古？</td><td id="bJOH" class="">討論柳橙果粒茶、芝芝葡萄果粒、楊枝甘露 2.0 等商品。</td><td id="lU;L" class="">可形成 <strong>果粒茶 → 芝芝果粒 → 飲中甜品</strong>的產品發展脈絡。</td></tr><tr id="3dfeef48-3a60-8048-9a11-ef44175fc25d" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>季節行銷</strong></th><td id="xbbf" class="">麻古有哪些季節限定？</td><td id="bJOH" class="">討論芒果、草莓、葡萄、酪梨等季節商品與相關 Campaign。</td><td id="lU;L" class=""><strong>水果不只是產品原料，也成為麻古季節行銷的視覺素材。</strong></td></tr><tr id="3dfeef48-3a60-80c2-8213-d78688a4833a" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>聯名活動</strong></th><td id="xbbf" class="">麻古有哪些比較特別的聯名？</td><td id="bJOH" class="">討論 SNOOPY × Daniel Wong、PUMA、COLD STONE 等案例。</td><td id="lU;L" class="">聯名時視覺可以大幅改變，但仍可藉由 LOGO、排版等維持品牌辨識。</td></tr><tr id="3dfeef48-3a60-803b-b6fa-c3c15c414773" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>水果競品</strong></th><td id="xbbf" class="">龜記、大苑子等也有水果茶，麻古怎麼比較？</td><td id="bJOH" class="">將競爭面向拆開：大苑子偏鮮果／產季，龜記偏水果與臺灣茶。</td><td id="lU;L" class="">麻古若只說自己「使用新鮮水果」，其實<strong>不足以建立明顯差異</strong>。</td></tr><tr id="3dfeef48-3a60-8093-8c0e-c200cc31c9e3" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>奶蓋競品</strong></th><td id="xbbf" class="">得正的海鹽奶蓋很有名，可以跟麻古芝芝比較嗎？</td><td id="bJOH" class="">兩者皆使用鹹甜奶蓋增加層次，但產品主角不同。</td><td id="lU;L" class=""><strong>「得正讓奶蓋襯托茶；麻古讓芝芝豐富鮮果。」</strong></td></tr><tr id="3dfeef48-3a60-80c4-a179-ecac44e4ec5b" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>競品選擇</strong></th><td id="xbbf" class="">如果作業只挑三個競爭品牌？</td><td id="bJOH" class="">從不同競爭面向選擇品牌，而非全部找水果茶店。</td><td id="lU;L" class=""><strong>大苑子＝鮮果；龜記＝果茶；得正＝芝芝／奶蓋。</strong></td></tr><tr id="3dfeef48-3a60-803f-bd33-c60db6c8b2ac" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>第一代 LOGO（2008）</strong></th><td id="xbbf" class="">麻古其實已經換過很多次 LOGO，可以沿時間分析嗎？</td><td id="bJOH" class="">第一代較圓潤、活潑、圖像化，與品牌剛從高雄起步的階段相符。</td><td id="lU;L" class="">可理解為<strong>地方品牌建立名稱與親切感的階段</strong>。</td></tr><tr id="3dfeef48-3a60-8080-9c38-e7b7e8998e69" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>第二代 LOGO（2011）</strong></th><td id="xbbf" class="">第二代為什麼開始明顯出現 MACU 與水果／葉片？</td><td id="bJOH" class="">2011 同時建立第二代店型並開放加盟；識別開始更加標準化，也直接傳達鮮果、自然與茶。</td><td id="lU;L" class="">從單純店家識別逐漸走向<strong>連鎖品牌＋產品識別</strong>。</td></tr><tr id="3dfeef48-3a60-8050-975b-d3ec9231cfd0" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>北上與全臺展店</strong></th><td id="xbbf" class="">LOGO 改變會不會跟麻古進軍北部有關？</td><td id="bJOH" class="">整理時間線：2016 首間北部門市進入新北板橋；2017 全臺突破百店；之後品牌識別持續升級。</td><td id="lU;L" class=""><strong>品牌視覺升級與全臺化時間高度重疊，但不能直接斷定是「為了北部才改 LOGO」。</strong></td></tr><tr id="3dfeef48-3a60-80f0-9c44-cb17cc192f37" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>第三代LOGO（2023）</strong></th><td id="xbbf" class="">為什麼第三代反而把水果圖案拿掉，只剩簡單的 M？</td><td id="bJOH" class="">品牌規模擴大後，LOGO 不必再直接告訴消費者「我賣水果茶」，而可以用抽象符號建立品牌記憶。</td><td id="lU;L" class="">從<strong>產品識別 → 品牌識別</strong>：看到 M，就能聯想到麻古。</td></tr><tr id="3dfeef48-3a60-8000-a9ec-f512e4af0eac" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>LOGO 簡化與品牌成長</strong></th><td id="xbbf" class="">品牌越大，LOGO 反而越簡單？</td><td id="bJOH" class="">幾何化識別更容易應用在門市招牌、杯身、包裝、社群與不同尺寸媒介。</td><td id="lU;L" class=""><strong>品牌規模擴大 → 更需要一致、簡潔、可複製且容易辨識的符號。</strong></td></tr><tr id="3dfeef48-3a60-808a-b6ff-ec90a26efba2" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>北部競爭假說</strong></th><td id="xbbf" class="">是否因北部手搖市場競爭激烈，所以改成更搶眼的 LOGO？</td><td id="bJOH" class="">目前沒有官方證據證明直接因果，但可以作為品牌策略的研究推論。</td><td id="lU;L" class="">更嚴謹的說法是：<strong>全臺展店與市場競爭可能提高建立強烈、一致品牌識別的重要性。</strong></td></tr><tr id="3dfeef48-3a60-8005-a3e2-ff20f9af232f" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>品牌關鍵字</strong></th><td id="xbbf" class="">如果最後只留下三個關鍵字？</td><td id="bJOH" class="">將 LOGO、產品與感官三個面向濃縮。</td><td id="lU;L" class=""><strong>#是M也是山　#芝芝果粒茶　#鮮明果香</strong></td></tr><tr id="3dfeef48-3a60-804e-8a8b-d29b3d7d9f92" dir="ltr"><th id="NTz}" class="simple-table-header-color simple-table-header" style="width:100.60226440429688px"><strong>一句話品牌概念</strong></th><td id="xbbf" class="">如何用一句話把前面的內容串起來？</td><td id="bJOH" class="">將茶山、茶與鮮果三者結合。</td><td id="lU;L" class=""><strong>「從茶山出發，把新鮮水果喝進每一口茶裡。」</strong></td></tr></tbody></table><h2 id="3dfeef48-3a60-80f5-ac97-dd31b223e6f0" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI對話連結</h2><p id="3dfeef48-3a60-805b-86a1-f7c71a79e8d9" class="" dir="auto"><a href="https://chatgpt.com/share/6aacdd6d-fc0c-83e9-92af-e2c57df56cad">https://chatgpt.com/share/6aacdd6d-fc0c-83e9-92af-e2c57df56cad</a></p><h2 id="3dfeef48-3a60-802f-9d12-ff614b19ce36" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">生成圖卡</h2><figure id="3dfeef48-3a60-803e-baee-d0a26cbd6325" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_55_13.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_55_13.png"><img style="width:704.0150756835938px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8818%E6%97%A5_%E4%B8%8B%E5%8D%8802_55_13.png"/></a></figure><h2 id="3dfeef48-3a60-800d-a725-dd5ff3d4f9b0" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h2><p id="3dfeef48-3a60-802b-a7d7-e18cd4dc7085" class="" dir="auto">        這一次與AI共學，我認為我比較有抓到要怎麼跟AI討論，而且我更注重先思考、提出「我自己的想法」後，再和AI討論、問他我這樣的想法是不是成立的，或是問他這樣子判斷跟我們討論的內容有沒有出入。我察覺到這樣的模式比上次的進行一般的討論上收穫來得更多！也不會讓討論的內容都只是紙上談兵。我想我未來與AI討論時，應該也要多多說出自己的想法，把整個討論的重心放在「我」身上。</p><p id="3e0eef48-3a60-808e-bb9a-e0bdcb9ccce6" class="" dir="auto">        舉例來說，和AI討論的過程，我認識到麻古是從南台灣慢慢往北部、其他區域擴張的，同時LOGO也經歷了三次改變，於是我上網查詢後發現原來三種的LOGO都長得非常不一樣哦！從一開始有大大的文字，到最後一個版本是只用一個紅色的M作為LOGO標誌，於是我提出了一個想法：「麻古擴展店面，是不是也促使他們要提高品牌LOGO的印象與辨識度呢？所以LOGO變了三次」GPT回覆我說：「沒有官方的證據證明，但是可以用嚴謹的說法，全台展店與市場競爭可能提高建立強烈、品趴識別度的重要性。」其實我還蠻有成就感的，這就是與AI來回討論的物外之趣吧！</p><p id="3e0eef48-3a60-807c-b474-dc68a3be39e7" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
