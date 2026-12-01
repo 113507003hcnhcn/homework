@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業5｜canva設計演練</title><meta name="data-notion-page-icon" content="👑"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%91%91%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40beef48-3a60-802e-b246-d1eb07b326c0" class="page sans" data-notion-page-icon="👑"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="👑"></span></div><h1 class="page-title" dir="auto"><strong>作業5｜canva設計演練</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="40beef48-3a60-804f-9fca-c195344845bf" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">針對如何操作 Canva 來完成設計進行討論</h1><h2 id="40beef48-3a60-80b1-9fb3-d1894f44cd14" class="" dir="auto">一、Canva 設計基礎與工具認識</h2><p id="40beef48-3a60-8092-bc11-d63004d01f38" class="" dir="auto">Canva 不只是套用模板的工具，更重要的是學會如何運用不同功能，有目的地完成視覺設計。</p><h3 id="40beef48-3a60-80d0-ada0-d3abdcd065f4" class="" dir="auto">1. Canva 左側工具列介紹</h3><table id="40beef48-3a60-8040-b21d-e356b50c7f5a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8039-9c56-d86b8668b74f" dir="ltr"><th id="?jkE" class="simple-table-header-color simple-table-header">功能</th><th id="cgh{" class="simple-table-header-color simple-table-header">用途</th><th id="[@iz" class="simple-table-header-color simple-table-header">設計應用</th></tr></thead><tbody><tr id="40beef48-3a60-8072-b21f-c109cdf76709" dir="ltr"><td id="?jkE" class="">Canva AI</td><td id="cgh{" class="">AI 輔助設計、生成內容</td><td id="[@iz" class="">發想海報風格、生成圖片</td></tr><tr id="40beef48-3a60-80be-80c3-eee71c383927" dir="ltr"><td id="?jkE" class="">設計（Templates）</td><td id="cgh{" class="">使用現成版型</td><td id="[@iz" class="">參考排版、建立設計架構</td></tr><tr id="40beef48-3a60-8046-b42a-d24f1a36e197" dir="ltr"><td id="?jkE" class="">元素（Elements）</td><td id="cgh{" class="">加入圖形、插畫、圖示</td><td id="[@iz" class="">製作裝飾、視覺焦點</td></tr><tr id="40beef48-3a60-8033-9a78-f8c6b5a83601" dir="ltr"><td id="?jkE" class="">文字（Text）</td><td id="cgh{" class="">新增文字、調整字體</td><td id="[@iz" class="">建立標題與資訊層級</td></tr><tr id="40beef48-3a60-80bc-958f-f0f0230923f9" dir="ltr"><td id="?jkE" class="">品牌（Brand）</td><td id="cgh{" class="">管理品牌色彩、字體、Logo</td><td id="[@iz" class="">維持社團視覺一致性</td></tr><tr id="40beef48-3a60-8060-9a9e-e7d8f40fb5c9" dir="ltr"><td id="?jkE" class="">上傳（Uploads）</td><td id="cgh{" class="">上傳圖片、影片、Logo</td><td id="[@iz" class="">使用活動照片、個人素材</td></tr><tr id="40beef48-3a60-8032-8c8c-cfd1be04520d" dir="ltr"><td id="?jkE" class="">工具（Tools）</td><td id="cgh{" class="">編輯與輔助設計</td><td id="[@iz" class="">繪圖、圖表、圖片編輯</td></tr><tr id="40beef48-3a60-80a4-907d-decd2d99c5ce" dir="ltr"><td id="?jkE" class="">專案（Projects）</td><td id="cgh{" class="">管理設計檔案</td><td id="[@iz" class="">整理社團海報、IG 貼文</td></tr><tr id="40beef48-3a60-8068-9aaf-fbc64149cc2f" dir="ltr"><td id="?jkE" class="">應用程式（Apps）</td><td id="cgh{" class="">使用額外功能</td><td id="[@iz" class="">QR Code、文字變形等</td></tr></tbody></table><h3 id="40beef48-3a60-8091-b9dc-c287102bb9fb" class="" dir="auto">2. Canva Apps 應用程式</h3><p id="40beef48-3a60-80a8-9c0a-fb24723d7cb5" class="" dir="auto">可以透過左側「應用程式」搜尋不同工具，擴充設計功能。</p><ul id="40beef48-3a60-80ac-9ba6-d3204aee2f79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TypeCraft： 文字變形工具，可製作弧形、扭曲或特殊造型的文字，適合用於標題與裝飾。</li></ul><ul id="40beef48-3a60-80a8-b83b-dd1caa2fb379" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gen QR／QR Code： 產生 QR Code，可放入活動海報、報名表單或社群貼文。</li></ul><p id="40beef48-3a60-80e3-bdeb-c7f316cd8d8e" class="" dir="auto">注意：不同 App 的免費功能、使用次數及匯出限制可能不同，部分功能可能需要 Canva Pro 或第三方服務方案。若只是製作活動報名 QR Code，也可以使用 Canva 內建的 QR Code 功能。</p><h2 id="40beef48-3a60-80de-9aa2-f509f10ddfb2" class="" dir="auto">二、色彩理論與配色技巧</h2><h3 id="40beef48-3a60-800c-931c-ddd1b00d217e" class="" dir="auto">1. 認識色彩的三個基本要素</h3><table id="40beef48-3a60-80c6-9fa4-ce2fec628445" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8060-a335-ee2f9b236836" dir="ltr"><th id="UO[~" class="simple-table-header-color simple-table-header">色彩要素</th><th id="W`nI" class="simple-table-header-color simple-table-header">英文</th><th id="w^TO" class="simple-table-header-color simple-table-header">說明</th></tr></thead><tbody><tr id="40beef48-3a60-80c4-980b-ec580b2d02a6" dir="ltr"><td id="UO[~" class="">色相</td><td id="W`nI" class="">Hue</td><td id="w^TO" class="">顏色本身，例如紅、黃、藍、綠</td></tr><tr id="40beef48-3a60-807a-ae41-f39f77f3842c" dir="ltr"><td id="UO[~" class="">彩度</td><td id="W`nI" class="">Saturation</td><td id="w^TO" class="">顏色的鮮豔程度</td></tr><tr id="40beef48-3a60-806d-af44-c99bf0c38cfb" dir="ltr"><td id="UO[~" class="">明度</td><td id="W`nI" class="">Lightness</td><td id="w^TO" class="">顏色的明亮或深暗程度</td></tr></tbody></table><h3 id="40beef48-3a60-80eb-bbb8-c98475ed2c4e" class="" dir="auto">2. 不同色相如何搭配出和諧感？</h3><p id="40beef48-3a60-802b-b056-ca68463d3ff5" class="" dir="auto">即使使用不同色相，只要明度或彩度相近，也有機會產生視覺上的一致性。</p><ul id="40beef48-3a60-805e-b518-f46aa8ad964a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相近彩度： 不同顏色具有相似的鮮豔程度，容易形成一致的視覺強度。</li></ul><ul id="40beef48-3a60-8059-b049-c60625019c1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相近明度： 不同顏色具有相似的明暗程度，容易形成統一的氛圍。</li></ul><ul id="40beef48-3a60-809a-8623-f29d7cd4e94b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">類似色（Analogous Colors）： 使用色相接近的顏色，例如紅、橙、黃，容易產生柔和、連續的感受。</li></ul><ul id="40beef48-3a60-800d-80aa-ef31b23c4d98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">互補色（Complementary Colors）： 使用色相對比強烈的顏色，例如藍與橙，可以創造鮮明的視覺效果。</li></ul><ul id="40beef48-3a60-80ca-afe4-d430839945a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分裂互補色（Split Complementary）： 以主色搭配其互補色兩側的顏色，兼具對比與變化。</li></ul><h3 id="40beef48-3a60-80a4-8fbb-f30c7c55ed99" class="" dir="auto">3. 色彩角色與色彩階層（Color Hierarchy）</h3><p id="40beef48-3a60-80c1-b440-de6b6c069d60" class="" dir="auto">配色不只是選擇好看的顏色，更重要的是決定每個顏色在畫面中扮演什麼角色。</p><p id="40beef48-3a60-80f4-89ab-d2c085de4c90" class="" dir="auto">以台韓文化交流活動海報為例：</p><table id="40beef48-3a60-8075-afeb-d46b14b74fa0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8020-a36f-fb092699440b" dir="ltr"><th id="jvp@" class="simple-table-header-color simple-table-header">色彩角色</th><th id="flyl" class="simple-table-header-color simple-table-header">使用目的</th><th id="&gt;xFz" class="simple-table-header-color simple-table-header">範例</th></tr></thead><tbody><tr id="40beef48-3a60-806f-9886-cc6e3b064f91" dir="ltr"><td id="jvp@" class="">主色</td><td id="flyl" class="">建立整體視覺印象</td><td id="&gt;xFz" class="">藍色背景</td></tr><tr id="40beef48-3a60-80fc-b671-e4a5945f792d" dir="ltr"><td id="jvp@" class="">輔助色</td><td id="flyl" class="">增加畫面豐富度</td><td id="&gt;xFz" class="">粉紅色插畫</td></tr><tr id="40beef48-3a60-80a1-8287-d8c08acdd065" dir="ltr"><td id="jvp@" class="">強調色</td><td id="flyl" class="">吸引注意力、突出重點</td><td id="&gt;xFz" class="">黃色活動標題</td></tr><tr id="40beef48-3a60-80f3-8303-d7a747b55d12" dir="ltr"><td id="jvp@" class="">中性色</td><td id="flyl" class="">平衡畫面、增加留白</td><td id="&gt;xFz" class="">白色資訊卡</td></tr><tr id="40beef48-3a60-8082-a184-fb044a66b1a8" dir="ltr"><td id="jvp@" class="">輔助深色</td><td id="flyl" class="">增加對比、呈現資訊</td><td id="&gt;xFz" class="">深藍色文字</td></tr></tbody></table><p id="40beef48-3a60-807c-bd1e-cabce4f2e5cc" class="" dir="auto">重要觀念：</p><ul id="40beef48-3a60-8062-b108-d0a75c4581f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要讓每個顏色平均分配。</li></ul><ul id="40beef48-3a60-800d-abe3-d548837bbadf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色可以占據較大面積，輔助色用來豐富畫面。</li></ul><ul id="40beef48-3a60-803e-a406-edd5c6537e40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強調色適合少量使用，避免失去焦點。</li></ul><ul id="40beef48-3a60-802b-8bf3-d21ae8e91ccb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中性色可以協助平衡鮮豔的色彩。</li></ul><h3 id="40beef48-3a60-8099-ae00-c736cad0e291" class="" dir="auto">4. 色彩重量（Visual Weight）</h3><p id="40beef48-3a60-80b9-a6e8-d9e6fad17055" class="" dir="auto">色彩重量指的是顏色在視覺上所具有的存在感與吸引注意力的程度。</p><p id="40beef48-3a60-808c-b3f4-c17c6b13b272" class="" dir="auto">影響色彩重量的因素：</p><ol type="1" id="40beef48-3a60-8074-895a-df3a4f1a71cc" class="numbered-list" start="1" dir="auto"><li>明度： 深色通常容易產生厚重、穩定的感受。</li></ol><ol type="1" id="40beef48-3a60-8003-8fb0-cf73fb6854a4" class="numbered-list" start="2" dir="auto"><li>彩度： 高彩度顏色通常比較搶眼。</li></ol><ol type="1" id="40beef48-3a60-809a-b4d3-e1061fdada8c" class="numbered-list" start="3" dir="auto"><li>面積： 顏色面積越大，通常越容易形成視覺存在感。</li></ol><ol type="1" id="40beef48-3a60-8059-bdab-c754243de134" class="numbered-list" start="4" dir="auto"><li>對比： 與背景差異越大的顏色，越容易被注意。</li></ol><ol type="1" id="40beef48-3a60-807b-8104-d42c94c761ef" class="numbered-list" start="5" dir="auto"><li>位置： 顏色所在的位置也會影響視覺焦點。</li></ol><h3 id="40beef48-3a60-8057-bc01-c33a7c39a612" class="" dir="auto">5. 生活中的色彩重量應用</h3><table id="40beef48-3a60-8055-ad62-fdcc51cc381d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-80f0-998f-fe0281356ca4" dir="ltr"><th id="G@Et" class="simple-table-header-color simple-table-header">生活情境</th><th id="@U^@" class="simple-table-header-color simple-table-header">色彩運用方式</th><th id="{vw@" class="simple-table-header-color simple-table-header">設計原理</th></tr></thead><tbody><tr id="40beef48-3a60-8032-aa45-d81ef4c3046a" dir="ltr"><td id="G@Et" class="">穿搭</td><td id="@U^@" class="">鮮豔上衣搭配黑色褲子</td><td id="{vw@" class="">中性色平衡鮮豔色</td></tr><tr id="40beef48-3a60-80a8-8b6a-cd91813bf906" dir="ltr"><td id="G@Et" class="">食品包裝</td><td id="@U^@" class="">深色背景搭配少量黃色</td><td id="{vw@" class="">利用高對比突出重點</td></tr><tr id="40beef48-3a60-8079-9356-f551c9bf11e3" dir="ltr"><td id="G@Et" class="">室內設計</td><td id="@U^@" class="">米白色空間搭配橘色單椅</td><td id="{vw@" class="">少量高彩度色創造焦點</td></tr><tr id="40beef48-3a60-80d6-ad7f-c0f68f6f58de" dir="ltr"><td id="G@Et" class="">網站與 App</td><td id="@U^@" class="">白色背景搭配橘色按鈕</td><td id="{vw@" class="">強調重要操作</td></tr><tr id="40beef48-3a60-8060-a475-e14c1e936c51" dir="ltr"><td id="G@Et" class="">交通標誌</td><td id="@U^@" class="">黃黑、紅白等配色</td><td id="{vw@" class="">提高辨識度與警示效果</td></tr><tr id="40beef48-3a60-8049-a7af-fed4e8eb60c4" dir="ltr"><td id="G@Et" class="">海報設計</td><td id="@U^@" class="">藍色背景、粉紅插畫、黃色標題</td><td id="{vw@" class="">利用色彩比例建立閱讀順序</td></tr></tbody></table><p id="40beef48-3a60-80da-92aa-f9b183591570" class="" dir="auto">實際操作建議：</p><p id="40beef48-3a60-8088-9cb4-e25df38402b0" class="" dir="auto">在 Canva 中使用同一組顏色，製作兩張不同版本的海報：</p><ul id="40beef48-3a60-809c-b1f6-d865fc79bea6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版本 A：五種顏色平均分配。</li></ul><ul id="40beef48-3a60-80ba-8305-e526127b23a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版本 B：指定主色、輔助色、強調色及中性色。</li></ul><p id="40beef48-3a60-80c2-bed3-c7d6a7296859" class="" dir="auto">比較兩張海報的視覺焦點與整體協調性，觀察是否能透過調整色彩比例改善畫面。</p><h2 id="40beef48-3a60-8004-a56b-df322bb1be08" class="" dir="auto">三、構圖與版面配置（Composition）</h2><p id="40beef48-3a60-8025-8e41-c2f51880bab4" class="" dir="auto">構圖的目的在於安排畫面中的元素，使資訊具有清楚的閱讀順序。</p><h3 id="40beef48-3a60-8020-8715-c0493602e7e3" class="" dir="auto">1. 四個基本構圖原則</h3><ul id="40beef48-3a60-80bf-8d8d-f4e368efb99f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對齊（Alignment）： 文字、圖片及圖形具有一致的排列基準。</li></ul><ul id="40beef48-3a60-807e-a606-ee26ce90e47a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平衡（Balance）： 避免畫面某一側過於沉重，可以使用對稱或非對稱構圖。</li></ul><ul id="40beef48-3a60-8018-8d6e-ce151c49c688" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比例（Proportion）： 依照資訊的重要程度調整元素大小。</li></ul><ul id="40beef48-3a60-8024-8521-f50a70d9f16c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白（Whitespace）： 保留適當空間，讓畫面不會過度擁擠。</li></ul><h3 id="40beef48-3a60-8059-9820-e9ca82f4af3e" class="" dir="auto">2. Canva 實際操作</h3><ul id="40beef48-3a60-80ae-ad4f-ca090b89221d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用「位置（Position）」調整元素的位置。</li></ul><ul id="40beef48-3a60-80e8-87e0-fe5e30df0493" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用對齊、平均分布功能，讓元素排列整齊。</li></ul><ul id="40beef48-3a60-80f0-b538-db0904afdfd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">善用尺規、參考線，建立版面基準。</li></ul><ul id="40beef48-3a60-8003-9493-cd3476590f7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用群組功能，讓相關元素可以一起移動。</li></ul><ul id="40beef48-3a60-803c-8eeb-da9bff11da85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適當調整元素大小與間距，建立視覺層級。</li></ul><h2 id="40beef48-3a60-807c-b0b1-efe7126eb98e" class="" dir="auto">四、文字與字體設計（Typography）</h2><p id="40beef48-3a60-807c-9d12-de8a78af6323" class="" dir="auto">文字不只是傳遞資訊，也可以成為海報中的視覺元素。</p><h3 id="40beef48-3a60-80ec-876f-fd5676107d4e" class="" dir="auto">1. 常見字體類型</h3><table id="40beef48-3a60-8048-bbf6-d0e8db25cb54" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8094-bd52-e51643707569" dir="ltr"><th id="iGZ&gt;" class="simple-table-header-color simple-table-header">字體類型</th><th id=":jHm" class="simple-table-header-color simple-table-header">英文／韓文</th><th id="DN]c" class="simple-table-header-color simple-table-header">視覺感受</th></tr></thead><tbody><tr id="40beef48-3a60-803f-83d3-c0996991f16a" dir="ltr"><td id="iGZ&gt;" class="">無襯線體</td><td id=":jHm" class="">Sans Serif／고딕체</td><td id="DN]c" class="">簡潔、現代</td></tr><tr id="40beef48-3a60-8045-9e42-db91748245be" dir="ltr"><td id="iGZ&gt;" class="">圓體</td><td id=":jHm" class="">Rounded／둥근 고딕체</td><td id="DN]c" class="">活潑、可愛</td></tr><tr id="40beef48-3a60-8046-9336-d7041cca9747" dir="ltr"><td id="iGZ&gt;" class="">襯線體</td><td id=":jHm" class="">Serif／명조체</td><td id="DN]c" class="">優雅、正式</td></tr><tr id="40beef48-3a60-8035-9294-e7443322a396" dir="ltr"><td id="iGZ&gt;" class="">手寫體</td><td id=":jHm" class="">Handwritten／손글씨체</td><td id="DN]c" class="">親切、自然</td></tr></tbody></table><h3 id="40beef48-3a60-8086-b2eb-f11ba6ba49c2" class="" dir="auto">2. 字體調整方式</h3><p id="40beef48-3a60-80df-b6b8-cf20b808122c" class="" dir="auto">在 Canva 選取文字後，可以調整：</p><ul id="40beef48-3a60-809f-bd7d-cd48c9897668" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體（Font）</li></ul><ul id="40beef48-3a60-8024-bc55-e1ca422cae8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體大小（Font Size）</li></ul><ul id="40beef48-3a60-80d7-aeb4-fcb31482db3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗細（Font Weight）</li></ul><ul id="40beef48-3a60-806b-8e68-e93f2b847e8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字距（Letter Spacing）</li></ul><ul id="40beef48-3a60-8024-9c41-de4c90d67e53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">行距（Line Spacing）</li></ul><ul id="40beef48-3a60-8045-abcf-d089459f8483" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字顏色（Text Color）</li></ul><h3 id="40beef48-3a60-80e5-9611-e16391c91b92" class="" dir="auto">3. 建立文字階層</h3><p id="40beef48-3a60-8050-9a83-c395c7b13ebd" class="" dir="auto">海報可以分成四個層級：</p><ol type="1" id="40beef48-3a60-806f-b879-ca19e64f206b" class="numbered-list" start="1" dir="auto"><li>主標題： 最重要、最吸引注意力的資訊。</li></ol><ol type="1" id="40beef48-3a60-80e1-9867-c325fbea815f" class="numbered-list" start="2" dir="auto"><li>副標題： 補充活動主題或特色。</li></ol><ol type="1" id="40beef48-3a60-8009-99be-f72966542b7d" class="numbered-list" start="3" dir="auto"><li>重要資訊： 日期、時間、地點。</li></ol><ol type="1" id="40beef48-3a60-8052-8480-da57208f4c35" class="numbered-list" start="4" dir="auto"><li>輔助資訊： 報名方式、注意事項等。</li></ol><p id="40beef48-3a60-80ae-a426-dfb6f85dd3d9" class="" dir="auto">建議一張海報以 2 種主要字體為原則，避免字體種類過多而造成混亂。</p><h2 id="40beef48-3a60-8071-ba7e-e3ef26d4265b" class="" dir="auto">五、視覺設計原則（Visual Principles）</h2><h3 id="40beef48-3a60-80cd-b317-e2f70fca8394" class="" dir="auto">1. 對比（Contrast）</h3><p id="40beef48-3a60-80ab-b1a8-d6749ea7c27d" class="" dir="auto">利用不同元素之間的差異創造視覺重點。</p><ul id="40beef48-3a60-80f2-b93b-c6dfca85d8f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大字與小字。</li></ul><ul id="40beef48-3a60-8038-97a1-dfef7a4376d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗體與細體。</li></ul><ul id="40beef48-3a60-8006-b90d-c321a96a4c1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深色與淺色。</li></ul><ul id="40beef48-3a60-80c5-9c6e-d99e9e70571a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓形與方形。</li></ul><ul id="40beef48-3a60-809e-b25a-de378d1eca81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">密集與留白。</li></ul><h3 id="40beef48-3a60-8032-a232-d93c1616c911" class="" dir="auto">2. 重複（Repetition）</h3><p id="40beef48-3a60-8044-ae88-e03d33ad384b" class="" dir="auto">重複使用特定元素，建立整體一致性。</p><p id="40beef48-3a60-80d9-936a-c64b8d448f54" class="" dir="auto">例如：固定使用相同的色彩、插畫風格、圖形或字體。</p><h3 id="40beef48-3a60-8089-80c3-c5522f80e50f" class="" dir="auto">3. 節奏（Rhythm）</h3><p id="40beef48-3a60-8087-bfd2-c8c31fdf05c0" class="" dir="auto">透過元素的重複與變化，創造視覺上的律動。</p><p id="40beef48-3a60-8088-9ed2-f3ecfa8d918b" class="" dir="auto">例如：重複排列不同大小的圓形、星星或文字區塊。</p><h3 id="40beef48-3a60-80ef-806e-ef1a5599af27" class="" dir="auto">4. 統一（Unity）</h3><p id="40beef48-3a60-80e7-acf7-d35cae10c427" class="" dir="auto">讓整張設計看起來像同一個作品，而不是多種素材的拼湊。</p><p id="40beef48-3a60-8053-9d36-f5fa021e2b2f" class="" dir="auto">可以透過以下方式達成：</p><ul id="40beef48-3a60-80ae-b47f-e4669294603f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一色彩。</li></ul><ul id="40beef48-3a60-80ef-bf50-e1700e870db6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一字體風格。</li></ul><ul id="40beef48-3a60-802d-9a95-e03be15789eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一插畫風格。</li></ul><ul id="40beef48-3a60-8024-a385-e982f73539d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一元素的圓角與線條。</li></ul><ul id="40beef48-3a60-80c1-b7c8-d90997d1af0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">維持一致的間距。</li></ul><h2 id="40beef48-3a60-8019-a017-ea41c209c534" class="" dir="auto">六、Canva Elements 元素功能的應用</h2><p id="40beef48-3a60-804c-8f28-e4be5808bb2a" class="" dir="auto">Elements 是 Canva 中非常重要的功能，可以透過不同素材增加設計的豐富度。</p><h3 id="40beef48-3a60-80ab-b7d9-c2b5ba1db49e" class="" dir="auto">1. 常見元素分類</h3><table id="40beef48-3a60-800f-bacd-d9658db9c976" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8092-9e47-d708e49ed810" dir="ltr"><th id="TA_m" class="simple-table-header-color simple-table-header">類型</th><th id="qAEk" class="simple-table-header-color simple-table-header">功能</th><th id="_ik}" class="simple-table-header-color simple-table-header">搜尋關鍵字</th></tr></thead><tbody><tr id="40beef48-3a60-80ed-aefb-ec250bd45089" dir="ltr"><td id="TA_m" class="">幾何圖形</td><td id="qAEk" class="">建立背景、區塊、視覺焦點</td><td id="_ik}" class=""><code>Geometric shapes</code>、<code>Abstract shapes</code></td></tr><tr id="40beef48-3a60-80fe-8ac4-c0882f7c0c24" dir="ltr"><td id="TA_m" class="">插畫</td><td id="qAEk" class="">增加主題與情境</td><td id="_ik}" class=""><code>Cute illustration</code>、<code>Korean illustration</code></td></tr><tr id="40beef48-3a60-8041-975b-ccd052142ead" dir="ltr"><td id="TA_m" class="">圖示</td><td id="qAEk" class="">輔助資訊呈現</td><td id="_ik}" class=""><code>Icon</code>、<code>Calendar icon</code></td></tr><tr id="40beef48-3a60-8074-a9bc-db4ec97778da" dir="ltr"><td id="TA_m" class="">塗鴉與貼紙</td><td id="qAEk" class="">增加活潑感</td><td id="_ik}" class=""><code>Doodle</code>、<code>Retro sticker</code></td></tr><tr id="40beef48-3a60-8004-b50c-e2ea3397000b" dir="ltr"><td id="TA_m" class="">線條與箭頭</td><td id="qAEk" class="">引導視線</td><td id="_ik}" class=""><code>Arrow</code>、<code>Dotted line</code></td></tr><tr id="40beef48-3a60-806e-a40b-eae0c1ca67db" dir="ltr"><td id="TA_m" class="">框架與格線</td><td id="qAEk" class="">排列、裁切照片</td><td id="_ik}" class=""><code>Frame</code>、<code>Grid</code></td></tr></tbody></table><h3 id="40beef48-3a60-8017-ae41-eaaf4f937eef" class="" dir="auto">2. 元素的五種設計用途</h3><p id="40beef48-3a60-8008-bf8a-fac3dcde6f95" class="" dir="auto">（1）創造視覺焦點</p><p id="40beef48-3a60-80c0-b686-c3e2ca63948d" class="" dir="auto">使用大型幾何圖形、插畫或貼紙吸引注意力。</p><p id="40beef48-3a60-8015-b1d4-decc744fc36b" class="" dir="auto">（2）整理資訊</p><p id="40beef48-3a60-8090-b5f5-fc8bba2a49cc" class="" dir="auto">使用圓角矩形、標籤、對話框、色塊等，將不同資訊分類。</p><p id="40beef48-3a60-80b9-a7de-fc8bec1f2129" class="" dir="auto">（3）引導視線</p><p id="40beef48-3a60-8088-beee-de3ab9ead1c0" class="" dir="auto">使用箭頭、線條、圓點等，讓觀眾按照設計者安排的順序閱讀。</p><p id="40beef48-3a60-8073-9fe2-d394149459f0" class="" dir="auto">（4）創造視覺層次</p><p id="40beef48-3a60-8045-882d-f801325ce700" class="" dir="auto">利用元素的大小、透明度、重疊與前後順序，讓畫面具有層次感。</p><p id="40beef48-3a60-80b5-86b5-dcfff8cd899d" class="" dir="auto">（5）建立視覺風格</p><p id="40beef48-3a60-8058-b2a0-c62aaa692c12" class="" dir="auto">重複使用相同的圖形、插畫及圖示風格，建立作品的辨識度。</p><h3 id="40beef48-3a60-8068-a462-c3933df2b1f2" class="" dir="auto">3. 使用 Elements 時的注意事項</h3><ul id="40beef48-3a60-803c-b8d7-d4e4b7fcae96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個元素都應該有明確的用途。</li></ul><ul id="40beef48-3a60-80b9-b1c1-c641e16a1a6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免混合太多不同風格的插畫。</li></ul><ul id="40beef48-3a60-8028-bfe4-e4101a395ff5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾元素不能搶走主要資訊的注意力。</li></ul><ul id="40beef48-3a60-80e0-b522-d50b2bd0610b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適當保留留白，避免畫面過度擁擠。</li></ul><ul id="40beef48-3a60-80ce-bbb6-eb385acff4dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要為了讓畫面豐富而無限制地增加素材。</li></ul><h2 id="40beef48-3a60-803e-8873-fb60a3a06943" class="" dir="auto">七、視覺傳達與資訊組織（Visual Communication）</h2><p id="40beef48-3a60-8048-a46a-e53ac8cc7925" class="" dir="auto">設計的目的不只是讓畫面好看，更重要的是讓觀眾理解資訊。</p><h3 id="40beef48-3a60-809a-ae4b-e0b295333777" class="" dir="auto">1. 資訊分類</h3><p id="40beef48-3a60-8011-93af-e893d1c894f8" class="" dir="auto">製作海報前，先將資訊分成三個層次：</p><table id="40beef48-3a60-8022-a882-dcf902a8b830" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40beef48-3a60-8094-95c3-d74beede415d" dir="ltr"><th id="ZkhM" class="simple-table-header-color simple-table-header">資訊類型</th><th id="@uiL" class="simple-table-header-color simple-table-header">內容</th><th id="smZX" class="simple-table-header-color simple-table-header">目的</th></tr></thead><tbody><tr id="40beef48-3a60-8060-9278-f1635d1d7d72" dir="ltr"><td id="ZkhM" class="">核心訊息</td><td id="@uiL" class="">活動名稱、主要主題</td><td id="smZX" class="">讓觀眾知道活動是什麼</td></tr><tr id="40beef48-3a60-80da-869a-f2c6af507afb" dir="ltr"><td id="ZkhM" class="">吸引資訊</td><td id="@uiL" class="">活動亮點、特色、照片</td><td id="smZX" class="">引起興趣</td></tr><tr id="40beef48-3a60-80d6-953d-fb4546e307b1" dir="ltr"><td id="ZkhM" class="">必要資訊</td><td id="@uiL" class="">日期、地點、報名方式</td><td id="smZX" class="">讓觀眾知道如何參加</td></tr></tbody></table><h3 id="40beef48-3a60-80e9-a9bc-efb94c8f0b5a" class="" dir="auto">2. 閱讀順序</h3><p id="40beef48-3a60-80b3-87cc-fc59eb91fe98" class="" dir="auto">常見的閱讀方式包括：</p><ul id="40beef48-3a60-800e-a8ff-ef3a9fb7cf32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Z 型閱讀： 從左上到右上，再往左下、右下移動。</li></ul><ul id="40beef48-3a60-8040-8963-fa69948fa30e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">F 型閱讀： 先看上方，再沿著左側往下閱讀。</li></ul><ul id="40beef48-3a60-8075-9378-f1d712bfc033" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中心放射型： 以中央主視覺為核心，向外安排資訊。</li></ul><p id="40beef48-3a60-80d5-8d50-da46fb2fd97c" class="" dir="auto">這些是常見的視覺閱讀模式，不是所有海報都必須遵守的規則。</p><h3 id="40beef48-3a60-80ad-b646-f3b32a78dea4" class="" dir="auto">3. 視覺焦點與資訊重要性</h3><p id="40beef48-3a60-80bc-9fcb-eb9c1cc98a8c" class="" dir="auto">畫面中最吸引人的元素，不一定是資訊上最重要的內容。</p><p id="40beef48-3a60-80ef-b703-faee658d0d92" class="" dir="auto">例如：海報中大型插畫可能是第一眼焦點，但活動日期、地點才是觀眾真正需要記住的資訊。</p><p id="40beef48-3a60-8081-8fca-cdc7aebfc842" class="" dir="auto">因此設計時要思考：</p><ul id="40beef48-3a60-80c9-989b-f92d5ae92c73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">我希望觀眾第一眼看到什麼？</li></ul><ul id="40beef48-3a60-8042-8bea-ff2c9f597b72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">第二眼應該注意什麼？</li></ul><ul id="40beef48-3a60-80b7-a158-d80c36797de2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最後應該記住哪些資訊？</li></ul><h1 id="40beef48-3a60-80d4-8015-e59fb5de24cf" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">原始對話連結</h1><p id="40beef48-3a60-8070-87d4-d4f33464a8c3" class="" dir="auto"><a href="https://chatgpt.com/share/6ae7303b-7dac-83ee-a2d9-0ca2578b3096">https://chatgpt.com/share/6ae7303b-7dac-83ee-a2d9-0ca2578b3096</a></p><h1 id="40beef48-3a60-80d2-80e8-d8e3f0fee1a5" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">CANVA設計</h1><div id="40beef48-3a60-80a0-8f3f-ff7196e13dc1" class="column-list" data-notion-column-list="" dir="auto"><div id="40beef48-3a60-802d-9bb5-cf1c42a6d346" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><p id="40beef48-3a60-80d8-a84c-ec7168d7d5d6" class="" dir="auto">以製作社團海報為練習</p><p id="40beef48-3a60-8013-a583-e9fd86a773c0" class="" dir="auto"><a href="https://canva.link/scdtgx7178qleme">https://canva.link/scdtgx7178qleme</a></p></div><div id="40beef48-3a60-8036-b446-ff204c00bee3" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><p id="40beef48-3a60-8072-955e-f7d71f4535a7" class="" dir="auto">設計IG貼文</p><p id="40beef48-3a60-8058-acae-f8b3de3bd422" class="" dir="auto"><a href="https://canva.link/yd0xweba2u58req">https://canva.link/yd0xweba2u58req</a></p></div></div><div id="40beef48-3a60-80d5-a835-e2b4c559af57" class="column-list" data-notion-column-list="" dir="auto"><div id="40beef48-3a60-8065-bded-ea6f057c5d40" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="40beef48-3a60-8066-8cc0-d90568baeaf5" class="image" data-notion-image="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B41.png" dir="ltr"><a href="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B41.png"><img style="width:704.005615234375px" src="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B41.png"/></a></figure></div><div id="40beef48-3a60-807a-8a2c-db5a0db63da4" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="40beef48-3a60-80c8-846b-fc1294a8e183" class="image" data-notion-image="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B42.png" dir="ltr"><a href="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B42.png"><img style="width:704.005615234375px" src="CANVA%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B42.png"/></a></figure></div></div><h1 id="40beef48-3a60-806d-b846-f83f565af75f" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="40beef48-3a60-8005-b23a-f8f463e56e83" class="" dir="auto">        原本就常常用 Canva 來排版做貼文與簡報，因此我本來就對 Canva 的基礎功並不陌生！但是，我很想藉由這次作業更深入的了解 Canva <mark class="highlight-red" data-notion-highlight="red"><strong><span style="border-bottom:0.05em solid">比較進階的特效與功能</span></strong></mark>。透過與 GPT 的討論後，我對三個功能很有興趣，未來我覺得會常常用到的。首先，原先我認識也常用的 Canva 字體特效只有加邊框、鏤空、加陰影等比較基礎簡單的，後來我才知道原來 Canva 的字體特效也有直接以風格命名能夠一鍵套用！像是復古風格、雷射風格等。另外，現在竟然還可以隨心所欲的打造自己喜歡的漸層顏色！我一直以為只能選單色，如果沒有這次的討論我可能不會發現 Canva 有這麼好用的漸層工具。最後讓我覺得最酷的是現在 Canva 也可以生成 QRCODE 了！每次在製作想說活動的回饋表單，常常會遇到 QRCODE 打不開或是連結出錯等問題，之後就可以全部都在 Canva 裡完成了。</p><p id="40beef48-3a60-8027-b43f-f6600a90a5fa" class="" dir="auto">        我這次特別有跟 GPT 討論關於配色的問題，因為我一直很想要嘗試繽紛又活潑的配色風格來設計，可是每一次設計下來結果都是很畫面很亂、資訊不清楚，於是加了又刪，刪了又改。我原本猜測，會不會用相同的彩度或明度可以有機會讓畫面看起來比較不亂呢？GPT說這個想法很好，並提出另一件更重要的事情──<mark class="highlight-red" data-notion-highlight="red"><strong><span style="border-bottom:0.05em solid">色彩的重量</span></strong></mark>。就算畫面上有很多顏色，只要<mark class="highlight-red" data-notion-highlight="red"><strong><span style="border-bottom:0.05em solid">妥善安排每個顏色出現的份量</span></strong></mark>，也可以兼顧活潑繽紛與排版乾淨。就像<mark class="highlight-red" data-notion-highlight="red"><strong><span style="border-bottom:0.05em solid">安排劇本一樣</span></strong></mark>，主角的台詞、配角的台詞不可能一樣多吧！</p><p id="40beef48-3a60-800c-a92a-c767fa6a895a" class="" dir="auto">        雖然 Canva 的功能越來越多元與完善，不過還是有很多是 VIP 版才能使用的，就覺得有點可惜，不過這更可以讓我們<mark class="highlight-red" data-notion-highlight="red"><strong><span style="border-bottom:0.05em solid">訓練在資源有限的條件下竭盡所能來尋找創意方法的能力、發揮想像的能力。</span></strong></mark></p><h1 id="40beef48-3a60-8000-97ba-d81778a4d512" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">圖卡</h1><figure id="40beef48-3a60-80b1-9d17-e574d8c971e3" class="image" data-notion-image="Canva_%E8%A8%AD%E8%A8%88%E5%85%A8%E6%94%BB%E7%95%A5%E8%B3%87%E8%A8%8A%E5%9C%96%E8%A1%A8.png" dir="ltr"><a href="Canva_%E8%A8%AD%E8%A8%88%E5%85%A8%E6%94%BB%E7%95%A5%E8%B3%87%E8%A8%8A%E5%9C%96%E8%A1%A8.png"><img style="width:704.005615234375px" src="Canva_%E8%A8%AD%E8%A8%88%E5%85%A8%E6%94%BB%E7%95%A5%E8%B3%87%E8%A8%8A%E5%9C%96%E8%A1%A8.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
