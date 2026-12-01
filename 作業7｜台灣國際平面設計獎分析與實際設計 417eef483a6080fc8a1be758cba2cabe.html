@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業7｜台灣國際平面設計獎分析與實際設計</title><meta name="data-notion-page-icon" content="🧇"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A7%87%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="417eef48-3a60-80fc-8a1b-e758cba2cabe" class="page sans" data-notion-page-icon="🧇"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🧇"></span></div><h1 class="page-title" dir="auto">作業7<strong>｜</strong>台灣國際平面設計獎分析與實際設計</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="417eef48-3a60-8043-8899-efa2a71e7e78" class="" dir="auto">設計獎競賽分析與作品討論</h1><h1 id="417eef48-3a60-8068-8e52-d4bd1ae5f046" class="" dir="auto">一、設計比賽：台灣國際平面設計獎（TiGDA）</h1><h2 id="417eef48-3a60-80e1-a3f3-f1d9bb2bfbfd" class="" dir="auto">1. 選擇比賽的原因</h2><ul id="417eef48-3a60-8073-acb3-db17e3ceed9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>專業性：</strong> 專注於平面設計與視覺傳達，能將課堂所學應用於實際作品。</li></ul><ul id="417eef48-3a60-802f-bfa2-f77961c2aa12" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>國際性：</strong> 有機會接觸不同國家及地區的設計作品，拓展國際視野。</li></ul><ul id="417eef48-3a60-8027-9237-c6c9440138e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>參賽類別：</strong> 設有企業識別相關類別，符合目前想練習的品牌 Logo 與視覺識別設計。</li></ul><ul id="417eef48-3a60-80a7-96ed-e97d94835cc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>實務應用：</strong> 能以真實品牌為研究對象，從品牌分析、設計發想到識別應用，練習完整的設計流程。</li></ul><ul id="417eef48-3a60-80b0-acdf-c42a0413cae1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>累積經驗：</strong> 透過競賽檢視自己的設計能力，並累積作品集與實際專案經驗。</li></ul><p id="417eef48-3a60-80c9-a43b-c9071b856689" class="" dir="auto">官方網站：<a href="https://www.tigda.org.tw/">台灣國際平面設計獎 TiGDA</a></p><h1 id="417eef48-3a60-80b7-ad6b-d46544c24dc9" class="" dir="auto">二、得獎作品分析與設計觀察</h1><h2 id="417eef48-3a60-8085-9ce3-f9c697345c5e" class="" dir="auto">1. 觀察重點</h2><p id="417eef48-3a60-802e-9202-ca3dc9d5d475" class="" dir="auto">透過分析設計獎項中的品牌識別作品，觀察設計師如何將品牌名稱、產品特色及文化意象轉化為視覺符號。</p><p id="417eef48-3a60-80be-a95f-f3e2cdcfea96" class="" dir="auto">主要關注：</p><ul id="417eef48-3a60-80a3-9d87-eb9ef71e6ba7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 如何結合品牌名稱與產品特色。</li></ul><ul id="417eef48-3a60-802e-9555-e17f570bd0d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如何利用文字造型、幾何形狀及負空間創造巧思。</li></ul><ul id="417eef48-3a60-800b-9718-dda63078eb54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如何將抽象的品牌故事轉化為容易辨識的圖形。</li></ul><ul id="417eef48-3a60-80c3-a4fb-fd855d3e46ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如何維持簡潔的視覺風格，同時保有品牌獨特性。</li></ul><ul id="417eef48-3a60-8003-a8c6-c4e7b3d84ff0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 如何延伸至包裝、標籤及其他品牌應用。</li></ul><h2 id="417eef48-3a60-8016-a999-f891c61647d8" class="" dir="auto">2. 設計觀念</h2><ul id="417eef48-3a60-8015-a3cd-c1ff7fe10404" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 不一定要直接畫出產品，可以透過抽象化、幾何化的方式呈現。</li></ul><ul id="417eef48-3a60-8007-a596-c302d2c7c68a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一個圖形可以具有多重意義，讓觀者在觀察後發現其中的巧思。</li></ul><ul id="417eef48-3a60-809d-818f-c42b25026a75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字不只是品牌名稱，也能成為圖形設計的一部分。</li></ul><ul id="417eef48-3a60-80a0-ab6b-c2836598745c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好的企業識別不只追求單一 Logo 的美觀，也需要考慮整體視覺系統與應用一致性。</li></ul><h1 id="417eef48-3a60-8097-b91a-cf111224fdce" class="" dir="auto">三、Kako to ima <strong>囲と囲曲</strong> cafe</h1><p id="417eef48-3a60-8047-8b61-c51538de6574" class="" dir="auto"><a href="https://www.tigda.org.tw/Post/182651">https://www.tigda.org.tw/Post/182651</a></p><div id="417eef48-3a60-802c-bc95-fd694a490e4e" class="column-list" data-notion-column-list="" dir="auto"><div id="417eef48-3a60-8093-8e3b-eae08e679434" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="417eef48-3a60-806e-b433-e7486648a602" class="image" data-notion-image="8cd041f2-bd86-4d2a-9c5c-eb0d81603c7a.jpg" dir="ltr"><a href="8cd041f2-bd86-4d2a-9c5c-eb0d81603c7a.jpg"><img style="width:336px" src="8cd041f2-bd86-4d2a-9c5c-eb0d81603c7a.jpg"/></a></figure></div><div id="417eef48-3a60-809f-ba89-d781c4317384" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="417eef48-3a60-80e2-80bc-d515063b9415" class="image" data-notion-image="60954d28-b62d-4cfc-9da6-b3c929808255.jpg" dir="ltr"><a href="60954d28-b62d-4cfc-9da6-b3c929808255.jpg"><img style="width:1190px" src="60954d28-b62d-4cfc-9da6-b3c929808255.jpg"/></a></figure></div></div><h2 id="417eef48-3a60-80a8-b045-f598112f8fc5" class="" dir="auto">1. 作品特色</h2><p id="417eef48-3a60-80bf-82ce-ce86837a84b5" class="" dir="auto">Kako to ima 是以京都傳統町家改造為背景的鬆餅店品牌識別案例。</p><p id="417eef48-3a60-8090-9826-ded01d226d90" class="" dir="auto">作品名稱結合日文字形概念，將品牌名稱與鬆餅的格紋形狀連結，讓文字本身與產品意象產生關係。</p><h2 id="417eef48-3a60-80f8-bbe4-fb20c893cf8b" class="" dir="auto">2. 值得學習的設計手法</h2><ul id="417eef48-3a60-80a7-97bc-ceaf1da3c7b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文字與圖形結合：</strong> 不只是將品牌名稱放在圖案旁邊，而是讓文字造型本身具有產品意象。</li></ul><ul id="417eef48-3a60-80f1-9095-c86b4db40ac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>幾何化：</strong> 將文字或產品特色簡化成容易辨識的幾何形狀。</li></ul><ul id="417eef48-3a60-804e-a9a1-e3f889b0ad7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>雙重意象：</strong> 一個符號同時呈現文字與產品特色。</li></ul><ul id="417eef48-3a60-804a-a5e0-d6269815fda7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化連結：</strong> 將傳統町家與現代品牌形象結合，讓設計具有地方文化背景。</li></ul><ul id="417eef48-3a60-80d3-89a8-d44384452e63" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>簡潔性：</strong> 不需要大量裝飾，就能讓 Logo 與品牌產品產生連結。</li></ul><h2 id="417eef48-3a60-8096-9d41-d2f15745fc29" class="" dir="auto">3. 對自己的設計啟發</h2><p id="417eef48-3a60-80a4-b0f0-f87eb5666aa6" class="" dir="auto">最值得借鏡的是「文字與產品形狀融合」的概念。</p><p id="417eef48-3a60-8003-9256-fcb18174f04a" class="" dir="auto">不一定要另外增加蛋糕、咖啡、鬆餅等圖案，而是可以從文字本身的筆畫、結構與幾何部件出發，將產品特色隱藏其中。</p><p id="417eef48-3a60-8072-8a3c-f158ecb08f17" class="" dir="auto">這也成為後續糧拾 Logo 設計的重要參考方向。</p><h1 id="417eef48-3a60-8057-8295-fb50db8f4ba1" class="" dir="auto">四、準備徵件作品 </h1><div id="417eef48-3a60-8063-9c68-d44c7a76ed5c" class="column-list" data-notion-column-list="" dir="auto"><div id="417eef48-3a60-80c4-8f09-e9b35d8e941e" style="width:62.5%" class="column" data-notion-column-ratio="0.625" dir="auto"><h2 id="417eef48-3a60-808b-a75d-dce3790e7838" class="" dir="auto">糧拾品牌研究</h2><h2 id="417eef48-3a60-8099-99f2-f5463fab1c3c" class="" dir="auto">1. 專案背景</h2><ul id="417eef48-3a60-8089-91ce-cae15a40d36e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>研究品牌：</strong> 糧拾</li></ul><ul id="417eef48-3a60-807f-9d3c-c41d14976fa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌類型：</strong> 宜蘭在地甜點品牌</li></ul><ul id="417eef48-3a60-80e1-b909-e47f98ebc37e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>研究目的：</strong> 分析現有品牌視覺識別，找出改良方向，練習完整企業識別設計。</li></ul></div><div id="417eef48-3a60-8061-b8f8-d7f268b2f9f8" style="width:37.5%" class="column" data-notion-column-ratio="0.375" dir="auto"><figure id="417eef48-3a60-8080-bfcb-f908d7870490" class="image" data-notion-image="images.jpg" dir="ltr"><a href="images.jpg"><img style="width:240px" src="images.jpg"/></a></figure></div></div><div id="417eef48-3a60-8088-bc3f-c1bc705647bf" class="column-list" data-notion-column-list="" dir="auto"><div id="417eef48-3a60-80dd-88bb-dc406cb8b48b" style="width:62.5%" class="column" data-notion-column-ratio="0.625" dir="auto"><h2 id="417eef48-3a60-80e4-b8a3-ffe3fde4a7d7" class="" dir="auto">2. 品牌特色</h2><ul id="417eef48-3a60-8041-a70e-d1682c58587f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重視宜蘭在地食材，將地方農產品融入甜點。</li></ul><ul id="417eef48-3a60-8097-85c8-f4e0cad77225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以生乳捲及地方特色食材為重要產品特色。</li></ul><ul id="417eef48-3a60-80d7-a3ec-ec770008756c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過甜點呈現宜蘭農產品與地方特色。</li></ul><ul id="417eef48-3a60-805d-b76b-dd39d85c88e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌故事與在地食材、小農合作及地方連結有關。</li></ul><h2 id="417eef48-3a60-80cd-b32e-fb7093d0a482" class="" dir="auto">3. 現有 Logo 觀察</h2><ul id="417eef48-3a60-8034-94b3-d50e039cb9d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現有 Logo 具有水滴造型與「糧拾」品牌文字。</li></ul><ul id="417eef48-3a60-8083-b236-f81be719541d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水滴及內部曲線可以帶來自然、土地的聯想。</li></ul><ul id="417eef48-3a60-80db-95fc-cd00c0c62084" class="bulleted-list" dir="auto"><li style="list-style-type:disc">但甜點品類與宜蘭在地農產的辨識度仍有進一步發展空間。</li></ul><h2 id="417eef48-3a60-80f7-b07b-e8aeb25fb34e" class="" dir="auto">4. 初步改良方向</h2><p id="417eef48-3a60-8045-b48f-c78c215c17f6" class="" dir="auto">希望透過 Logo 加強以下品牌印象：</p><ul id="417eef48-3a60-8011-a6df-d030e3762d06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">宜蘭在地特色與自然意象。</li></ul><ul id="417eef48-3a60-80cb-9af3-c22af88124ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">農產、土地與食材來源。</li></ul><ul id="417eef48-3a60-8003-b1c0-ca83d1e70b1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生乳捲及甜點產品特色。</li></ul><ul id="417eef48-3a60-8050-a022-c21093ff6a2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱與圖形之間的連結。</li></ul><p id="417eef48-3a60-80ca-8700-f1f0158a7a2b" class="" dir="auto">設計上不希望只是增加山、稻穗、蛋糕等插畫，而是希望將品牌特色轉化為具有巧思的視覺符號。</p></div><div id="417eef48-3a60-8053-8107-c769deb5f2c0" style="width:37.49999999999999%" class="column" data-notion-column-ratio="0.37499999999999994" dir="auto"><figure id="417eef48-3a60-80d5-8bc5-c41770966915" class="image" data-notion-image="1280.jpg" dir="ltr"><a href="1280.jpg"><img style="width:1166px" src="1280.jpg"/></a></figure><figure id="417eef48-3a60-80fa-986a-cd0890beff10" class="image" data-notion-image="50408644877_013f49f342_c.jpg" dir="ltr"><a href="50408644877_013f49f342_c.jpg"><img style="width:320.9942932128906px" src="50408644877_013f49f342_c.jpg"/></a></figure><p id="417eef48-3a60-809d-9c32-f264042c620b" class="" dir="auto">
+</p></div></div><h2 id="417eef48-3a60-8015-b524-f074802a2584" class="" dir="auto">糧拾 Logo 設計方向</h2><h2 id="417eef48-3a60-80b1-b5eb-d1ee04d86339" class="" dir="auto">1. 設計定位</h2><table id="417eef48-3a60-803c-a769-f8d826c72917" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="417eef48-3a60-8065-be20-e1755f71720f" dir="ltr"><th id="Gv=N" class="simple-table-header-color simple-table-header">項目</th><th id="x&lt;P|" class="simple-table-header-color simple-table-header" style="width:537.9942626953125px">設計偏好</th></tr></thead><tbody><tr id="417eef48-3a60-8009-927d-ce21d276d07e" dir="ltr"><td id="Gv=N" class="">整體風格</td><td id="x&lt;P|" class="" style="width:537.9942626953125px">自然簡約、現代精緻</td></tr><tr id="417eef48-3a60-806b-84f7-e0bc2c6c6f81" dir="ltr"><td id="Gv=N" class="">色彩</td><td id="x&lt;P|" class="" style="width:537.9942626953125px">土地色、棕色</td></tr><tr id="417eef48-3a60-80ed-acb1-ed452bfd3e04" dir="ltr"><td id="Gv=N" class="">核心概念</td><td id="x&lt;P|" class="" style="width:537.9942626953125px">“糧”、”拾” 文字部件幾何化，將”糧”的米部轉換成稻穗、”拾” 上面的”人”部件轉換山 </td></tr><tr id="417eef48-3a60-8031-8121-cc26b2c827dd" dir="ltr"><td id="Gv=N" class="">地方意象</td><td id="x&lt;P|" class="" style="width:537.9942626953125px">宜蘭山巒、土地、稻穗、農產</td></tr></tbody></table><h2 id="417eef48-3a60-80f5-ae11-f2da0923c99a" class="" dir="auto">2. 曾經討論的創意方向</h2><h3 id="417eef48-3a60-8015-91ca-fccf5dffdb70" class="" dir="auto">山巒 × 生乳捲</h3><ul id="417eef48-3a60-80c2-adca-dd0428369c39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生乳捲的弧線、剖面與螺旋可以聯想到山巒起伏。</li></ul><ul id="417eef48-3a60-809a-940f-c2e5209124df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試將宜蘭山巒與蛋糕捲融合成同一個圖形。</li></ul><h3 id="417eef48-3a60-808e-9caa-dab9026f869e" class="" dir="auto">水滴 × 甜點</h3><ul id="417eef48-3a60-80ba-86ce-d91c4f30864b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延續現有 Logo 的水滴概念。</li></ul><ul id="417eef48-3a60-80b6-93a0-f4256d8c5284" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將水滴內部轉化為生乳捲螺旋或奶霜曲線。</li></ul><h3 id="417eef48-3a60-809c-99a9-d9e397832c75" class="" dir="auto">稻穗 × 農產</h3><ul id="417eef48-3a60-80f9-891b-dcaf017ffc84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用稻穗傳達農作、土地與收穫的意象。</li></ul><ul id="417eef48-3a60-801b-bc01-dcd6fca141ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不一定要畫出完整稻穗，可以透過幾何線條或文字部件呈現。</li></ul><h3 id="417eef48-3a60-80b2-8cab-cd718f1787af" class="" dir="auto">山水 × 奶霜</h3><ul id="417eef48-3a60-8070-92ba-f22050828321" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用一筆流動的曲線，同時呈現山峰、水波與奶霜的柔軟感。</li></ul><h2 id="417eef48-3a60-805f-aaf9-ebc3fae191a9" class="" dir="auto">3. 文字部件形狀化</h2><figure id="41aeef48-3a60-802b-aafe-c4468e1c9405" class="image" data-notion-image="1000005530.png" dir="ltr"><a href="1000005530.png"><img style="width:631px" src="1000005530.png"/></a></figure><p id="417eef48-3a60-8026-b2bb-dde80c2b8baa" class="" dir="auto">以「糧拾」中文字的部件幾何化作為主要設計方法。</p><p id="417eef48-3a60-8069-8e81-f51062a2f6f8" class="" dir="auto">核心想法：</p><p id="417eef48-3a60-80b1-b81c-e99d7a790e95" class="" dir="auto"><strong>讓品牌文字本身成為圖形，並將甜點與地方特色隱藏在文字結構中。</strong></p><ul id="417eef48-3a60-8093-b8c1-c18a3f2f23f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「糧」：可以從植物、稻穗等部件發展農產意象。</li></ul><ul id="417eef48-3a60-80c8-823e-f1ebd1665d18" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「拾」：利用圓形、三角形及直線等幾何部件發展圖形意義。</li></ul><h2 id="417eef48-3a60-80c1-97d6-d67103a9c3fc" class="" dir="auto">4. 生乳捲螺旋的設計發想</h2><p id="417eef48-3a60-80ce-b89c-f04fe7ea1c92" class="" dir="auto">目前最優先嘗試的是將「拾」的圓形部件轉化為生乳捲。</p><p id="417eef48-3a60-80d2-a062-f105cc7f8823" class="" dir="auto">曾討論三種方式：</p><ul id="417eef48-3a60-8035-a05c-eb6704f490e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>負空間螺旋：</strong> 保留圓形外框，利用內部留白形成螺旋。</li></ul><ul id="417eef48-3a60-8002-bb26-e903dfcc991a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>單線螺旋：</strong> 在圓形內加入一條曲線，呈現生乳捲切面。</li></ul><ul id="417eef48-3a60-8033-8d31-e0482cd07915" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>奶霜旋心：</strong> 以簡單彎曲線條暗示奶霜與蛋糕捲的結合。</li></ul><h2 id="41aeef48-3a60-8068-b205-f76247095a23" class="" dir="auto">5. 應用在品牌的包裝上</h2><figure id="41aeef48-3a60-808d-af44-fa8f8e0118ad" dir="ltr"><div class="source"><a href="https://app.notion.comundefined"></a></div></figure><p id="41aeef48-3a60-8000-8586-d0a42047608c" class="" dir="auto">
+</p><h1 id="417eef48-3a60-80eb-ae35-d3ae171a916f" class="" dir="auto">五、原始對話連結</h1><p id="417eef48-3a60-8057-9a58-de110b948c88" class="" dir="auto"><a href="https://chatgpt.com/share/6af6e6a3-0230-83ec-a938-1c8ee53d4ea4">https://chatgpt.com/share/6af6e6a3-0230-83ec-a938-1c8ee53d4ea4</a></p><p id="417eef48-3a60-8093-9154-fcf15070ce1f" class="" dir="auto"><a href="https://chatgpt.com/share/6af6e6e6-d9a4-83ec-8ded-653e33416ee4">https://chatgpt.com/share/6af6e6e6-d9a4-83ec-8ded-653e33416ee4</a></p><p id="417eef48-3a60-804b-a661-ff87c1db7fe5" class="" dir="auto"><a href="https://chatgpt.com/share/6af6e7af-7dbc-83ec-af97-7d57e6415c9e">https://chatgpt.com/share/6af6e7af-7dbc-83ec-af97-7d57e6415c9e</a></p><p id="417eef48-3a60-8096-9d4f-c2b836ccd2a0" class="" dir="auto"><a href="https://chatgpt.com/share/6af6e7c2-bcf8-83ec-a0e7-3dd9c3e976c8">https://chatgpt.com/share/6af6e7c2-bcf8-83ec-a0e7-3dd9c3e976c8</a></p><p id="41aeef48-3a60-80ec-bffe-f3b87371658b" class="" dir="auto"><a href="https://chatgpt.com/share/6afaadd6-3274-83ec-96c5-0f9ea655b632">https://chatgpt.com/share/6afaadd6-3274-83ec-96c5-0f9ea655b632</a></p><h1 id="417eef48-3a60-80ca-b169-e36e18b704ca" class="" dir="auto">六、生成圖卡</h1><figure id="41aeef48-3a60-80a3-a634-f90dfb4a6e6b" class="image" data-notion-image="1000005536.png" dir="ltr"><a href="1000005536.png"><img style="width:631px" src="1000005536.png"/></a></figure><h1 id="417eef48-3a60-8066-bdc4-d6f98d234966" class="" dir="auto">七、心得</h1><p id="41aeef48-3a60-803a-acee-d32e5ea9ceae" class="" dir="auto">        這次討論我覺得特別有收穫的是，AI 在語言轉換不僅扮演語言之間翻譯的角色，對我來說，它更成為<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>不同語言與情境轉換，協助我理解文意、設計概念的小老師</strong></mark></mark>。由於我選擇分析的「台灣國際平面設計獎」得獎作品是<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>日本的 《 kako to ima 》 咖啡廳</strong></mark></mark>。因為我沒學過日文，所以不是那麼輕易的可以了解核心意思，但是 AI 在這點上讓我在看不同國家的作品時受益良多，同時，若對作品的名稱、句子、LOGO中的日文有問題時也可以即時得到解答。</p><p id="41aeef48-3a60-804d-9485-c52c44220e99" class="" dir="auto">        在眾多設計比賽中，我最有興趣的是 「台灣國際平面設計獎」 ，除了比賽核心為平面視覺傳達，我能將課堂所學應用在實際設計作品上之外，也因為是國際性比賽的關係，更有機會接觸不同地區的設計作品，拓展我的視野。其中我覺得最吸引的是台灣國際平面設計獎有<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>企業識別相關的參賽類別</strong></mark></mark>，希望藉由這個比賽練習從品牌定位、現有視覺識別出發，重新思考品牌符號、字標、色彩及應用方式，並且累積個人作品經驗。</p><p id="41aeef48-3a60-80e9-9b33-cf3346ca56c0" class="" dir="auto">        因此，我決定以 「台灣國際平面設計獎」企業識別的項目作為我的徵件目標，透過 GPT 的討論，篩選一個我想要重新設計 LOGO 的品牌，分析品牌理念、特色與定位，進一步重新、延伸設計，提高視覺辨識的強度。而我選擇的品牌是<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>宜蘭在地的手作甜點工作室 「糧拾」 </strong></mark></mark>，重視宜蘭在地食材，將地方農產品融入甜點，例如：三星蔥口味的蛋糕捲，因此我列出設計時三個最爲重要的核心關鍵字 <mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>#地方農產 #自然 #創新甜點</strong></mark></mark>，分別將 「糧拾」 <mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>文字部件形象化成 「稻穗」、「山」、「生乳捲」</strong></mark></mark>，來呈現該品牌強調自然、土地、與在地農產的概念。其實也有一部分的發想靈感來自於前面分析的得獎作品《 kako to ima 》 ，它的視覺設計是文字與鬆餅的樣子結合而成的，因此我就聯想到：不如我也把文字轉換成 「糧拾」 核心印象試試看。</p><p id="41aeef48-3a60-804a-afc2-d6d22f148aee" class="" dir="auto">
+</p><figure id="41aeef48-3a60-8036-a9cc-d72b5583e3d9" class="image" style="text-align:center" data-notion-image="1000005530.png" dir="ltr"><a href="1000005530.png"><img style="width:631px" src="1000005530.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
