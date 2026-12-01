@@ -1,0 +1,829 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業6｜2026台北設計獎得獎作品分析與討論整理</title><meta name="data-notion-page-icon" content="🐭"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%90%AD%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="411eef48-3a60-80a4-9910-e310012ac4eb" class="page sans" data-notion-page-icon="🐭"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🐭"></span></div><h1 class="page-title" dir="auto"><strong>作業6｜2026台北設計獎得獎</strong>作品分析與討論整理</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="411eef48-3a60-8041-8539-d1d3a02bccc0" class="" dir="auto">《小西有囍 SIAOSI YOSHI》</h1><figure id="411eef48-3a60-8084-95d6-cc4a10260053" class="image" data-notion-image="e0b0229f-0515-47e1-bb6c-5c87bca0d77a.jpg" dir="ltr"><a href="e0b0229f-0515-47e1-bb6c-5c87bca0d77a.jpg"><img style="width:703.9961547851562px" src="e0b0229f-0515-47e1-bb6c-5c87bca0d77a.jpg"/></a></figure><h2 id="411eef48-3a60-80c9-9216-c711d7a7fa49" class="" dir="auto">一、作品基本概念</h2><p id="411eef48-3a60-80fa-a3d5-e90a2126dfd8" class="" dir="auto">《小西有囍 SIAOSI YOSHI》是以彰化小西街為核心的地方品牌設計，透過地方文化轉化、角色 IP 與視覺識別，重新建立老街的品牌形象。</p><p id="411eef48-3a60-80ae-88cd-e06c3df801b2" class="" dir="auto">小西街過去曾是中臺灣繁榮的商業中心，隨著時代變遷逐漸沒落。作品以「有好消息」為主題，希望透過當代設計重新連結地方文化與民眾。</p><h3 id="411eef48-3a60-8016-bcfe-e70c18cc1f48" class="" dir="auto">核心設計概念</h3><ul id="411eef48-3a60-80a8-aa18-dd18e9befe93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將地方歷史、商業記憶與街區生活轉化為視覺元素。</li></ul><ul id="411eef48-3a60-8066-92ab-d15a051363b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以「小𝞹口（小西鼠）」作為核心角色 IP。</li></ul><ul id="411eef48-3a60-80c4-88b7-d74697518781" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過鮮明的色彩與角色造形建立品牌辨識度。</li></ul><ul id="411eef48-3a60-80fa-8654-e70d8453666a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓品牌視覺從平面延伸至街區空間與實際體驗。</li></ul><h2 id="411eef48-3a60-803f-8fcb-e12a0ad32192" class="" dir="auto">二、視覺設計分析</h2><h3 id="411eef48-3a60-8055-b872-d6c382e1b704" class="" dir="auto">1. 設計概念與主題</h3><ul id="411eef48-3a60-8080-bdc3-fae401e471ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主題：彰化小西街地方文化與街區再生。</li></ul><ul id="411eef48-3a60-8076-829b-d58d35220789" class="bulleted-list" dir="auto"><li style="list-style-type:disc">核心概念：以<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>「有好消息」</strong></mark></mark>傳達<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>喜慶、正向</strong></mark></mark>的品牌意象。</li></ul><ul id="411eef48-3a60-8028-9b10-c7824f3188bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計方向：將地方記憶轉化為容易親近、理解及傳播的當代視覺符號。</li></ul><ul id="411eef48-3a60-8043-aa09-e9c1d46d3e06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">核心角色：小𝞹口（小西鼠）。</li></ul><h3 id="411eef48-3a60-80d5-82ec-ead4d67eb77c" class="" dir="auto">2. 圖像表現方式</h3><ul id="411eef48-3a60-80ad-b486-d4cacfd0c14d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以角色插畫作為主要圖像表現。</li></ul><ul id="411eef48-3a60-80d4-af27-e03a3532587a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將地方生活意象轉化為具象角色。</li></ul><ul id="411eef48-3a60-80e1-a96b-d5ff8fdfbf68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像具有簡化、符號化與敘事性的特徵。</li></ul><ul id="411eef48-3a60-80df-8fac-fa69d10bf06b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過角色表情、姿態及不同應用增加親近感。</li></ul><h3 id="411eef48-3a60-80b4-9f4e-fa7e78367f20" class="" dir="auto">3. 色彩系統</h3><p id="411eef48-3a60-80b1-b95a-f11f85af1eae" class="" dir="auto">主要色彩為橘紅色、深黑色與白色。</p><table id="411eef48-3a60-80f1-ac9b-e53242d0b265" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="411eef48-3a60-8051-9f74-e858ec2d28d4" dir="ltr"><th id="vjgr" class="simple-table-header-color simple-table-header">色彩</th><th id="ixXU" class="simple-table-header-color simple-table-header">視覺作用與聯想</th></tr></thead><tbody><tr id="411eef48-3a60-8047-9c13-f95056e8d5ed" dir="ltr"><td id="vjgr" class="">橘紅色</td><td id="ixXU" class="">喜慶、熱鬧、活潑</td></tr><tr id="411eef48-3a60-808d-8599-d4dde58a48a6" dir="ltr"><td id="vjgr" class="">深黑色</td><td id="ixXU" class="">強化對比、增加視覺份量</td></tr><tr id="411eef48-3a60-8047-9e87-de2e7c361a51" dir="ltr"><td id="vjgr" class="">白色</td><td id="ixXU" class="">輔助圖像及文字呈現</td></tr></tbody></table><p id="411eef48-3a60-8028-a2e8-ccbe5a26cd71" class="" dir="auto">整體採用鮮明的高對比配色，讓品牌在街區環境中也具有辨識度。</p><h3 id="411eef48-3a60-8054-95f1-d2b8b9ff5a1e" class="" dir="auto">4. 造形語言</h3><ul id="411eef48-3a60-80ec-8a09-e1f8a64c9333" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色造形具有簡化、幾何化的視覺特徵。</li></ul><ul id="411eef48-3a60-80ae-a0b6-d297ad82570b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以小西鼠作為核心 IP，建立品牌角色形象。</li></ul><ul id="411eef48-3a60-8096-a6e5-fa896f13ea4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">結合<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>錢鼠、水溝蓋、巷口影子及地方記憶</strong></mark></mark>等意象。</li></ul><h3 id="411eef48-3a60-803f-a79b-c1b0f64c9a34" class="" dir="auto">5. 構圖與視角</h3><ul id="411eef48-3a60-80ff-9274-e0ec6a325d63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>角色或大型圖像作為視覺焦點</strong></mark></mark>。</li></ul><ul id="411eef48-3a60-8003-951d-cecfc97f73f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過圖像與文字的比例差異建立視覺層次。</li></ul><ul id="411eef48-3a60-80d1-9a06-e9d10fc54a5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運用適當留白，避免畫面過度擁擠。</li></ul><ul id="411eef48-3a60-80e8-b3af-d58f60f7238d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主要視覺元素能夠<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>快速吸引觀眾注意</strong></mark></mark>。</li></ul><h3 id="411eef48-3a60-8023-92c0-d96f4dfe28a7" class="" dir="auto">6. 字體與文字階層</h3><ul id="411eef48-3a60-8053-b25f-ec9bd06bd585" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文品牌名稱並置，建立品牌識別。</li></ul><ul id="411eef48-3a60-8082-92e4-d00a807a9966" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體造型不像一般制式黑體或明體。</li></ul><ul id="411eef48-3a60-8088-a35d-ef5858cbc51e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">從視覺上觀察，具有<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>方正、厚實及裝飾性的特徵</strong></mark></mark>。</li></ul><ul id="411eef48-3a60-80b5-9ddb-d0c410a5701d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓人聯想到<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>傳統春聯、剪紙等民俗裝飾藝術</strong></mark></mark>。</li></ul><p id="411eef48-3a60-804d-88df-c193489d6cd1" class="" dir="auto"><mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>字體不只是傳達品牌名稱，也是整體視覺風格的一部分，呼應「囍」所帶來的喜慶氛圍。</strong></mark></mark></p><h3 id="411eef48-3a60-80d5-a95e-f325c1861c33" class="" dir="auto">7. 排版與網格</h3><ul id="411eef48-3a60-8006-ac06-c15c5eefb943" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注重圖像與文字的配置。</li></ul><ul id="411eef48-3a60-8090-b8e1-f8bbee6348a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過對齊、間距與比例建立畫面秩序。</li></ul><ul id="411eef48-3a60-804b-b986-fd914d7018e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適當運用留白，讓主要元素更突出。</li></ul><ul id="411eef48-3a60-80ab-b237-d3370d4b310e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同角色或圖像排列時，可觀察其配置是否具有一致的視覺規則。</li></ul><h3 id="411eef48-3a60-80c1-8e67-d0cd807bad1f" class="" dir="auto">8. 系列識別與視覺一致性</h3><ul id="411eef48-3a60-808e-99f5-e1d04c90043c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以小𝞹口（小西鼠）作為核心 IP。</li></ul><ul id="411eef48-3a60-8032-9cce-f52c17a203dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過共同的品牌色彩與角色識別建立整體印象。</li></ul><ul id="411eef48-3a60-8051-995a-e14428b08ffd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色可延伸至不同應用情境。</li></ul><ul id="411eef48-3a60-8045-8bb3-f331f80567d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌視覺不只停留在單一平面作品，而是能延伸至不同媒介。</li></ul><figure id="411eef48-3a60-806e-9de2-caa35f0bb60a" class="image" data-notion-image="2a0397f3-875f-4753-b048-3bd3382dee5f.jpg" dir="ltr"><a href="2a0397f3-875f-4753-b048-3bd3382dee5f.jpg"><img style="width:288px" src="2a0397f3-875f-4753-b048-3bd3382dee5f.jpg"/></a></figure><hr id="411eef48-3a60-8074-af7c-fbf3a6c9fafa" dir="auto"/><h2 id="411eef48-3a60-806e-82c4-e0ff22687ed8" class="" dir="auto">三、《小西有囍》視覺設計菜單</h2><p id="411eef48-3a60-806f-bce8-d71e59806a17" class="" dir="auto">將作品中的設計元素整理成可重複使用的設計選單，方便日後分析其他作品或進行自己的創作。</p><table id="411eef48-3a60-8059-a8e8-c5bd85552ca1" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="411eef48-3a60-80ca-9f10-ca50c0a7ecb1" dir="ltr"><th id="uZUE" class="simple-table-header-color simple-table-header">設計項目</th><th id="XoXP" class="simple-table-header-color simple-table-header">《小西有囍》的設計選擇</th></tr></thead><tbody><tr id="411eef48-3a60-80ce-8d24-f517f8a1276a" dir="ltr"><td id="uZUE" class="">字體 Typography</td><td id="XoXP" class="">方正厚實、具有裝飾感的造型字</td></tr><tr id="411eef48-3a60-80d9-81ac-e3d1cf443292" dir="ltr"><td id="uZUE" class="">配色 Color</td><td id="XoXP" class="">橘紅色、深黑色、白色</td></tr><tr id="411eef48-3a60-80c2-bfe5-e046183bb697" dir="ltr"><td id="uZUE" class="">圖像形式 Visual Style</td><td id="XoXP" class="">扁平化、符號化的角色插畫</td></tr><tr id="411eef48-3a60-808e-b728-f1f3b6dff6b8" dir="ltr"><td id="uZUE" class="">造形 Shape</td><td id="XoXP" class="">簡化、幾何化、具有角色辨識度</td></tr><tr id="411eef48-3a60-80a6-b8e7-fb858f87df02" dir="ltr"><td id="uZUE" class="">構圖 Composition</td><td id="XoXP" class="">主視覺突出、圖文搭配</td></tr><tr id="411eef48-3a60-8023-ba76-d75b0442a776" dir="ltr"><td id="uZUE" class="">視覺動線 Visual Flow</td><td id="XoXP" class="">以主要角色及品牌名稱引導觀看</td></tr><tr id="411eef48-3a60-8050-a156-ddac4b1a08f2" dir="ltr"><td id="uZUE" class="">排版 Layout</td><td id="XoXP" class="">注重對齊、間距、比例及留白</td></tr><tr id="411eef48-3a60-80f1-889a-c86ec1a7a70a" dir="ltr"><td id="uZUE" class="">情緒 Mood</td><td id="XoXP" class="">喜氣、熱鬧、活潑、親切、民俗感</td></tr><tr id="411eef48-3a60-80b6-9e18-f35f1e046ef6" dir="ltr"><td id="uZUE" class="">品牌識別 Identity</td><td id="XoXP" class="">核心 IP、共同色彩、跨媒介延伸</td></tr></tbody></table><hr id="411eef48-3a60-8083-9812-f418f7d1b93e" dir="auto"/><h2 id="411eef48-3a60-8047-9057-d113b9795423" class="" dir="auto">四、設計配方 Design Recipe</h2><p id="411eef48-3a60-80a9-8b62-dcdf9db74128" class="" dir="auto">將不同設計項目組合，形成一套可以重複參考的設計規格。</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="411eef48-3a60-8049-8373-dda21cc7eb0f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">設計配方:
+  主題: 彰化小西街地方文化與街區再生
+  核心概念: 有好消息、重新連結地方記憶
+  圖像形式: 扁平化角色插畫
+  核心元素: 小西鼠、街區意象、錢鼠象徵
+  色彩風格: 喜慶鮮明的橘紅色、深黑色與白色
+  造形語言: 簡化、幾何化、符號化
+  字體風格: 方正、厚實、具有裝飾感
+  構圖: 角色作為主視覺焦點
+  排版: 圖文搭配、適當留白
+  情緒: 喜氣、熱鬧、親切、活潑
+  品牌識別: 核心角色與共同色彩
+  延伸應用: 街區裝置、角色帽、零錢包、夜間光影</code></pre><h3 id="411eef48-3a60-80b1-903a-f26e47fed079" class="" dir="auto">核心設計組合</h3><p id="411eef48-3a60-80c9-84df-c1c0f5bfd408" class="" dir="auto"><strong>地方文化 × 傳統民俗意象 × 當代角色 IP × 鮮明視覺識別</strong></p><figure id="411eef48-3a60-8049-a2b8-d4d16f9ba1d7" class="image" data-notion-image="0e5326c9-09cb-498d-9445-5fe7866e407d.jpg" dir="ltr"><a href="0e5326c9-09cb-498d-9445-5fe7866e407d.jpg"><img style="width:703.9961547851562px" src="0e5326c9-09cb-498d-9445-5fe7866e407d.jpg"/></a></figure><h2 id="411eef48-3a60-80ef-84cd-da700534a729" class="" dir="auto">五、《小西有囍》得獎的核心原因</h2><p id="411eef48-3a60-80c8-a259-d01b3e610c5c" class="" dir="auto">我認為作品最重要的價值，不只是視覺設計具有特色，而是成功將地方文化、品牌識別與實際參與整合成完整的設計策略。</p><h3 id="411eef48-3a60-808f-8da5-c1ae71f6aa42" class="" dir="auto">1. 地方文化轉化</h3><p id="411eef48-3a60-8058-b408-d911d94cfd65" class="" dir="auto">將老街歷史、街區生活與商業記憶轉化為具體的角色 IP，讓原本抽象的地方文化變得容易理解及記憶。</p><p id="411eef48-3a60-80f1-a08b-f186349360b5" class="" dir="auto"><strong>核心價值：把地方記憶轉化成視覺語言。</strong></p><h3 id="411eef48-3a60-802e-a20e-e849ee35ee54" class="" dir="auto">2. 建立鮮明的視覺識別</h3><p id="411eef48-3a60-80b2-9838-c56f5a1e7baa" class="" dir="auto">透過橘紅色、深黑色、角色造形及品牌文字，建立具有辨識度的品牌形象。</p><p id="411eef48-3a60-8025-94e6-d047e2c89220" class="" dir="auto"><strong>核心價值：讓不同視覺元素共同傳達品牌個性。</strong></p><h3 id="411eef48-3a60-80b7-983f-eb5472455661" class="" dir="auto">3. 從平面設計延伸至實際體驗</h3><div id="411eef48-3a60-8068-afb9-faef28817d97" class="column-list" data-notion-column-list="" dir="auto"><div id="411eef48-3a60-8016-ad58-fb53ab8cfa29" style="width:62.5%" class="column" data-notion-column-ratio="0.625" dir="auto"><p id="411eef48-3a60-80dc-b760-feb30ddb7199" class="" dir="auto">品牌視覺延伸至街區探索、充氣角色裝置、角色帽、零錢包及夜間光影投射，讓民眾不只是觀看作品，也能實際參與。</p><p id="411eef48-3a60-8096-8b35-cff20966218e" class="" dir="auto"><strong>核心價值：讓設計從被看見進一步成為被體驗。</strong></p><p id="411eef48-3a60-8011-b7e2-f3293a10fe17" class="" dir="auto">
+</p><h3 id="411eef48-3a60-8015-8fd8-ebea6b92187e" class="" dir="auto">4. 公共性與延續性</h3><p id="411eef48-3a60-8043-b9b7-c3ccf9c67455" class="" dir="auto">視覺系統以公共街區資產的概念延伸，讓地方能夠持續使用品牌元素，累積地方認同與文化價值。</p><p id="411eef48-3a60-8001-9bfd-dc7a40c924ae" class="" dir="auto"><strong>核心價值：讓設計不只是一次性的宣傳，而是能持續發展的地方資產。</strong></p></div><div id="411eef48-3a60-80e0-99d4-f71647e29593" style="width:37.50000000000001%" class="column" data-notion-column-ratio="0.37500000000000006" dir="auto"><figure id="411eef48-3a60-80c4-bea5-e6808c115996" class="image" data-notion-image="28d9ef6f-f137-43b4-8982-778e011c1b66.jpg" dir="ltr"><a href="28d9ef6f-f137-43b4-8982-778e011c1b66.jpg"><img style="width:240px" src="28d9ef6f-f137-43b4-8982-778e011c1b66.jpg"/></a></figure></div></div><p id="411eef48-3a60-800f-bb1b-c6a746962e5d" class="" dir="auto">
+</p><h2 id="411eef48-3a60-800b-b87a-e54f89e38c4d" class="" dir="auto">六、生成圖卡</h2><figure id="411eef48-3a60-8056-aafe-fb075ebd5c08" class="image" data-notion-image="%E5%B0%8F%E8%A5%BF%E6%9C%89%E5%9B%8D%E8%A1%97%E5%8D%80%E8%A8%AD%E8%A8%88%E8%97%8D%E5%9C%96.png" dir="ltr"><a href="%E5%B0%8F%E8%A5%BF%E6%9C%89%E5%9B%8D%E8%A1%97%E5%8D%80%E8%A8%AD%E8%A8%88%E8%97%8D%E5%9C%96.png"><img style="width:704.005615234375px" src="%E5%B0%8F%E8%A5%BF%E6%9C%89%E5%9B%8D%E8%A1%97%E5%8D%80%E8%A8%AD%E8%A8%88%E8%97%8D%E5%9C%96.png"/></a></figure><h2 id="411eef48-3a60-800f-9b91-df5e4e8b5c48" class="" dir="auto">七、設計作品</h2><figure id="413eef48-3a60-80ec-824c-c9af44790628" class="image" data-notion-image="%E4%BD%9C%E6%A5%AD6_113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_work1.png" dir="ltr"><a href="%E4%BD%9C%E6%A5%AD6_113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_work1.png"><img style="width:704.005615234375px" src="%E4%BD%9C%E6%A5%AD6_113507003_%E6%B4%AA%E5%B7%A7%E5%80%AA_work1.png"/></a></figure><h2 id="411eef48-3a60-8096-a9d8-c1e039fc931c" class="" dir="auto">八、<strong>原始對話連結</strong></h2><p id="411eef48-3a60-8060-b698-d603b4e3f6f5" class="" dir="auto"><a href="https://chatgpt.com/share/6aeeab53-d7c8-83ee-aa24-add5aa1162a8">https://chatgpt.com/share/6aeeab53-d7c8-83ee-aa24-add5aa1162a8</a></p><p id="411eef48-3a60-805a-92b4-de2cc330b860" class="" dir="auto"><a href="https://chatgpt.com/share/6aeeab66-9ef0-83ee-9d33-38c3c4b075ac">https://chatgpt.com/share/6aeeab66-9ef0-83ee-9d33-38c3c4b075ac</a></p><h2 id="411eef48-3a60-8030-b39d-d3a18f340b4b" class="" dir="auto">九、心得</h2><p id="413eef48-3a60-80ae-bd5a-d8f858ec1750" class="" dir="auto">        我選擇的得獎作品是 「小西有囍」 ，以象徵人孔蓋與錢鼠發想的IP—小𝞹口（小西鼠）為主角，讓小西街區建立了一套可被傳遞的當代形象。這次透過與 AI 的討論最大的收穫，除了認識把地方街區與現代創意設計的推廣以及了解設計能夠重新創造人與地方之間的連結的案例之外，我還試著與 AI 培養一個默契：<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>將抽象與複雜概念的設計轉化為可以像菜單一樣挑選的清單</strong></mark></mark>。像是配色的話分為互補色、相似色、暖色、冷色等；字體也分為黑體、明體；排版與動線就有像是置中、F型動線等。如此一來，原本在腦海裡雜亂擺放的設計原理就像菜單一樣分類排好，我要什麼就專注點什麼。在設計這次的個人作品時，我第一次採用這個方法，用一個<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>有系統性</strong></mark></mark>的方式來設計<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>不但能夠提升效率、也更容易與想像中的畫面相符</strong></mark></mark>。</p><div id="413eef48-3a60-80cc-b9b7-d675b0314cbf" class="column-list" data-notion-column-list="" dir="auto"><div id="413eef48-3a60-80cf-af41-d729b99c53d9" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><p id="413eef48-3a60-80a4-b62b-dd357f866d9f" class="" dir="auto">        由於 「小西有囍」 是以一個主要大角色、同時搭配深黑、橘紅呼應喜慶氛圍與老街的視覺設計，因此我選擇了以<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong> 「金牛角」 </strong></mark></mark>著名 <mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>「三峽老街」 </strong></mark></mark>作為我的設計主題。我打算先將金牛角麵包化身為能夠代表三峽老街的 IP 角色。但是只單單憑藉幾個關鍵字：牛角麵包、黑紅配色，GPT生出來的圖真的不盡人意，我決定參考老師的建議 <mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>「先畫草圖」 再與 AI 來回修改討論</strong></mark></mark>，結果就還蠻滿意的👍🏻👍🏻。再來我依照這菜單的順序，挑選、使用符合主題的字體、字距與大小，最後，調整整體版面率，維持留白與呼吸感，順利的完成自己設計的部分。</p></div><div id="413eef48-3a60-8064-bc69-ce5e266447a4" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="413eef48-3a60-80bf-b433-df3aa92a88d4" class="image" style="text-align:left" data-notion-image="%EB%AC%B4%EC%A0%9C48_20261107130901.png" dir="ltr"><a href="%EB%AC%B4%EC%A0%9C48_20261107130901.png"><img style="width:288px" src="%EB%AC%B4%EC%A0%9C48_20261107130901.png"/></a><figcaption>草圖</figcaption></figure></div></div><p id="413eef48-3a60-80ad-ace3-f6fa6e102807" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
