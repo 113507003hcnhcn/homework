@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業4｜2026台灣設計展@桃園</title><meta name="data-notion-page-icon" content="🌊"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8C%8A%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3f8eef48-3a60-806d-b57d-dc5312d78518" class="page sans" data-notion-page-icon="🌊"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🌊"></span></div><h1 class="page-title" dir="auto"><strong>作業4｜2026台灣設計展@桃園</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3f8eef48-3a60-803d-8197-e4f6ffb1d355" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">2026 台灣設計展《好市有戲》與《屏行線》的 AI 共學及實地觀察</h1><h2 id="3f8eef48-3a60-8063-a7ba-c53d50d29ca9" class="" dir="auto">一、展覽介紹｜2026 台灣設計展</h2><h3 id="3f8eef48-3a60-80d9-bcbf-e8ecd111e9b5" class="" dir="auto">1. 展覽基本資訊</h3><ul id="3f8eef48-3a60-808f-b9c6-c5571d2c5ae0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽名稱：</strong> 2026 台灣設計展</li></ul><ul id="3f8eef48-3a60-802c-b428-c7987c320c0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽主題：</strong> 桃園流 TAOYUAN in FLOW</li></ul><ul id="3f8eef48-3a60-80a9-943e-f7e2f0c8da01" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽日期：</strong> 2026 年 9 月 24 日至 10 月 11 日</li></ul><ul id="3f8eef48-3a60-805d-9145-e1f70bb48796" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽地點：</strong> 桃園</li></ul><ul id="3f8eef48-3a60-80ec-81c3-fdeba3feedbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>本次參觀地點：</strong> 桃園會展中心</li></ul><ul id="3f8eef48-3a60-8007-a871-e8232acf1e8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要參觀展區：</strong> A7《好市有戲》</li></ul><ul id="3f8eef48-3a60-800f-aa81-f9e8b7d817bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要導覽作品：</strong> 《屏行線 PINGTUNG WAY》</li></ul><h3 id="3f8eef48-3a60-8010-a748-e1fad29aa760" class="" dir="auto">2. 展覽特色</h3><p id="3f8eef48-3a60-80b1-a888-d73cefc2793d" class="" dir="auto">2026 台灣設計展以「桃園流 TAOYUAN in FLOW」為主題，透過「流動」的概念，呈現桃園在交通、產業、文化與城市發展中的多元樣貌。</p><p id="3f8eef48-3a60-80b7-a1eb-d5b6c70ca44f" class="" dir="auto">我認為這次設計展值得關注的地方，是它不只展示平面設計或美觀的作品，也將設計延伸到城市空間、地方文化、商圈發展及日常生活。</p><p id="3f8eef48-3a60-8094-85dd-c433b5f3e633" class="" dir="auto">設計不再只是讓事物看起來更漂亮，而是能夠成為重新認識一座城市的方法。</p><hr id="3f8eef48-3a60-80eb-a8a3-eda6d24ae3b9" dir="auto"/><h2 id="3f8eef48-3a60-809c-b40a-f96a9c4b98c1" class="" dir="auto">二、看展前｜與 AI 進行設計共學</h2><p id="3f8eef48-3a60-8094-914b-e416497ed88c" class="" dir="auto">在實際參觀台灣設計展之前，我先與 ChatGPT 討論了視覺設計的相關概念，希望能在參觀時不只是欣賞作品，而是進一步理解設計背後的思考。</p><h3 id="3f8eef48-3a60-801a-a9ea-f5d5ad73e7bc" class="" dir="auto">1. 字體與品牌個性</h3><p id="3f8eef48-3a60-80b6-a3ee-d77769c6eed7" class="" dir="auto">透過討論，我了解到字體不只是用來傳達文字資訊，也能表現不同的品牌個性。</p><p id="3f8eef48-3a60-8051-b27c-e4bfef7ed7de" class="" dir="auto">例如，黑體通常能呈現較鮮明、現代的視覺感受，而字體的粗細、結構與筆畫細節，也會影響觀眾對品牌的印象。</p><h3 id="3f8eef48-3a60-8035-befd-d34d5f514178" class="" dir="auto">2. 色彩搭配與視覺吸引力</h3><p id="3f8eef48-3a60-801a-9242-fe59ed27570d" class="" dir="auto">我們討論了互補色、高對比色彩與品牌識別之間的關係。</p><p id="3f8eef48-3a60-80ac-9834-fb37b4ff186a" class="" dir="auto">我逐漸理解，色彩不只是裝飾，而是能幫助品牌建立辨識度、吸引注意，甚至產生特定的文化聯想。</p><p id="3f8eef48-3a60-8050-91f0-fae3c4e9801d" class="" dir="auto">在分析台灣設計展的主視覺時，我也注意到鮮明色彩與流動曲線相互搭配所形成的視覺效果。</p><h3 id="3f8eef48-3a60-8090-86f7-e83abf73b292" class="" dir="auto">3. 視覺焦點與觀看動線</h3><p id="3f8eef48-3a60-80de-bae3-f2fb637cac2b" class="" dir="auto">我與 AI 討論了視覺焦點、資訊層級，以及觀眾可能如何依照畫面中的排列、色彩和形狀閱讀內容。</p><p id="3f8eef48-3a60-80d6-8484-c6e6392ac30d" class="" dir="auto">因此，我希望實際看展時能觀察：</p><ol type="1" id="3f8eef48-3a60-8068-8f05-cfaca7786822" class="numbered-list" start="1" dir="auto"><li>哪些設計最容易吸引我的注意？</li></ol><ol type="1" id="3f8eef48-3a60-806e-a880-cdeb104367e3" class="numbered-list" start="2" dir="auto"><li>字體與色彩如何呼應展覽主題？</li></ol><ol type="1" id="3f8eef48-3a60-80d0-8393-fd16c4be92a7" class="numbered-list" start="3" dir="auto"><li>展場如何引導觀眾觀看與互動？</li></ol><ol type="1" id="3f8eef48-3a60-80d0-ac6f-e0899f300875" class="numbered-list" start="4" dir="auto"><li>設計是否能與真實生活產生連結？</li></ol><p id="3f8eef48-3a60-8084-8ca4-d336e383422b" class="" dir="auto">這些概念成為我看展時的觀察基礎。</p><hr id="3f8eef48-3a60-805d-b8b5-d5cc8217c250" dir="auto"/><h2 id="3f8eef48-3a60-808c-a74d-e482b59afaff" class="" dir="auto">三、展區導覽｜A7《好市有戲》</h2><h3 id="3f8eef48-3a60-8049-a25f-ee10a5432141" class="" dir="auto">1. 展區主題與特色</h3><p id="3f8eef48-3a60-802a-b237-e96c8966ee20" class="" dir="auto">《好市有戲》以台灣的市場與商圈為主題，將市場想像成一個充滿故事的舞台。</p><p id="3f8eef48-3a60-8003-a35f-eff9c65d214f" class="" dir="auto">在這個舞台上，店家、消費者與設計師都是參與者。透過不同角色的觀點，展覽呈現市場與商圈如何藉由設計產生新的可能性。</p><p id="3f8eef48-3a60-80c1-86c7-fc4a83b87f08" class="" dir="auto">展覽中可以看到不同市場與商圈的設計案例，包括：</p><ul id="3f8eef48-3a60-8045-a673-c51cbfe5bc27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺北水源市場</li></ul><ul id="3f8eef48-3a60-8078-9fe4-e8338b7c0a9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園中原商圈</li></ul><ul id="3f8eef48-3a60-80cf-95ed-cf299c44f33c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">宜蘭南方澳商圈</li></ul><ul id="3f8eef48-3a60-8074-928f-c1cac8fe1636" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺中第二市場</li></ul><ul id="3f8eef48-3a60-803f-aca9-f61e75cd6bf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">屏東勝利商圈</li></ul><p id="3f8eef48-3a60-8075-ad77-e9c000300e68" class="" dir="auto">我特別喜歡這個展區，因為它將平常生活中熟悉的市場元素，轉化成具有視覺特色與互動性的展覽內容。</p><h3 id="3f8eef48-3a60-80ea-b4d7-f7ea5ab24484" class="" dir="auto">2. 主視覺分析｜色彩與字體</h3><p id="3f8eef48-3a60-802c-a17d-f79f4596cf7c" class="" dir="auto">《好市有戲》的主視覺是我在參觀過程中印象最深刻的設計之一。</p><p id="3f8eef48-3a60-80c5-bc0e-f751af230f8f" class="" dir="auto"><strong>色彩方面</strong></p><p id="3f8eef48-3a60-80d7-b439-db96ae80c024" class="" dir="auto">主視覺使用綠色、粉色，以及深淺不同的藍色，搭配幾何圖形與市場相關的插畫元素，營造出活潑、熱鬧的氛圍。</p><p id="3f8eef48-3a60-80c4-abd5-d94ba890824d" class="" dir="auto">這樣的色彩組合讓我聯想到<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>台灣傳統市場常見的茄芷袋</strong></mark></mark>，但整體色調相對柔和，呈現出更現代的視覺風格。</p><p id="3f8eef48-3a60-8044-8e06-ec19cbe8d17a" class="" dir="auto">這是我個人的視覺聯想，並不代表設計師一定以茄芷袋作為正式的配色來源。</p><p id="3f8eef48-3a60-806f-8368-ea43b3aaa006" class="" dir="auto"><strong>字體方面</strong></p><p id="3f8eef48-3a60-80dc-a3bc-fd4105200752" class="" dir="auto">標題字體融合方正與圓潤的造形，部分筆畫末端帶有彎曲、捲曲的特色。</p><p id="3f8eef48-3a60-80f7-b214-dda0b5448e80" class="" dir="auto">我認為這種字體設計讓展覽顯得親切、活潑，也呼應市場充滿人情味與生活感的印象。</p><p id="3f8eef48-3a60-8021-9ca0-fbc321d9cce8" class="" dir="auto"><strong>整體觀察</strong></p><p id="3f8eef48-3a60-8052-b58a-f2db85099cc1" class="" dir="auto">相較於單純使用鮮豔色彩，我認為《好市有戲》更成功的地方，是色彩、字體與圖像共同營造出一致的展覽個性。</p><p id="3f8eef48-3a60-801b-89db-fde33fb82b71" class="" dir="auto">【插入照片：《好市有戲》主視覺】</p><h3 id="3f8eef48-3a60-80d3-a6fb-d15e4021abc6" class="" dir="auto">3. 展場空間｜把市場元素帶進展覽</h3><p id="3f8eef48-3a60-802d-9c5a-e8ba9f312d58" class="" dir="auto">展區使用許多日常市場用品作為展示元素，例如：</p><ul id="3f8eef48-3a60-80ba-9e2c-e0ec0f6b6c4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">塑膠菜籃與購物籃</li></ul><ul id="3f8eef48-3a60-8012-a785-ebb5345d7cbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圍裙</li></ul><ul id="3f8eef48-3a60-801c-8642-e0e081ab3072" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店家器具</li></ul><ul id="3f8eef48-3a60-80fc-9236-c9375bf84419" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品包裝與菜單</li></ul><p id="3f8eef48-3a60-8095-8910-f67efb8a92b3" class="" dir="auto">這些物件讓我感覺展覽不是單純在介紹市場，而是將市場的生活氛圍帶入展場。</p><p id="3f8eef48-3a60-804e-bad6-ea497fdb86e6" class="" dir="auto">我認為這樣的空間設計，讓觀眾更容易<mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>理解展覽與日常生活之間的關係</strong></mark></mark>。</p><h3 id="3f8eef48-3a60-8043-881a-e865e2ec93c9" class="" dir="auto">4. 互動體驗｜三種角色的觀看視角</h3><p id="3f8eef48-3a60-809b-9ca5-d6889f69c936" class="" dir="auto">《好市有戲》設計了三種角色：</p><p id="3f8eef48-3a60-8017-8dfe-c720efbfa67b" class="" dir="auto"><strong>設計師</strong></p><p id="3f8eef48-3a60-80e0-8a5d-f916a58fa9cc" class="" dir="auto">從設計工作的角度理解市場改造，思考設計理念與實際執行可能遇到的問題。</p><p id="3f8eef48-3a60-8070-aac2-e3447575e51b" class="" dir="auto">展區中有可以翻開答案的提問裝置，讓觀眾了解設計師在工作中可能面對的挑戰。</p><p id="3f8eef48-3a60-8071-979a-d6d2eff12bc5" class="" dir="auto"><strong>好人客</strong></p><p id="3f8eef48-3a60-8080-8a47-ce9605ef6c68" class="" dir="auto">從消費者與逛市場的人的角度，思考市場空間、商品與購物體驗。</p><p id="3f8eef48-3a60-808f-90a6-c97d34b7cef6" class="" dir="auto"><strong>生意囝</strong></p><p id="3f8eef48-3a60-800a-b7a8-d94667f6f9d0" class="" dir="auto">從市場經營者的角度，理解店家經營與日常工作。</p><p id="3f8eef48-3a60-808f-ac40-ef268c102e9e" class="" dir="auto">展區展示了煮茶桶、飲料杯、菜單、包裝等物件，讓觀眾看見商家真實的工作內容。</p><p id="3f8eef48-3a60-806e-9761-c06db5771aaa" class="" dir="auto">此外，三種角色各自設有鏡面互動裝置，搭配「今天我是……」的文字，讓觀眾透過鏡子想像自己成為不同的市場參與者。</p><h3 id="3f8eef48-3a60-8086-bc63-ccd469f5b390" class="" dir="auto">5. 實際參觀發現｜開放式的展場動線</h3><p id="3f8eef48-3a60-80d7-8e10-d47ce868cd37" class="" dir="auto">實際參觀後，我發現這個展區與其他部分展區不太一樣。</p><p id="3f8eef48-3a60-807e-9434-f35af8479a9c" class="" dir="auto">它沒有非常明確、固定的入口與出口，也沒有要求觀眾一定要依照某個順序參觀。</p><p id="3f8eef48-3a60-80f6-aefd-fa17074dfa43" class="" dir="auto">觀眾可以從不同方向進入，自由探索自己感興趣的內容。</p><p id="3f8eef48-3a60-80b6-aaee-cd99fb3a103f" class="" dir="auto">雖然展覽提出三種角色，但實際上並沒有將三種角色明確劃分成完全獨立的參觀路線。</p><p id="3f8eef48-3a60-80a7-9757-dd7caa83fcc7" class="" dir="auto">對我而言，角色區分較明顯的地方，是生意囝的店家物件展示，以及設計師的提問裝置。</p><p id="3f8eef48-3a60-80ef-9951-f357bb02d7b6" class="" dir="auto"><mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>我認為這種自由探索的方式很有趣，因為它讓我聯想到逛傳統市場的經驗：不一定有固定路線，而是可以隨意穿梭、停下來觀看。</strong></mark></mark></p><p id="3f8eef48-3a60-80ad-8442-e5fbed2ba79d" class="" dir="auto">不過，三種角色之間的差異也因此沒有想像中鮮明。</p><hr id="3f8eef48-3a60-8079-808e-f43ab598554a" dir="auto"/><h2 id="3f8eef48-3a60-8064-8efd-dcd8c84c19c3" class="" dir="auto">四、主要導覽作品｜《屏行線 PINGTUNG WAY》</h2><h3 id="3f8eef48-3a60-8089-a307-eada0b4fde6c" class="" dir="auto">1. 作品基本介紹</h3><ul id="3f8eef48-3a60-80b1-ad7f-e3bf695c710e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> 屏行線 PINGTUNG WAY</li></ul><ul id="3f8eef48-3a60-80b2-b9c9-fe5bc6aa95a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計場域：</strong> 屏東勝利商圈</li></ul><ul id="3f8eef48-3a60-80d4-bf7f-e29af6f6f517" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品類型：</strong> 地方品牌與商圈空間設計</li></ul><ul id="3f8eef48-3a60-80e8-828d-e47faeff0f45" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計團隊：</strong> 日目視覺藝術所、遊逸生活景觀有限公司（依現場展板資訊，正式分工待確認）</li></ul><p id="3f8eef48-3a60-8004-9409-dea4083f2541" class="" dir="auto">《屏行線》以屏東勝利商圈為設計場域，透過品牌識別、街道引導與休憩設施等規劃，嘗試將不同的街區空間串連起來。</p><p id="3f8eef48-3a60-80bb-9cb6-d3147cefbe16" class="" dir="auto">作品希望讓商圈不只是單一的消費地點，也能成為值得慢慢探索的生活場域。</p><h3 id="3f8eef48-3a60-803c-a437-eefb4c63bfc5" class="" dir="auto">2. 創作動機｜讓商圈成為可以探索的路線</h3><p id="3f8eef48-3a60-806c-bbaf-c1c1d01a7151" class="" dir="auto">從展場的作品介紹與設計內容來看，《屏行線》試圖回應的課題，是如何串連商圈中的不同空間，讓遊客更容易發現街區特色。</p><p id="3f8eef48-3a60-805c-a8a8-cc14088e4bab" class="" dir="auto">它不只是重新設計商圈的視覺形象，也進一步思考人們如何在街道中行走、停留與探索。</p><p id="3f8eef48-3a60-8089-9ff3-e80b4ba967ab" class="" dir="auto">我認為這個概念很有意思，因為它將原本抽象的地方品牌，轉化成實際的街區體驗。</p><h3 id="3f8eef48-3a60-80a9-bb0a-f3b725d4d668" class="" dir="auto">3. 設計特色一｜「屏行線」的創意命名</h3><p id="3f8eef48-3a60-80cb-a4e1-dcc08956e9c5" class="" dir="auto">這是整件作品中我最喜歡的部分。</p><p id="3f8eef48-3a60-8078-b156-e19e547a3cc1" class="" dir="auto">一開始吸引我的是可愛的綠色角色，但真正讓我停下來仔細研究的，是「屏行線」這個名稱。</p><p id="3f8eef48-3a60-80f4-94e2-d868bc2a22b2" class="" dir="auto">我對名稱的理解是：</p><ul id="3f8eef48-3a60-80d0-ab48-df925580a424" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>屏：</strong> 讓人聯想到屏東。</li></ul><ul id="3f8eef48-3a60-806d-bd93-c8ab238af860" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>行：</strong> 代表行走、探索。</li></ul><ul id="3f8eef48-3a60-80bd-8cea-cf27f41a5653" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>線：</strong> 呼應串連不同街道與地點的路線。</li></ul><p id="3f8eef48-3a60-809d-9293-e8983dfde154" class="" dir="auto">此外，我也聯想到「平行線」這個詞。</p><p id="3f8eef48-3a60-8034-b717-c82dbcad7603" class="" dir="auto">對我而言，這個名稱不僅容易記住，也很貼合作品希望讓人沿著街區慢慢探索的概念。</p><p id="3f8eef48-3a60-805a-850d-d387753920eb" class="" dir="auto">不過，「平行線」的諧音是我的個人聯想，是否為設計團隊原本的命名構想，仍需要進一步確認。</p><h3 id="3f8eef48-3a60-80f6-b729-c22bf22fb3f7" class="" dir="auto">4. 設計特色二｜綠色角色與品牌識別</h3><p id="3f8eef48-3a60-8040-a7a7-f8c01bb3face" class="" dir="auto">《屏行線》使用可愛的綠色角色與視覺元素，建立具有辨識度的品牌形象。</p><p id="3f8eef48-3a60-8025-981c-ca81d6c9316f" class="" dir="auto">我認為這個角色具有吸引觀眾注意的效果，尤其在展覽中有許多不同作品時，鮮明又容易親近的角色能讓人願意停下來觀看。</p><p id="3f8eef48-3a60-80c5-b00b-cc29ae06d1fc" class="" dir="auto">但我覺得它真正有趣的地方，不只是角色可愛，而是角色、名稱與街區探索的概念能夠互相連結。</p><p id="3f8eef48-3a60-80dd-9ed9-c0d45639f9c6" class="" dir="auto">以我自己的觀看經驗來說：</p><p id="3f8eef48-3a60-8091-84ec-dd299a91cb29" class="" dir="auto"><strong>可愛角色吸引注意 → 創意名稱引起興趣 → 理解作品理念 → 產生探索商圈的意願。</strong></p><h3 id="3f8eef48-3a60-801e-8f14-f40f26b74ccb" class="" dir="auto">5. 設計特色三｜從品牌識別延伸到街道設計</h3><p id="3f8eef48-3a60-80fc-a210-e852fabd6b7a" class="" dir="auto">《屏行線》的設計不只停留在平面視覺，也延伸到街道空間。</p><p id="3f8eef48-3a60-80bb-bbf3-e410eb8d1b6d" class="" dir="auto">展板中呈現了三項設計方向：</p><ul id="3f8eef48-3a60-8022-b59f-c090a1716d16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ACT 01｜街角引導</strong></li></ul><ul id="3f8eef48-3a60-8094-ba22-f92d4fc233a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ACT 02｜強化導引</strong></li></ul><ul id="3f8eef48-3a60-8036-a25d-eaf98e7efed4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ACT 03｜休憩設施</strong></li></ul><p id="3f8eef48-3a60-8024-907a-c635762dff29" class="" dir="auto">我認為這三個方向都呼應了作品「讓人慢慢探索商圈」的概念。</p><p id="3f8eef48-3a60-806b-9b45-f73e77b77e49" class="" dir="auto">如果遊客能夠透過清楚的導引認識街道、找到想去的店家，並且在需要時有適合休息的地方，那麼品牌概念就不只是宣傳口號，而有機會成為實際的使用體驗。</p><p id="3f8eef48-3a60-8097-832d-c6613e82371a" class="" dir="auto">不過，我目前只參觀了展場展示，還沒有實際前往屏東勝利商圈，因此不能直接判斷這些設計在當地的執行成果。</p><h3 id="3f8eef48-3a60-80d8-a942-d49abcf75db9" class="" dir="auto">6. 作品對我的影響｜從欣賞到想親自探索</h3><p id="3f8eef48-3a60-8048-a109-c9c804c5198d" class="" dir="auto">在看完《屏行線》的展示後，我真的產生了想前往屏東勝利商圈走走的意願。</p><p id="3f8eef48-3a60-8093-aa3e-e100aed171cf" class="" dir="auto">這是我覺得很有趣的地方。</p><p id="3f8eef48-3a60-80de-b272-d539211cb3a0" class="" dir="auto">原本我只是因為角色可愛而注意到作品，但在理解命名與設計理念後，我開始對作品所介紹的地方產生興趣。</p><p id="3f8eef48-3a60-809d-b134-c2cfe6f44dd1" class="" dir="auto">這讓我發現，地方品牌設計除了建立視覺形象，也可能影響人們對一個地方的印象與探索意願。</p><p id="3f8eef48-3a60-8099-862d-e41d7271c010" class="" dir="auto">當然，這是我個人的觀看經驗，不能直接代表所有觀眾都有相同感受。</p><hr id="3f8eef48-3a60-803f-9f89-f5b727f67a2d" dir="auto"/><h2 id="3f8eef48-3a60-8093-97da-c8a427b0d624" class="" dir="auto">五、與 AI 的深度討論｜什麼才是好的設計？</h2><h3 id="3f8eef48-3a60-806c-a599-d8a2948b655f" class="" dir="auto">1. 討論的起點</h3><p id="3f8eef48-3a60-80d2-97ee-e812e4364c07" class="" dir="auto">在分析《屏行線》時，AI 提出了一個問題：</p><p id="3f8eef48-3a60-80ca-8256-dd4977517f0f" class="" dir="auto"><strong>「好的設計是讓人喜歡一個想法，還是需要讓這個想法在現實生活中真正發揮作用？」</strong></p><p id="3f8eef48-3a60-807a-8124-dc55994fa776" class="" dir="auto">這讓我開始思考，設計的價值究竟應該如何判斷。</p><h3 id="3f8eef48-3a60-8092-a111-e9d2e37b7bf8" class="" dir="auto">2. 我的觀點｜應該先看設計的目的</h3><p id="3f8eef48-3a60-8030-8010-f0ac0fff28cf" class="" dir="auto">我認為，這個問題沒有單一答案，而是要先看設計的目的是什麼。</p><p id="3f8eef48-3a60-80c0-9b5d-ea985588e0c6" class="" dir="auto">例如，宣傳海報的目標可能是吸引注意、傳遞資訊；品牌設計可能希望建立辨識度與好感；而街道設計則可能需要進一步改善實際的使用體驗。</p><p id="3f8eef48-3a60-802d-8ad6-da5e7a9ccc67" class="" dir="auto">不同的設計目標，需要採取不同的創意策略。</p><p id="3f8eef48-3a60-8020-b181-d1f53e841804" class="" dir="auto">而且無論是宣傳或創意策略，都需要投入時間、心力與資源，因此我認為創意應該用在真正有需要的地方。</p><p id="3f8eef48-3a60-80b0-97d7-de27ab77d2cb" class="" dir="auto"><mark class="highlight-red" data-notion-highlight="red"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>設計不是為了創意而創意，而是應該先理解問題，再選擇適合的解決方式。</strong></mark></mark></p><h3 id="3f8eef48-3a60-80e3-b606-d2556d0f4d1c" class="" dir="auto">3. 回到《屏行線》的設計</h3><p id="3f8eef48-3a60-8006-a9e1-c8e2599a515a" class="" dir="auto">我欣賞《屏行線》的原因，不只是它有可愛的角色、富有創意的名稱，而是它嘗試將品牌概念延伸到街角引導、路線串連與休憩設施。</p><p id="3f8eef48-3a60-80f1-a533-cd4e06796594" class="" dir="auto">也就是說，作品不只想讓人認識商圈，還希望進一步改善人們探索商圈的體驗。</p><p id="3f8eef48-3a60-80b2-88d1-cfc48fb00b06" class="" dir="auto">這讓我理解，視覺設計與空間設計並不是完全分開的領域，它們可以為了共同的目標互相配合。</p><h3 id="3f8eef48-3a60-809b-aeef-c4b479db5847" class="" dir="auto">4. 討論後的理解</h3><p id="3f8eef48-3a60-8003-808e-fe6b6c562ebd" class="" dir="auto">透過這次討論，我認為好的設計不一定要越複雜、越有創意才越好。</p><p id="3f8eef48-3a60-80c5-96e0-d59c1dd57532" class="" dir="auto">更重要的是，設計是否理解真正的需求，以及所採取的方法是否符合原本的目標。</p><p id="3f8eef48-3a60-8025-a2a1-eb4d71e8c027" class="" dir="auto"><strong>創意的價值，不只在於讓人眼睛一亮，更在於它是否被運用在適合的地方。</strong></p><hr id="3f8eef48-3a60-8087-99ea-e29006c09db0" dir="auto"/><h2 id="3f8eef48-3a60-80bc-b73e-ffd6037019f2" class="" dir="auto">六、AI 共學與實地觀察｜討論前後的差異</h2><table id="3f8eef48-3a60-80e5-867f-c7d7a22e9ef1" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f8eef48-3a60-8035-b783-e342f24c5773" dir="ltr"><th id="|Wg|" class="simple-table-header-color simple-table-header">討論與觀察主題</th><th id="cJ[x" class="simple-table-header-color simple-table-header">原本的理解</th><th id="L&lt;V@" class="simple-table-header-color simple-table-header">實際觀察或進一步討論</th><th id="X[J\" class="simple-table-header-color simple-table-header">新的收穫</th></tr></thead><tbody><tr id="3f8eef48-3a60-80bc-8512-eef9f10f578e" dir="ltr"><td id="|Wg|" class="">色彩與視覺焦點</td><td id="cJ[x" class="">高對比色彩能吸引注意</td><td id="L&lt;V@" class="">《好市有戲》的色彩、字體與市場圖像共同吸引我</td><td id="X[J\" class="">視覺吸引力來自整體設計，而不只是顏色</td></tr><tr id="3f8eef48-3a60-80f8-af10-ccfd9b19edc2" dir="ltr"><td id="|Wg|" class="">展場參觀動線</td><td id="cJ[x" class="">展場可能透過固定順序引導觀眾</td><td id="L&lt;V@" class="">《好市有戲》可以自由探索，沒有強制動線</td><td id="X[J\" class="">自由參觀也能成為一種空間體驗</td></tr><tr id="3f8eef48-3a60-80d2-b3ce-f947c72f0797" dir="ltr"><td id="|Wg|" class="">三種角色</td><td id="cJ[x" class="">最初與 AI 討論時，容易理解成三條清楚的路線</td><td id="L&lt;V@" class="">現場其實沒有明顯分隔，部分裝置才有較清楚的角色區別</td><td id="X[J\" class="">三種角色更接近理解市場的不同視角</td></tr><tr id="3f8eef48-3a60-8067-91d7-c24d9fabb98a" dir="ltr"><td id="|Wg|" class="">品牌命名</td><td id="cJ[x" class="">好名稱應該容易記住並傳達概念</td><td id="L&lt;V@" class="">「屏行線」讓我產生諧音聯想，也呼應探索路線</td><td id="X[J\" class="">名稱可以幫助觀眾理解作品理念</td></tr><tr id="3f8eef48-3a60-809e-a08a-ed93a60938b5" dir="ltr"><td id="|Wg|" class="">地方品牌</td><td id="cJ[x" class="">設計能讓地方更有辨識度</td><td id="L&lt;V@" class="">《屏行線》讓我產生想去屏東的意願</td><td id="X[J\" class="">品牌設計可能進一步影響探索意願</td></tr><tr id="3f8eef48-3a60-8054-9d14-c9fbeb517389" dir="ltr"><td id="|Wg|" class="">設計價值</td><td id="cJ[x" class="">好的設計需要具有吸引力</td><td id="L&lt;V@" class="">與 AI 討論設計目的與實際使用需求</td><td id="X[J\" class="">設計應依照目標選擇適合的創意策略</td></tr></tbody></table><p id="3f8eef48-3a60-80b4-950e-de5fbc9b9af5" class="" dir="auto"><strong>時間順序補充：</strong></p><p id="3f8eef48-3a60-8003-adc1-e8d6162b34c0" class="" dir="auto">看展前，我與 AI 主要討論一般性的視覺設計概念；《好市有戲》的三種角色、《屏行線》的命名與空間設計等具體分析，則是在實際參觀、分享照片後才進一步展開。</p><p id="3f8eef48-3a60-800f-a607-ebd7e26087f4" class="" dir="auto">因此，這些內容屬於看展後的 AI 回授與反思，而不是看展前就已經完成的作品分析。</p><hr id="3f8eef48-3a60-8091-a83e-fc14058d47fb" dir="auto"/><h2 id="3f8eef48-3a60-802b-94e9-ee8fa27de65e" class="" dir="auto">七、🌟個人心得｜從欣賞設計到理解設計</h2><p id="3faeef48-3a60-8088-800f-f431cfc2c61a" class="" dir="auto">         這次台灣設計展的參觀以及與AI的來回討論與共學，讓我對設計有了新的觀察與看法。過去在欣賞作品時，我可能會先注意配色是否好看、字體是否特別、風格是否吸睛。但透過看展前與 AI 的討論，我開始嘗試從視覺焦點、品牌個性與觀看動線等角度觀察設計。首先是與AI 的討論後，我發現理解字體與配色不僅是美感選擇，更是傳達品牌、活動理念的工具。設計展的主視覺透過藍與粉、冷靜與熱情的對比，設計師巧妙的將桃園產業科技與人與人之間的情感、文化轉化為視覺語言，以及整體的視覺動線是流線感的，似乎呼應城市的流動、變化的特性。這讓我從原本單純辨認字體種類、色彩搭配，進一步認識設計是如何將理念與圖像結合的。</p><p id="3faeef48-3a60-8074-b897-ffeaa0b9a4da" class="" dir="auto">        原本透過AI的討論以及我看到的，以為《好市有戲》就只是把市場與商圈用鮮明的藍色、綠色、粉色結合創意、吸睛的方式推廣宣傳而已。可是實際參觀以後，我發現原來《好市有戲》其中的的設計與理念絕非表面上看到的那樣。親自到展覽區參觀，我觀察到整個展區的陳列安排與裝飾擺設都是使用市場大量塑膠籃堆疊而成的，同時也放了許多商品包裝、購物袋、帽子與生活器具，就像是融入市場真實情節一般。而且當時展區分為三個不同視角來參觀，分別是「設計師」、「好人客」與「生意囝」，三種角色不一定是三條必須遵循的路線，就像逛市場的時候不會硬性規定一定要走哪一條路，只是提供我們三種理解市場的視角。</p><p id="3faeef48-3a60-8030-8ad4-d844ce373c9b" class="" dir="auto">        另外，我注意到很特別的一點，《好市有戲》的主視覺配色剛好跟茄芷袋的配色十分相似，雖然與AI討論以及實際參觀無法確定這兩者是否有關聯，但是AI說這是一個視覺記憶連結的發現。而我也在參觀展覽前看到了主視覺上的字體是主要以黑體為主，並在尾端加上一些捲捲的元素，本來看平面視覺設計沒有什麼想法，但是我到了展覽現場後才發現原來字體也會影響整個展覽的風格與情緒，我感受到字體《好市有戲》讓整個展場帶來更活潑、熱鬧的氛圍。</p><p id="3faeef48-3a60-8022-8eeb-fa3ef320aa81" class="" dir="auto">        在與AI進一步討論時，我也開始思考設計的價值。我認為無論是宣傳、品牌塑造或空間規劃，都需要投入時間與資源，因此應該先了解真正需要解決的問題，再選擇適合的創意策略。好的設計不一定要越複雜越好，而是要讓創意用在真正需要的地方。AI可以協助我整理概念、提出不同的分析角度，但實際參觀後，我仍然需要依照自己的觀察修正原本的理解。這正是這次作業最有價值的地方，透過AI建立觀察方向，再用實際體驗驗證與補充，最後形成自己的設計觀點。</p><hr id="3f8eef48-3a60-80c7-9854-e541a2a3d85b" dir="auto"/><h2 id="3f8eef48-3a60-8063-9ae6-d84e845ecc9d" class="" dir="auto">八、現場照片</h2><div id="3f8eef48-3a60-80e2-8c4f-e85503e8b6a2" class="column-list" data-notion-column-list="" dir="auto"><div id="3f8eef48-3a60-801f-89d6-ed8630a7ab8a" style="width:33.33333333333333%" class="column" data-notion-column-ratio="0.3333333333333333" dir="auto"><figure id="3f8eef48-3a60-80c0-ba62-d3d14f2fdd8b" class="image" data-notion-image="20261006_141056.jpg" dir="ltr"><a href="20261006_141056.jpg"><img style="width:240px" src="20261006_141056.jpg"/></a></figure></div><div id="3f8eef48-3a60-807a-9d59-dc408ffde405" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3f8eef48-3a60-8005-a46e-c6cbf66beb3f" class="image" data-notion-image="20261006_135214.jpg" dir="ltr"><a href="20261006_135214.jpg"><img style="width:240px" src="20261006_135214.jpg"/></a></figure></div><div id="3f8eef48-3a60-8089-9d97-db97c54c0e65" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3f8eef48-3a60-8040-aa8a-cfc562e9aa38" class="image" data-notion-image="20261006_135509.jpg" dir="ltr"><a href="20261006_135509.jpg"><img style="width:240px" src="20261006_135509.jpg"/></a></figure></div></div><hr id="3faeef48-3a60-8023-a5d0-f28dd46ac4f6" dir="auto"/><h2 id="3f8eef48-3a60-8082-b4fe-f19a2072482d" class="" dir="auto">九、與AI討論的原始連結</h2><p id="3f8eef48-3a60-80f8-a59c-df1a5972a410" class="" dir="auto"><a href="https://chatgpt.com/share/6ace4397-d76c-83e8-93fd-87909d00e312">https://chatgpt.com/share/6ace4397-d76c-83e8-93fd-87909d00e312</a></p><hr id="3faeef48-3a60-80f6-95f4-fba3d0306dc5" dir="auto"/><h2 id="3f8eef48-3a60-80da-964a-e2f528dd4d08" class="" dir="auto">十、生成圖卡</h2><figure id="3f8eef48-3a60-80a3-b236-f4245fb404e1" class="image" data-notion-image="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A6%96%E8%A6%BA%E8%A7%80%E5%AF%9F%E8%AA%8C.png" dir="ltr"><a href="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A6%96%E8%A6%BA%E8%A7%80%E5%AF%9F%E8%AA%8C.png"><img style="width:704.005615234375px" src="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A6%96%E8%A6%BA%E8%A7%80%E5%AF%9F%E8%AA%8C.png"/></a></figure><p id="3f8eef48-3a60-8001-933d-f6a65b0f64fb" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
